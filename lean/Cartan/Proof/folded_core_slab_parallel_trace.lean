@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_core_slab_parallel_trace
+import Cartan.Proof.folded_slab_fitted_force_margin
+import Cartan.Proof.folded_slab_weighted_center_stability
+import Cartan.Proof.folded_slab_zero_ray_conversion
+import Cartan.Proof.folded_slab_regular_ray_increment
+import Cartan.Proof.folded_slab_prepared_tube_level
+import Cartan.Proof.folded_slab_signed_ray_closure
+
+namespace Cartan.Proof
+
+theorem folded_core_slab_parallel_trace : Cartan.Spec.folded_core_slab_parallel_trace :=
+  Cartan.Glue.folded_core_slab_parallel_trace Cartan.Proof.folded_slab_fitted_force_margin Cartan.Proof.folded_slab_weighted_center_stability Cartan.Proof.folded_slab_zero_ray_conversion Cartan.Proof.folded_slab_regular_ray_increment Cartan.Proof.folded_slab_prepared_tube_level Cartan.Proof.folded_slab_signed_ray_closure
+
+end Cartan.Proof

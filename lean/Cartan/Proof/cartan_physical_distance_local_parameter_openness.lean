@@ -1,0 +1,10 @@
+import Cartan.Lib.PhysicalOpennessSmoothEstimate
+import Cartan.Proof.weak_trace_ball_smooth_l2_estimate
+
+namespace Cartan.Proof
+
+theorem cartan_physical_distance_local_parameter_openness :
+    Cartan.Spec.cartan_physical_distance_local_parameter_openness :=
+  PhysicalOpennessSmoothEstimate.openness_of_smooth_estimate weak_trace_ball_smooth_l2_estimate
+
+end Cartan.Proof

@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_gate_smooth_image_compactness
+import Cartan.Proof.folded_gate_off_binding_sheet_bounds
+import Cartan.Proof.folded_gate_binding_sheet_bounds
+import Cartan.Proof.compact_sheets_diagonal_extraction
+import Cartan.Proof.smooth_sheet_limit_sphere_parametrization
+import Cartan.Proof.folded_gate_smooth_limit_height
+import Cartan.Proof.smooth_sheet_limit_ambient_offsets
+
+namespace Cartan.Proof
+
+theorem folded_gate_smooth_image_compactness : Cartan.Spec.folded_gate_smooth_image_compactness :=
+  Cartan.Glue.folded_gate_smooth_image_compactness Cartan.Proof.folded_gate_off_binding_sheet_bounds Cartan.Proof.folded_gate_binding_sheet_bounds Cartan.Proof.compact_sheets_diagonal_extraction Cartan.Proof.smooth_sheet_limit_sphere_parametrization Cartan.Proof.folded_gate_smooth_limit_height Cartan.Proof.smooth_sheet_limit_ambient_offsets
+
+end Cartan.Proof

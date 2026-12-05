@@ -1,0 +1,10 @@
+import Cartan.Spec.cartan_physical_distance_closed_parameter_set
+import Cartan.Lib.PhysicalDistanceOrbitClosedness
+import Cartan.Proof.positive_regular_meridian_area_formula
+
+namespace Cartan.Proof
+
+theorem cartan_physical_distance_closed_parameter_set : Cartan.Spec.cartan_physical_distance_closed_parameter_set :=
+  PhysicalDistanceOrbitClosedness.closed_of_orbit_area positive_regular_meridian_area_formula
+
+end Cartan.Proof

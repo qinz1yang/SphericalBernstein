@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_folded_buffered_orbit_embedding
+import Cartan.Proof.folded_meridian_graph_realization
+import Cartan.Proof.folded_lift_smooth_matrix_locus
+import Cartan.Proof.folded_lift_binding_differential
+import Cartan.Proof.folded_lift_buffered_injectivity
+import Cartan.Proof.folded_lift_buffered_angular_rank
+import Cartan.Proof.round_codimension_one_full_rank_embedding
+
+namespace Cartan.Proof
+
+theorem cartan_folded_buffered_orbit_embedding : Cartan.Spec.cartan_folded_buffered_orbit_embedding :=
+  Cartan.Glue.cartan_folded_buffered_orbit_embedding Cartan.Proof.folded_meridian_graph_realization Cartan.Proof.folded_lift_smooth_matrix_locus Cartan.Proof.folded_lift_binding_differential Cartan.Proof.folded_lift_buffered_injectivity Cartan.Proof.folded_lift_buffered_angular_rank Cartan.Proof.round_codimension_one_full_rank_embedding
+
+end Cartan.Proof

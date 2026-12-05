@@ -1,0 +1,16 @@
+import Cartan.Glue.foundations_analysis
+import Cartan.Proof.divergence_first_jet_interior_estimates
+import Cartan.Proof.hilbert_polynomial_cosine_sampling
+import Cartan.Proof.squared_integral_sampling_and_ellipse_error
+import Cartan.Proof.angular_parallel_weighted_trace_difference
+import Cartan.Proof.intrinsic_angular_slope_maximum_estimate
+import Cartan.Proof.signed_strip_energy_height_comparison
+import Cartan.Proof.angular_graph_center_differential_bound
+import Cartan.Proof.compact_elliptic_solution_branch
+
+namespace Cartan.Proof
+
+theorem foundations_analysis : Cartan.Spec.foundations_analysis :=
+  Cartan.Glue.foundations_analysis Cartan.Proof.divergence_first_jet_interior_estimates Cartan.Proof.hilbert_polynomial_cosine_sampling Cartan.Proof.squared_integral_sampling_and_ellipse_error Cartan.Proof.angular_parallel_weighted_trace_difference Cartan.Proof.intrinsic_angular_slope_maximum_estimate Cartan.Proof.signed_strip_energy_height_comparison Cartan.Proof.angular_graph_center_differential_bound Cartan.Proof.compact_elliptic_solution_branch
+
+end Cartan.Proof

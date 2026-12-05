@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_sharp_doubled_level_presentation
+import Cartan.Proof.folded_doubled_forward_orbit_rays
+import Cartan.Proof.folded_doubled_inverse_ray_coordinates
+import Cartan.Proof.folded_closed_gate_lipschitz_orbit_height
+import Cartan.Proof.folded_embedded_orbit_height_smooth
+import Cartan.Proof.folded_doubled_ray_sample_closure
+import Cartan.Proof.angular_radial_drift_off_zero_and_residue
+
+namespace Cartan.Proof
+
+theorem folded_sharp_doubled_level_presentation : Cartan.Spec.folded_sharp_doubled_level_presentation :=
+  Cartan.Glue.folded_sharp_doubled_level_presentation Cartan.Proof.folded_doubled_forward_orbit_rays Cartan.Proof.folded_doubled_inverse_ray_coordinates Cartan.Proof.folded_closed_gate_lipschitz_orbit_height Cartan.Proof.folded_embedded_orbit_height_smooth Cartan.Proof.folded_doubled_ray_sample_closure Cartan.Proof.angular_radial_drift_off_zero_and_residue
+
+end Cartan.Proof

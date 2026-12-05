@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_physical_base_tube_coordinates
+import Cartan.Proof.physical_base_section_order
+import Cartan.Proof.physical_base_normal_orbit_bounds
+import Cartan.Proof.physical_base_support_all_orbits
+import Cartan.Proof.round_bilateral_support_ray_injective
+import Cartan.Proof.round_bounded_shape_ray_rank
+import Cartan.Proof.round_tube_coordinates_of_ray_rank_injective
+
+namespace Cartan.Proof
+
+theorem cartan_physical_base_tube_coordinates : Cartan.Spec.cartan_physical_base_tube_coordinates :=
+  Cartan.Glue.cartan_physical_base_tube_coordinates Cartan.Proof.physical_base_section_order Cartan.Proof.physical_base_normal_orbit_bounds Cartan.Proof.physical_base_support_all_orbits Cartan.Proof.round_bilateral_support_ray_injective Cartan.Proof.round_bounded_shape_ray_rank Cartan.Proof.round_tube_coordinates_of_ray_rank_injective
+
+end Cartan.Proof

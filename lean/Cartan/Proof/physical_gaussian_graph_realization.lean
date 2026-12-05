@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_gaussian_graph_realization
+import Cartan.Proof.physical_slab_graph_closed_charts
+import Cartan.Proof.physical_slab_graph_energy_continuous
+import Cartan.Proof.physical_slab_graph_principal_faces
+import Cartan.Proof.physical_slab_graph_energy_profile
+import Cartan.Proof.physical_slab_graph_profile_integral
+import Cartan.Proof.physical_gated_chamber_graph_area_cap
+
+namespace Cartan.Proof
+
+theorem physical_gaussian_graph_realization : Cartan.Spec.physical_gaussian_graph_realization :=
+  Cartan.Glue.physical_gaussian_graph_realization Cartan.Proof.physical_slab_graph_closed_charts Cartan.Proof.physical_slab_graph_energy_continuous Cartan.Proof.physical_slab_graph_principal_faces Cartan.Proof.physical_slab_graph_energy_profile Cartan.Proof.physical_slab_graph_profile_integral Cartan.Proof.physical_gated_chamber_graph_area_cap
+
+end Cartan.Proof

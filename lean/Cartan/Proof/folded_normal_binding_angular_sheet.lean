@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_normal_binding_angular_sheet
+import Cartan.Proof.folded_binding_base_scalar_chart
+import Cartan.Proof.folded_binding_perturbed_scalar_charts
+import Cartan.Proof.folded_binding_divided_equation_bounds
+import Cartan.Proof.binding_monotone_collar_roots
+import Cartan.Proof.folded_binding_punctured_disk_samples
+import Cartan.Proof.binding_disk_closure_through_axis
+
+namespace Cartan.Proof
+
+theorem folded_normal_binding_angular_sheet : Cartan.Spec.folded_normal_binding_angular_sheet :=
+  Cartan.Glue.folded_normal_binding_angular_sheet Cartan.Proof.folded_binding_base_scalar_chart Cartan.Proof.folded_binding_perturbed_scalar_charts Cartan.Proof.folded_binding_divided_equation_bounds Cartan.Proof.binding_monotone_collar_roots Cartan.Proof.folded_binding_punctured_disk_samples Cartan.Proof.binding_disk_closure_through_axis
+
+end Cartan.Proof

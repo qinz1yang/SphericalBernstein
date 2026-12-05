@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_smoothed_chamber_hessian_budget
+import Cartan.Lib.FoldedHessianPreparedCoefficients
+import Cartan.Lib.FoldedHessianScaledFiber
+import Cartan.Lib.FoldedContactSignedTransfer
+
+namespace Cartan.Proof
+
+theorem folded_smoothed_chamber_hessian_budget : Cartan.Spec.folded_smoothed_chamber_hessian_budget :=
+  Glue.folded_smoothed_chamber_hessian_budget FoldedHessianPreparedCoefficients.prepared_coefficients
+    FoldedContactNormalizedHessian.contact_identity FoldedContactNormalizedHessian.zero_hessian
+    FoldedContactSignedTransfer.signed_transfer FoldedHessianScaledFiber.scaled_fiber
+    FoldedContactJetIntegration.integrate_budget
+
+end Cartan.Proof

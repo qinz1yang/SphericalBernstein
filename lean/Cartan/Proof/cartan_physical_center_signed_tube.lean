@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_physical_center_signed_tube
+import Cartan.Proof.cartan_physical_folded_base_frame
+import Cartan.Proof.cartan_physical_ordered_base_support
+import Cartan.Proof.cartan_physical_base_tube_coordinates
+import Cartan.Proof.cartan_physical_signed_graph_frame
+import Cartan.Proof.cartan_physical_offset_full_rank
+import Cartan.Proof.round_transverse_small_graph_tube_injective
+
+namespace Cartan.Proof
+
+theorem cartan_physical_center_signed_tube : Cartan.Spec.cartan_physical_center_signed_tube :=
+  Cartan.Glue.cartan_physical_center_signed_tube Cartan.Proof.cartan_physical_folded_base_frame Cartan.Proof.cartan_physical_ordered_base_support Cartan.Proof.cartan_physical_base_tube_coordinates Cartan.Proof.cartan_physical_signed_graph_frame Cartan.Proof.cartan_physical_offset_full_rank Cartan.Proof.round_transverse_small_graph_tube_injective
+
+end Cartan.Proof

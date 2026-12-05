@@ -1,0 +1,17 @@
+import Cartan.Glue.cartan_moving_buffered_tube_and_estimates
+import Cartan.Proof.cartan_folded_signed_slice_chart
+import Cartan.Proof.cartan_folded_meridian_pointwise
+import Cartan.Proof.cartan_signed_short_chord_support
+import Cartan.Lib.FoldedTubeSignedSeparation
+import Cartan.Proof.cartan_folded_metric_force_jet
+import Cartan.Proof.cartan_contact_drop_of_amplitude_margin
+
+namespace Cartan.Proof
+
+theorem cartan_moving_buffered_tube_and_estimates : Cartan.Spec.cartan_moving_buffered_tube_and_estimates :=
+  Cartan.Glue.cartan_moving_buffered_tube_and_estimates cartan_folded_signed_slice_chart
+    cartan_folded_meridian_pointwise cartan_signed_short_chord_support
+    (fun _ _ _ signed sheet => FoldedTubeSignedSeparation.distant_support signed sheet)
+    cartan_folded_metric_force_jet cartan_contact_drop_of_amplitude_margin
+
+end Cartan.Proof

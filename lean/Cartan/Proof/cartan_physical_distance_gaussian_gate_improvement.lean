@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_physical_distance_gaussian_gate_improvement
+import Cartan.Proof.physical_gaussian_graph_realization
+import Cartan.Proof.physical_distance_weak_bochner
+import Cartan.Proof.chord_gaussian_weak_heat_rates
+import Cartan.Proof.chord_gaussian_diagonal_mass
+import Cartan.Proof.chord_gaussian_integrating_factors
+import Cartan.Proof.physical_chord_gate_row_arithmetic
+
+namespace Cartan.Proof
+
+theorem cartan_physical_distance_gaussian_gate_improvement : Cartan.Spec.cartan_physical_distance_gaussian_gate_improvement :=
+  Cartan.Glue.cartan_physical_distance_gaussian_gate_improvement Cartan.Proof.physical_gaussian_graph_realization Cartan.Proof.physical_distance_weak_bochner Cartan.Proof.chord_gaussian_weak_heat_rates Cartan.Proof.chord_gaussian_diagonal_mass Cartan.Proof.chord_gaussian_integrating_factors Cartan.Proof.physical_chord_gate_row_arithmetic
+
+end Cartan.Proof

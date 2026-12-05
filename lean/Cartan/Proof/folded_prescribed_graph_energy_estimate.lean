@@ -1,0 +1,16 @@
+import Cartan.Glue.folded_prescribed_graph_energy_estimate
+import Cartan.Lib.FoldedPreparedCenterEnergyBound
+import Cartan.Lib.FoldedGateTestApproximation
+import Cartan.Lib.FoldedCenterTestGap
+import Cartan.Lib.FoldedSharpSegmentEstimate
+import Cartan.Lib.FoldedOrientedWeakEnergy
+
+namespace Cartan.Proof
+
+theorem folded_prescribed_graph_energy_estimate : Cartan.Spec.folded_prescribed_graph_energy_estimate :=
+  Glue.folded_prescribed_graph_energy_estimate FoldedFinePrescribedVolume.fine_smallVolumeDerivative
+    FoldedPreparedCenterEnergyBound.first_variation_bound FoldedGateTestApproximation.fine_test_closure
+    FoldedCenterTestGap.fine_center_gap FoldedSharpSegmentEstimate.fine_area_segment_remainder
+    FoldedOrientedWeakEnergy.weak_residual
+
+end Cartan.Proof

@@ -1,0 +1,652 @@
+import Mathlib
+import Cartan.Lib.InteriorSobolev.Integration.WeightedL2
+import Cartan.Lib.InteriorSobolev.Sobolev.Nirenberg.H2Regularity.Defs
+import Cartan.Lib.InteriorSobolev.Sobolev.Nirenberg.MasterInequality.CrossBounds
+import Cartan.Lib.InteriorSobolev.Sobolev.Tools.DifferenceQuotient
+
+noncomputable section
+
+open MeasureTheory Metric Filter Topology Set Function
+open Cartan.TraceRegularity.Analysis.Sobolev
+open Cartan.TraceRegularity.Analysis.Sobolev.NirenbergEuclidean
+open Cartan.TraceRegularity.Analysis.Sobolev.NirenbergCrossBounds
+open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
+
+namespace Cartan.TraceRegularity.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+
+variable {d : ℕ} [NeZero d]
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+private theorem cross_1_pointwise_bound_nonsmooth
+    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
+    (u : E → ℝ) (g : Fin d → E → ℝ)
+    {η : E → ℝ} (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
+    {N : ℝ} (h_fderiv_eta : ∀ x : E, ‖fderiv ℝ η x‖ ≤ N)
+    {Ω' : Set E} {Λ : ℝ}
+    (h_Λ : ∀ i j : Fin d, ∀ x ∈ closure Ω', |B.a x i j| ≤ Λ)
+    (i j k : Fin d) {h : ℝ}
+    (hh_support_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω')
+    {ε : ℝ} (hε : 0 < ε) (x : E) :
+    |2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x| ≤
+      ε * (η x)^2 *
+        (diffQuot k h (g i) x)^2 +
+      (1/ε) * Λ^2 * N^2 *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        (diffQuot k h u x)^2 := by
+  classical
+  let w : E → ℝ := Set.indicator (tsupport η) (fun _ : E => (1 : ℝ))
+  let A : E → ℝ := fun y => w y *
+    (Sobolev.translate k h (fun z => B.a z i j) y *
+      ((fderiv ℝ η y) (EuclideanSpace.single j 1)))
+  let P : E → ℝ := fun y => η y * diffQuot k h (g i) y
+  let Q : E → ℝ := diffQuot k h u
+  have hw : ∀ y, 0 ≤ w y := by
+    intro y
+    dsimp only [w]
+    by_cases hy : y ∈ tsupport η
+    · rw [Set.indicator_of_mem hy]
+      norm_num
+    · rw [Set.indicator_of_notMem hy]
+  have hN_nn : 0 ≤ N := le_trans (norm_nonneg _) (h_fderiv_eta x)
+  let L : ℝ := max Λ 0
+  have hL_nn : 0 ≤ L := le_max_right _ _
+  have hΛ_nn_of_mem : ∀ y, y ∈ tsupport η → 0 ≤ Λ := by
+    intro y hy
+    have hy_in_Ω' : y ∈ Ω' := hh_support_in_Ω' (self_subset_cthickening _ hy)
+    exact le_trans (abs_nonneg _) (h_Λ i j y (subset_closure hy_in_Ω'))
+  have hL_eq_of_mem : ∀ y, y ∈ tsupport η → L = Λ := by
+    intro y hy
+    exact max_eq_left (hΛ_nn_of_mem y hy)
+  have hA : ∀ y, |A y| ≤ L * N := by
+    intro y
+    by_cases hy : y ∈ tsupport η
+    · have h_shift_in : y + h • EuclideanSpace.single k 1 ∈ closure Ω' := by
+        have h_shift_in_Ω' : y + h • EuclideanSpace.single k 1 ∈ Ω' := by
+          refine hh_support_in_Ω' ?_
+          refine Metric.mem_cthickening_of_dist_le _ y |h| (tsupport η) hy ?_
+          have hsing_norm : ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
+          have hdist_eq : dist (y + h • EuclideanSpace.single k 1) y = |h| := by
+            rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hsing_norm, mul_one,
+              Real.norm_eq_abs]
+          rw [hdist_eq]
+        exact subset_closure h_shift_in_Ω'
+      have hτ : |Sobolev.translate k h (fun z => B.a z i j) y| ≤ Λ := by
+        unfold Sobolev.translate
+        exact h_Λ i j _ h_shift_in
+      have hDη : |(fderiv ℝ η y) (EuclideanSpace.single j 1)| ≤ N := by
+        have hsing_norm : ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ = 1 := by simp
+        have h_apply : ‖(fderiv ℝ η y) (EuclideanSpace.single j 1)‖ ≤
+            ‖fderiv ℝ η y‖ * ‖(EuclideanSpace.single j (1 : ℝ) : E)‖ :=
+          (fderiv ℝ η y).le_opNorm _
+        rw [hsing_norm, mul_one] at h_apply
+        have h2 := h_apply.trans (h_fderiv_eta y)
+        rwa [Real.norm_eq_abs] at h2
+      dsimp only [A]
+      rw [show w y = 1 by
+        dsimp only [w]
+        rw [Set.indicator_of_mem hy]]
+      rw [one_mul, abs_mul, hL_eq_of_mem y hy]
+      exact mul_le_mul hτ hDη (abs_nonneg _) (hΛ_nn_of_mem y hy)
+    · dsimp only [A]
+      rw [show w y = 0 by
+        dsimp only [w]
+        rw [Set.indicator_of_notMem hy]]
+      rw [zero_mul, abs_zero]
+      exact mul_nonneg hL_nn hN_nn
+  have hmain := Cartan.TraceRegularity.Analysis.Integration.abs_mul_weight_sq_le (A := A) (w := w) (P := P) (Q := Q)
+    (mul_nonneg hL_nn hN_nn) hε hw hA x
+  by_cases hx : x ∈ tsupport η
+  · have hw1 : w x = 1 := by
+      dsimp only [w]
+      rw [Set.indicator_of_mem hx]
+    have hind1 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 1 :=
+      Set.indicator_of_mem hx _
+    have hη_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
+    dsimp only [A, P, Q] at hmain
+    rw [hw1, hL_eq_of_mem x hx] at hmain
+    rw [hind1]
+    convert hmain using 1 <;> ring_nf
+  · have hη0 : η x = 0 := image_eq_zero_of_notMem_tsupport hx
+    have hw0 : w x = 0 := by
+      dsimp only [w]
+      rw [Set.indicator_of_notMem hx]
+    have hind0 : Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x = 0 :=
+      Set.indicator_of_notMem hx _
+    dsimp only [A, P, Q] at hmain
+    rw [hw0] at hmain
+    rw [hind0, hη0]
+    simp
+
+omit [NeZero d] in
+lemma memLp_diffQuot_two
+    (k : Fin d) (h : ℝ) {v : E → ℝ}
+    (hv : MemLp v 2 (volume : Measure E)) :
+    MemLp (diffQuot k h v) 2 (volume : Measure E) :=
+  memLp_diffQuot k h hv
+
+omit [NeZero d] in
+lemma exists_bound_of_continuous_compactSupport
+    {f : E → ℝ} (hf_cont : Continuous f) (hf_support : HasCompactSupport f) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ x, |f x| ≤ M := by
+  obtain ⟨C, hC⟩ := hf_cont.bounded_above_of_compact_support hf_support
+  refine ⟨max C 0, le_max_right _ _, fun x => ?_⟩
+  have hx : |f x| ≤ C := by
+    simpa only [Real.norm_eq_abs] using hC x
+  exact hx.trans (le_max_left _ _)
+
+omit [NeZero d] in
+lemma memLp_bounded_mul
+    {f g : E → ℝ}
+    (hf_aesm : AEStronglyMeasurable f (volume : Measure E))
+    {M : ℝ} (hM : ∀ x, |f x| ≤ M)
+    (hg : MemLp g 2 (volume : Measure E)) :
+    MemLp (fun x => f x * g x) 2 (volume : Measure E) := by
+  have h_aesm : AEStronglyMeasurable (fun x => f x * g x) (volume : Measure E) :=
+    hf_aesm.mul hg.aestronglyMeasurable
+  refine MemLp.of_le_mul (c := M) hg h_aesm ?_
+  refine Filter.Eventually.of_forall ?_
+  intro x
+  rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (hM x) (abs_nonneg _)
+
+private lemma integrable_cross_1_summand_nonsmooth
+    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
+    {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
+    {g : Fin d → E → ℝ}
+    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
+    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
+    (i j k : Fin d) (h : ℝ) :
+    Integrable (fun x : E =>
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x) volume := by
+  classical
+  have h_a_cont : Continuous (fun x : E => B.a x i j) := B.continuous_a i j
+  have h_translate_a : Continuous
+      (Sobolev.translate k h (fun y => B.a y i j)) := by
+    unfold Sobolev.translate
+    exact h_a_cont.comp (continuous_id.add continuous_const)
+  have hη_C1 : ContDiff ℝ 1 η := hη.of_le (by norm_cast)
+  have h_partial_η : Continuous
+      (fun x : E => (fderiv ℝ η x) (EuclideanSpace.single j 1)) :=
+    ((hη_C1.continuous_fderiv (by norm_num)).clm_apply continuous_const)
+  set f₁ : E → ℝ := fun x =>
+    2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+      ((fderiv ℝ η x) (EuclideanSpace.single j 1)) with hf₁_def
+  have hf₁_cont : Continuous f₁ :=
+    ((continuous_const.mul h_translate_a).mul hη.continuous).mul h_partial_η
+  have hf₁_support : HasCompactSupport f₁ := by
+    have h_step1 : HasCompactSupport (fun x : E =>
+        2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x)) := by
+      exact hη_support.mul_left
+    exact h_step1.mul_right
+  obtain ⟨M, hM_nn, hM⟩ :=
+    exists_bound_of_continuous_compactSupport hf₁_cont hf₁_support
+  have h_dq_g_l2 : MemLp (diffQuot k h (g i)) 2 (volume : Measure E) :=
+    memLp_diffQuot_two k h (hg_l2 i)
+  have h_dq_u_l2 : MemLp (diffQuot k h u) 2 (volume : Measure E) :=
+    memLp_diffQuot_two k h hu_l2
+  have hf₁_dqg_l2 : MemLp (fun x => f₁ x * diffQuot k h (g i) x) 2
+      (volume : Measure E) :=
+    memLp_bounded_mul hf₁_cont.aestronglyMeasurable hM h_dq_g_l2
+  have h_target_eq :
+      (fun x : E =>
+        2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+          diffQuot k h (g i) x *
+          diffQuot k h u x) =
+      (fun x => f₁ x * diffQuot k h (g i) x) * (diffQuot k h u) := by
+    funext x
+    change 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x =
+        (f₁ x * diffQuot k h (g i) x) * diffQuot k h u x
+    simp only [hf₁_def]
+  rw [h_target_eq]
+  exact MemLp.integrable_mul (p := 2) (q := 2) hf₁_dqg_l2 h_dq_u_l2
+
+omit [NeZero d] in
+lemma integrable_const_eta_sq_diffQuot_g_sq
+    {g : Fin d → E → ℝ}
+    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
+    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
+    (i k : Fin d) (h : ℝ) (c : ℝ) :
+    Integrable (fun x : E => c * (η x)^2 *
+      (diffQuot k h (g i) x)^2)
+      (volume : Measure E) := by
+  classical
+  have hη_sq_cont : Continuous (fun x : E => η x ^ 2) := hη.continuous.pow 2
+  have hη_sq_support : HasCompactSupport (fun x : E => η x ^ 2) := by
+    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
+      funext y; ring
+    rw [heq]; exact hη_support.mul_right
+  obtain ⟨M, hM_nn, hM⟩ :=
+    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
+  have h_dq_g_l2 : MemLp (diffQuot k h (g i)) 2 (volume : Measure E) :=
+    memLp_diffQuot_two k h (hg_l2 i)
+  have h_dq_g_sq_int : Integrable (fun x : E => (diffQuot k h (g i) x)^2)
+      (volume : Measure E) := by
+    have h_dq_norm_sq_int : Integrable
+        (fun x : E => ‖diffQuot k h (g i) x‖ ^ (2 : ℕ)) (volume : Measure E) := by
+      have hh := h_dq_g_l2.integrable_norm_rpow
+        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+      have h_pow_eq : (2 : ℝ≥0∞).toReal = 2 := by
+        show ENNReal.toReal 2 = 2; rfl
+      rw [h_pow_eq] at hh
+      have heq : (fun x : E => ‖diffQuot k h (g i) x‖ ^ (2 : ℝ)) =
+          (fun x : E => ‖diffQuot k h (g i) x‖ ^ (2 : ℕ)) := by
+        funext x
+        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_cast,
+          Real.rpow_natCast]
+      rw [heq] at hh
+      exact hh
+    have heq2 : (fun x : E => (diffQuot k h (g i) x)^2) =
+        (fun x : E => ‖diffQuot k h (g i) x‖ ^ (2 : ℕ)) := by
+      funext x
+      rw [Real.norm_eq_abs, sq_abs]
+    rw [heq2]
+    exact h_dq_norm_sq_int
+  have h_aesm : AEStronglyMeasurable
+      (fun x : E => c * (η x)^2 * (diffQuot k h (g i) x)^2)
+      (volume : Measure E) := by
+    have h1 : AEStronglyMeasurable (fun x : E => c * (η x)^2)
+        (volume : Measure E) :=
+      (continuous_const.mul hη_sq_cont).aestronglyMeasurable
+    have h_dq_aesm : AEStronglyMeasurable (diffQuot k h (g i))
+        (volume : Measure E) :=
+      aestronglyMeasurable_diffQuot (d := d) k h (hg_l2 i).aestronglyMeasurable
+    have h2 : AEStronglyMeasurable (fun x : E => (diffQuot k h (g i) x)^2)
+        (volume : Measure E) := h_dq_aesm.pow 2
+    exact h1.mul h2
+  have h_const_mul_int : Integrable
+      (fun x : E => |c| * M * (diffQuot k h (g i) x)^2)
+      (volume : Measure E) := h_dq_g_sq_int.const_mul (|c| * M)
+  refine h_const_mul_int.mono' h_aesm ?_
+  refine Filter.Eventually.of_forall ?_
+  intro x
+  have h_eta_sq_nn : 0 ≤ (η x)^2 := sq_nonneg _
+  have h_dq_sq_nn : 0 ≤ (diffQuot k h (g i) x)^2 := sq_nonneg _
+  have h_eta_sq_le : (η x)^2 ≤ M := by
+    have hM_apply := hM x
+    rw [abs_of_nonneg h_eta_sq_nn] at hM_apply
+    exact hM_apply
+  rw [Real.norm_eq_abs]
+  have h_LHS_eq : |c * (η x)^2 * (diffQuot k h (g i) x)^2| =
+      |c| * (η x)^2 * (diffQuot k h (g i) x)^2 := by
+    rw [show c * (η x)^2 * (diffQuot k h (g i) x)^2 =
+      c * ((η x)^2 * (diffQuot k h (g i) x)^2) from by ring]
+    rw [abs_mul, abs_mul]
+    rw [abs_of_nonneg h_eta_sq_nn, abs_of_nonneg h_dq_sq_nn]
+    ring
+  rw [h_LHS_eq]
+  have h_ic_nn : 0 ≤ |c| := abs_nonneg _
+  have h_ic_eta_sq : |c| * (η x)^2 ≤ |c| * M :=
+    mul_le_mul_of_nonneg_left h_eta_sq_le h_ic_nn
+  exact mul_le_mul_of_nonneg_right h_ic_eta_sq h_dq_sq_nn
+
+omit [NeZero d] in
+lemma integrable_const_indicator_diffQuot_u_sq
+    {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
+    {η : E → ℝ} (hη_support : HasCompactSupport η)
+    (k : Fin d) (h : ℝ) (c : ℝ) :
+    Integrable (fun x : E => c *
+      (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+      (diffQuot k h u x)^2)
+      (volume : Measure E) := by
+  classical
+  have h_tsupp_meas : MeasurableSet (tsupport η) :=
+    isClosed_tsupport η |>.measurableSet
+  have h_tsupp_compact : IsCompact (tsupport η) := hη_support
+  have h_dq_u_l2 : MemLp (diffQuot k h u) 2 (volume : Measure E) :=
+    memLp_diffQuot_two k h hu_l2
+  have h_dq_u_sq_int : Integrable (fun x : E => (diffQuot k h u x)^2)
+      (volume : Measure E) := by
+    have h_dq_norm_sq_int : Integrable
+        (fun x : E => ‖diffQuot k h u x‖ ^ (2 : ℕ)) (volume : Measure E) := by
+      have hh := h_dq_u_l2.integrable_norm_rpow
+        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+      have h_pow_eq : (2 : ℝ≥0∞).toReal = 2 := by
+        show ENNReal.toReal 2 = 2; rfl
+      rw [h_pow_eq] at hh
+      have heq : (fun x : E => ‖diffQuot k h u x‖ ^ (2 : ℝ)) =
+          (fun x : E => ‖diffQuot k h u x‖ ^ (2 : ℕ)) := by
+        funext x
+        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_cast,
+          Real.rpow_natCast]
+      rw [heq] at hh
+      exact hh
+    have heq2 : (fun x : E => (diffQuot k h u x)^2) =
+        (fun x : E => ‖diffQuot k h u x‖ ^ (2 : ℕ)) := by
+      funext x
+      rw [Real.norm_eq_abs, sq_abs]
+    rw [heq2]
+    exact h_dq_norm_sq_int
+  have h_aesm : AEStronglyMeasurable
+      (fun x : E => c *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        (diffQuot k h u x)^2) (volume : Measure E) := by
+    have h_ind_aesm :
+        AEStronglyMeasurable (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)))
+          (volume : Measure E) := by
+      refine (aestronglyMeasurable_indicator_iff h_tsupp_meas).mpr ?_
+      exact aestronglyMeasurable_const
+    have h_dq_aesm : AEStronglyMeasurable (diffQuot k h u)
+        (volume : Measure E) :=
+      aestronglyMeasurable_diffQuot (d := d) k h hu_l2.aestronglyMeasurable
+    have h_dq_sq_aesm : AEStronglyMeasurable
+        (fun x : E => (diffQuot k h u x)^2) (volume : Measure E) :=
+      h_dq_aesm.pow 2
+    exact ((aestronglyMeasurable_const.mul h_ind_aesm).mul h_dq_sq_aesm)
+  refine (h_dq_u_sq_int.const_mul |c|).mono' h_aesm ?_
+  refine Filter.Eventually.of_forall ?_
+  intro x
+  rw [Real.norm_eq_abs]
+  by_cases hx : x ∈ tsupport η
+  · rw [Set.indicator_of_mem hx, mul_one]
+    have h_dq_sq_nn : 0 ≤ (diffQuot k h u x)^2 := sq_nonneg _
+    rw [abs_mul, abs_of_nonneg h_dq_sq_nn]
+  · rw [Set.indicator_of_notMem hx, mul_zero, zero_mul]
+    rw [abs_zero]
+    have h_dq_sq_nn : 0 ≤ (diffQuot k h u x)^2 := sq_nonneg _
+    refine mul_nonneg (abs_nonneg _) h_dq_sq_nn
+
+omit [NeZero d] in
+lemma integrable_eta_sq_mul_sq_diffQuot
+    {g : Fin d → E → ℝ}
+    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
+    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
+    (i k : Fin d) (h : ℝ) :
+    Integrable (fun x : E => (η x)^2 *
+      (diffQuot k h (g i) x)^2)
+      (volume : Measure E) := by
+  have hint := integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support i k h 1
+  have h_eq : (fun x : E => (η x)^2 * (diffQuot k h (g i) x)^2) =
+      fun x : E => 1 * (η x)^2 * (diffQuot k h (g i) x)^2 := by
+    funext x; ring
+  rw [h_eq]
+  exact hint
+
+theorem cross_1_bound_nonsmooth_quantitative
+    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
+    {u : E → ℝ}
+    (hu_l2 : MemLp u 2 (volume : Measure E))
+    {g : Fin d → E → ℝ}
+    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
+    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
+    (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
+    {N : ℝ} (h_fderiv_eta : ∀ x : E, ‖fderiv ℝ η x‖ ≤ N)
+    {Ω' : Set E}
+    (hΩ'_compact : IsCompact (closure Ω'))
+    {R₀ : ℝ}
+    (hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ R₀ →
+      Metric.cthickening |h| (tsupport η) ⊆ Ω')
+    (k : Fin d)
+    (h_FK_diffQuot_u_bound : ∀ {h : ℝ}, h ≠ 0 → |h| ≤ R₀ →
+      ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
+        ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∀ ⦃h : ℝ⦄, h ≠ 0 → |h| ≤ R₀ →
+      |- ∑ i : Fin d, ∑ j : Fin d, ∫ x, 2 *
+            (Cartan.TraceRegularity.Analysis.Sobolev.translate k h
+              (fun y : E => B.a y i j)) x *
+            (η x) *
+            ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+            Cartan.TraceRegularity.Analysis.Sobolev.diffQuot k h (g i) x *
+            Cartan.TraceRegularity.Analysis.Sobolev.diffQuot k h u x
+          ∂(volume : Measure E)| ≤
+        ε * ∫ x, (η x)^2 *
+            ∑ i : Fin d,
+              Cartan.TraceRegularity.Analysis.Sobolev.diffQuot k h (g i) x ^ 2
+          ∂(volume : Measure E) +
+        ((1 / (ε / (Fintype.card (Fin d) : ℝ)))
+            * (Classical.choose
+                (SmoothEllipticBilinearForm.bounded_a_on_compact
+                  (d := d) B hΩ'_compact))^2
+            * N^2 * (Fintype.card (Fin d) : ℝ)^2) * ∫ x in Ω',
+            ∑ i : Fin d, ((g i) x) ^ 2
+          ∂(volume : Measure E) := by
+  classical
+  set Λ : ℝ := Classical.choose
+    (SmoothEllipticBilinearForm.bounded_a_on_compact (d := d) B hΩ'_compact)
+    with hΛ_eq
+  have hΛ_nn : 0 ≤ Λ :=
+    (Classical.choose_spec
+      (SmoothEllipticBilinearForm.bounded_a_on_compact (d := d) B hΩ'_compact)).1
+  have hΛ : ∀ i j : Fin d, ∀ x ∈ closure Ω', |B.a x i j| ≤ Λ :=
+    (Classical.choose_spec
+      (SmoothEllipticBilinearForm.bounded_a_on_compact (d := d) B hΩ'_compact)).2
+  set d_real : ℝ := (Fintype.card (Fin d) : ℝ) with hd_real
+  have hd_pos : 0 < d_real := by
+    rw [hd_real]; exact_mod_cast Fintype.card_pos
+  have hd_nn : 0 ≤ d_real := hd_pos.le
+  have hε'_pos : 0 < ε / d_real := div_pos hε hd_pos
+  set C : ℝ := (1 / (ε / d_real)) * Λ^2 * N^2 * d_real^2 with hC_def
+  have hC_nn : 0 ≤ C := by
+    rw [hC_def]
+    refine mul_nonneg (mul_nonneg (mul_nonneg ?_ (sq_nonneg _)) (sq_nonneg _))
+      (sq_nonneg _)
+    exact (one_div_pos.mpr hε'_pos).le
+  intro h hh hh_le
+  have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
+  have h_each_pointwise := fun (i j : Fin d) (x : E) =>
+    cross_1_pointwise_bound_nonsmooth (d := d) B u g hη_range h_fderiv_eta
+      hΛ i j k h_thick_in_Ω' hε'_pos x
+  set S : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x, 2 *
+        Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x
+      ∂(volume : Measure E) with hS_def
+  rw [abs_neg]
+  have h_abs_sum : |S| ≤
+      ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
+          Sobolev.translate k h (fun y : E => B.a y i j) x * (η x) *
+          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+          diffQuot k h (g i) x *
+          diffQuot k h u x
+        ∂(volume : Measure E)| := by
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    refine Finset.sum_le_sum ?_
+    intro i _
+    exact Finset.abs_sum_le_sum_abs _ _
+  refine h_abs_sum.trans ?_
+  have h_integrand_int : ∀ i j : Fin d, Integrable (fun x : E =>
+      2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x) volume :=
+    fun i j => integrable_cross_1_summand_nonsmooth (d := d) B hu_l2 hg_l2 hη
+      hη_support i j k h
+  have h_first_int : ∀ i : Fin d, Integrable (fun x : E =>
+      (ε / d_real) * (η x)^2 *
+        (diffQuot k h (g i) x)^2) volume :=
+    fun i => integrable_const_eta_sq_diffQuot_g_sq hg_l2 hη hη_support
+      i k h (ε / d_real)
+  have h_indicator_int : Integrable (fun x : E =>
+      (1 / (ε / d_real)) * Λ^2 * N^2 *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        (diffQuot k h u x)^2) volume :=
+    integrable_const_indicator_diffQuot_u_sq hu_l2 hη_support
+      k h ((1 / (ε / d_real)) * Λ^2 * N^2)
+  have h_pt_bound_int : ∀ i j : Fin d, Integrable (fun x : E =>
+      (ε / d_real) * (η x)^2 *
+        (diffQuot k h (g i) x)^2 +
+      (1 / (ε / d_real)) * Λ^2 * N^2 *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        (diffQuot k h u x)^2) volume :=
+    fun i _ => (h_first_int i).add h_indicator_int
+  have h_per_pair_bound : ∀ i j : Fin d,
+      |∫ x, 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+          diffQuot k h (g i) x *
+          diffQuot k h u x ∂(volume : Measure E)| ≤
+      ∫ x, ((ε / d_real) * (η x)^2 *
+        (diffQuot k h (g i) x)^2 +
+      (1 / (ε / d_real)) * Λ^2 * N^2 *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        (diffQuot k h u x)^2) ∂(volume : Measure E) := by
+    intro i j
+    have h_tri := abs_integral_le_integral_abs (μ := (volume : Measure E))
+      (f := fun x : E => 2 * Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+        ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+        diffQuot k h (g i) x *
+        diffQuot k h u x)
+    refine h_tri.trans ?_
+    refine integral_mono_ae ((h_integrand_int i j).abs) (h_pt_bound_int i j) ?_
+    refine Filter.Eventually.of_forall ?_
+    intro x
+    exact h_each_pointwise i j x
+  have h_outer_sum :
+      ∑ i : Fin d, ∑ j : Fin d, |∫ x, 2 *
+          Sobolev.translate k h (fun y => B.a y i j) x * (η x) *
+          ((fderiv ℝ η x) (EuclideanSpace.single j 1)) *
+          diffQuot k h (g i) x *
+          diffQuot k h u x ∂(volume : Measure E)| ≤
+      ∑ i : Fin d, ∑ j : Fin d,
+        ∫ x, ((ε / d_real) * (η x)^2 *
+          (diffQuot k h (g i) x)^2 +
+        (1 / (ε / d_real)) * Λ^2 * N^2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          (diffQuot k h u x)^2) ∂(volume : Measure E) :=
+    Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ =>
+      h_per_pair_bound i j))
+  refine h_outer_sum.trans ?_
+  have h_total_eq :
+      ∑ i : Fin d, ∑ j : Fin d,
+        ∫ x, ((ε / d_real) * (η x)^2 *
+          (diffQuot k h (g i) x)^2 +
+        (1 / (ε / d_real)) * Λ^2 * N^2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          (diffQuot k h u x)^2) ∂(volume : Measure E) =
+      ε * ∫ x, (η x)^2 *
+          ∑ i : Fin d, (diffQuot k h (g i) x)^2
+        ∂(volume : Measure E) +
+      d_real^2 * ((1 / (ε / d_real)) * Λ^2 * N^2 *
+        ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E)) := by
+    have h_per_ij : ∀ i j : Fin d,
+        ∫ x, ((ε / d_real) * (η x)^2 *
+            (diffQuot k h (g i) x)^2 +
+          (1 / (ε / d_real)) * Λ^2 * N^2 *
+            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x)^2) ∂(volume : Measure E) =
+        ∫ x, (ε / d_real) * (η x)^2 *
+            (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+        ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x)^2 ∂(volume : Measure E) := by
+      intro i j
+      rw [integral_add (h_first_int i) h_indicator_int]
+    rw [show (∑ i : Fin d, ∑ j : Fin d,
+        ∫ x, ((ε / d_real) * (η x)^2 *
+          (diffQuot k h (g i) x)^2 +
+        (1 / (ε / d_real)) * Λ^2 * N^2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          (diffQuot k h u x)^2) ∂(volume : Measure E)) =
+        ∑ i : Fin d, ∑ j : Fin d,
+          (∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+          ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (diffQuot k h u x)^2 ∂(volume : Measure E)) from
+          Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl
+            (fun j _ => h_per_ij i j))]
+    have h_step_b : ∀ i : Fin d, ∑ _j : Fin d,
+          (∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+          ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (diffQuot k h u x)^2 ∂(volume : Measure E)) =
+        d_real * (∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+          ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (diffQuot k h u x)^2 ∂(volume : Measure E)) := by
+      intro i
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    rw [show (∑ i : Fin d, ∑ _j : Fin d,
+          (∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+          ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (diffQuot k h u x)^2 ∂(volume : Measure E))) =
+        ∑ i : Fin d, d_real * (∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) +
+          ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+              (diffQuot k h u x)^2 ∂(volume : Measure E)) from
+        Finset.sum_congr rfl (fun i _ => h_step_b i)]
+    rw [← Finset.mul_sum]
+    rw [Finset.sum_add_distrib]
+    rw [show (∑ _i : Fin d, ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x)^2 ∂(volume : Measure E)) =
+        d_real * ∫ x, (1 / (ε / d_real)) * Λ^2 * N^2 *
+            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            (diffQuot k h u x)^2 ∂(volume : Measure E)
+        from by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]]
+    have h_indicator_eq := integral_const_indicator_eq (d := d) k h η
+      ((1 / (ε / d_real)) * Λ^2 * N^2) (u := u)
+    rw [h_indicator_eq]
+    have h_eta_sq_diffQuot_int : ∀ i : Fin d,
+        ∫ x, (ε / d_real) * (η x)^2 *
+            (diffQuot k h (g i) x)^2 ∂(volume : Measure E) =
+        (ε / d_real) * ∫ x, (η x)^2 *
+            (diffQuot k h (g i) x)^2 ∂(volume : Measure E) := by
+      intro i
+      rw [show (fun x : E => (ε / d_real) * (η x)^2 *
+            (diffQuot k h (g i) x)^2) =
+          fun x : E => (ε / d_real) * ((η x)^2 *
+            (diffQuot k h (g i) x)^2) from by funext x; ring]
+      rw [integral_const_mul]
+    rw [show (∑ i : Fin d, ∫ x, (ε / d_real) * (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E)) =
+        ∑ i : Fin d, (ε / d_real) * ∫ x, (η x)^2 *
+              (diffQuot k h (g i) x)^2 ∂(volume : Measure E) from
+        Finset.sum_congr rfl (fun i _ => h_eta_sq_diffQuot_int i)]
+    rw [← Finset.mul_sum]
+    have h_first_int_per : ∀ i : Fin d, Integrable (fun x : E =>
+        (η x)^2 * (diffQuot k h (g i) x)^2) volume :=
+      fun i => integrable_eta_sq_mul_sq_diffQuot (d := d) hg_l2 hη hη_support i k h
+    have h_swap_sum : ∑ i : Fin d, ∫ x, (η x)^2 *
+            (diffQuot k h (g i) x)^2 ∂(volume : Measure E) =
+        ∫ x, (η x)^2 *
+            ∑ i : Fin d, (diffQuot k h (g i) x)^2 ∂(volume : Measure E) := by
+      rw [← integral_finsetSum _ (fun i _ => h_first_int_per i)]
+      refine integral_congr_ae ?_
+      filter_upwards with x
+      rw [Finset.mul_sum]
+    rw [h_swap_sum]
+    rw [mul_add]
+    congr 1
+    · rw [← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hd_pos)]
+    · ring
+  rw [h_total_eq]
+  have h_diffQuot_sq_le := h_FK_diffQuot_u_bound hh hh_le
+  have h_factor_nn : 0 ≤ (1 / (ε / d_real)) * Λ^2 * N^2 := by
+    refine mul_nonneg (mul_nonneg ?_ (sq_nonneg _)) (sq_nonneg _)
+    exact (one_div_pos.mpr hε'_pos).le
+  have h_d_real_sq_nn : 0 ≤ d_real^2 := sq_nonneg _
+  have h_C_eq : C = d_real^2 * ((1 / (ε / d_real)) * Λ^2 * N^2) := by
+    rw [hC_def]; ring
+  have h_combine :
+      d_real^2 * ((1 / (ε / d_real)) * Λ^2 * N^2 *
+          ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E)) ≤
+      C * ∫ x in Ω',
+          ∑ i : Fin d, ((g i) x) ^ 2
+        ∂(volume : Measure E) := by
+    rw [show d_real^2 * ((1 / (ε / d_real)) * Λ^2 * N^2 *
+          ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E)) =
+        (d_real^2 * ((1 / (ε / d_real)) * Λ^2 * N^2)) *
+          ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E)
+        from by ring, ← h_C_eq]
+    refine mul_le_mul_of_nonneg_left h_diffQuot_sq_le ?_
+    rw [h_C_eq]; exact mul_nonneg h_d_real_sq_nn h_factor_nn
+  linarith
+
+end Cartan.TraceRegularity.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth

@@ -1,0 +1,12 @@
+import Cartan.Defs
+import Cartan.Lib.FoldedGateSpeedTransfer
+import Cartan.Lib.FoldedGateJacobiTesting
+import Cartan.Spec.round_graph_trace_jacobi_at_zero
+
+namespace Cartan.Spec
+
+/-- Given the round normal-graph trace variation, the angular trace-minus-force residual at each principal meridian has derivative equal to the forced round Jacobi expression on a patch through that very point. This holds for every smooth signed speed with a smooth angular representative. -/
+def folded_gate_angular_residual_normal_rate : Prop :=
+  Cartan.Spec.round_graph_trace_jacobi_at_zero → ∀ (moving : Cartan.MovingData) (dim : ℕ), 8 ≤ dim → let param := Cartan.SharpContinuation.parameter dim; Cartan.Folded.BufferedTube moving param → ∀ rows : Cartan.Folded.BandRows, Cartan.FoldedCenterPreparation.SmoothCapRows (Cartan.Folded.fittedRows moving param) rows → let sectionMap := Cartan.Folded.roundSection moving rows; Cartan.FoldedCenterPreparation.SectionBuffer sectionMap → ∀ force : Cartan.Vec (dim + 6) → ℝ, Cartan.FoldedCenterPreparation.SignedForce dim force → ∀ (time : unitInterval) (map : Cartan.SharpContinuation.SphereMap dim) (height : Cartan.Field ℝ), Cartan.SharpContinuation.Solution dim sectionMap force time map height → Cartan.SharpContinuation.ClosedJet param sectionMap height → ∀ normal : Cartan.Vec (dim + 6) → Cartan.Vec (dim + 6), Cartan.FoldedGateNormalChart.SignedHypersurface dim (Set.range map) normal → Cartan.FoldedGateNormalChart.MeridianAlignment dim sectionMap height normal → ∀ speed : Cartan.Vec (dim + 6) → ℝ, Cartan.Round.SmoothAlong (dim + 4) (Cartan.Round.inSpace (Set.range map)) speed → Cartan.FoldedGateNormalChart.SignedOn dim (Set.range map) speed → ∀ angular : Cartan.Field ℝ, Cartan.SharpContinuation.ChamberSmooth angular → Cartan.FoldedGateSpeedTransfer.Represents dim sectionMap height normal speed angular → ∀ beta label, Cartan.interior beta label → ∀ axis : Cartan.Vec dim, ‖axis‖ = 1 → let point := Cartan.Folded.meridianPoint axis (Cartan.Folded.physicalAngularGraph param sectionMap height beta label); ∃ patch : Cartan.Round.Patch (dim + 4) (dim + 6), patch.At (Cartan.Round.inSpace (Set.range map)) point ∧ HasDerivAt (fun amp : ℝ => Cartan.FoldedGateJacobiTesting.traceResidual dim sectionMap force time axis beta label (height + amp • angular)) (Cartan.Round.jacobi patch.chart patch.base (normal point) (speed ∘ patch.chart) - (1 - (time : ℝ)) * (fderiv ℝ force point) (speed point • normal point)) 0
+
+end Cartan.Spec

@@ -1,0 +1,11 @@
+import Cartan.Spec.physical_distance_hessian_local_weak_coefficients
+import Cartan.Lib.PhysicalCenterExactChamberMass
+import Cartan.Proof.short_signed_area_variation_calibration
+
+namespace Cartan.Proof
+
+theorem physical_distance_hessian_local_weak_coefficients : Cartan.Spec.physical_distance_hessian_local_weak_coefficients :=
+  PhysicalHessianOrbitCalibration.local_weak_coefficients_of_calibrations short_signed_area_variation_calibration
+    PhysicalCenterExactChamberMass.even_chamber_calibration
+
+end Cartan.Proof

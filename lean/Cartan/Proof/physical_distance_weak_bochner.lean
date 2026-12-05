@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_distance_weak_bochner
+import Cartan.Proof.physical_bochner_signed_coordinate
+import Cartan.Proof.physical_bochner_parallel_hessian
+import Cartan.Proof.physical_bochner_variational_trace
+import Cartan.Proof.physical_bochner_laplacian_bounds
+import Cartan.Proof.physical_bochner_gauss_absorption
+import Cartan.Proof.closed_submanifold_integrated_bochner
+
+namespace Cartan.Proof
+
+theorem physical_distance_weak_bochner : Cartan.Spec.physical_distance_weak_bochner :=
+  Cartan.Glue.physical_distance_weak_bochner Cartan.Proof.physical_bochner_signed_coordinate Cartan.Proof.physical_bochner_parallel_hessian Cartan.Proof.physical_bochner_variational_trace Cartan.Proof.physical_bochner_laplacian_bounds Cartan.Proof.physical_bochner_gauss_absorption Cartan.Proof.closed_submanifold_integrated_bochner
+
+end Cartan.Proof

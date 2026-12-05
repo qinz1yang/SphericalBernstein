@@ -1,0 +1,33 @@
+import Cartan.Glue.folded_sharp_binding_barrier
+import Cartan.Glue.folded_binding_solution_contact_residual
+import Cartan.Glue.folded_binding_signed_contact_order
+import Cartan.Lib.FoldedHessianPreparedCoefficients
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_binding_closed_gate_height_decay
+import Cartan.Proof.folded_binding_divided_density_regular
+import Cartan.Proof.folded_binding_focal_euler_limit
+import Cartan.Proof.folded_binding_open_euler_order
+import Cartan.Proof.folded_binding_prepared_barrier_drop
+import Cartan.Proof.folded_binding_reflected_height_c2
+import Cartan.Proof.folded_binding_scalar_quotient_comparison
+import Cartan.Proof.folded_binding_slope_symbol_nonnegative
+import Cartan.Proof.folded_fitted_source_trace_density_margin
+import Cartan.Proof.folded_prescribed_contact_density_identity
+import Cartan.Proof.folded_source_trace_density_row_stability
+import Cartan.Proof.folded_volume_error_height_segment
+
+namespace Cartan.Proof
+
+theorem folded_sharp_binding_barrier : Cartan.Spec.folded_sharp_binding_barrier :=
+  Glue.folded_sharp_binding_barrier folded_binding_prepared_barrier_drop
+    (Glue.folded_binding_solution_contact_residual folded_fitted_source_trace_density_margin
+      folded_source_trace_density_row_stability cartan_folded_smoothed_slice_buffer
+      FoldedHessianPreparedCoefficients.prepared_coefficients
+      folded_prescribed_contact_density_identity folded_volume_error_height_segment)
+    folded_binding_closed_gate_height_decay
+    (Glue.folded_binding_signed_contact_order cartan_folded_smoothed_slice_buffer
+      folded_binding_divided_density_regular folded_binding_slope_symbol_nonnegative
+      folded_binding_reflected_height_c2 folded_binding_open_euler_order folded_binding_focal_euler_limit)
+    folded_binding_scalar_quotient_comparison
+
+end Cartan.Proof

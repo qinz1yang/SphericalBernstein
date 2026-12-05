@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_slab_graph_profile_integral
+import Cartan.Proof.positive_regular_meridian_area_formula
+import Cartan.Proof.rectangular_meridian_hausdorff_mass
+import Cartan.Proof.meridian_profile_from_rectangle_masses
+import Cartan.Proof.round_meridian_chamber_calibration_data
+import Cartan.Proof.round_meridian_positive_half_mass
+import Cartan.Proof.physical_slab_weighted_half_reduction
+
+namespace Cartan.Proof
+
+theorem physical_slab_graph_profile_integral : Cartan.Spec.physical_slab_graph_profile_integral :=
+  Cartan.Glue.physical_slab_graph_profile_integral Cartan.Proof.positive_regular_meridian_area_formula Cartan.Proof.rectangular_meridian_hausdorff_mass Cartan.Proof.meridian_profile_from_rectangle_masses Cartan.Proof.round_meridian_chamber_calibration_data Cartan.Proof.round_meridian_positive_half_mass Cartan.Proof.physical_slab_weighted_half_reduction
+
+end Cartan.Proof

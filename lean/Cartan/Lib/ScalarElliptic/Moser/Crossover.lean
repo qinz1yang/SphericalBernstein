@@ -1,0 +1,11 @@
+-- Adapted from `DeGiorgi/Crossover.lean` of DeGiorgi (Scott Armstrong and Julia Kempe, https://github.com/scottnarmstrong/DeGiorgi, commit 4c1b307, Apache-2.0)
+-- Modified 2026-04-28: updated internal import paths for project namespace
+
+import Cartan.Lib.ScalarElliptic.Moser.Crossover.PublicEstimate
+
+
+/-!
+# Chapter 06: Crossover Estimate
+
+Public facade for the crossover estimate chain.
+-/

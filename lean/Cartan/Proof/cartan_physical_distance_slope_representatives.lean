@@ -1,0 +1,29 @@
+import Cartan.Glue.cartan_physical_distance_slope_representatives
+import Cartan.Glue.physical_slope_chart_variation
+import Cartan.Glue.physical_slope_chamber_area_rate
+import Cartan.Proof.positive_regular_meridian_area_formula
+import Cartan.Proof.physical_short_graph_reflection_doubling
+import Cartan.Proof.physical_slope_character_average_rate
+import Cartan.Proof.ball_chart_supported_test_extension
+import Cartan.Proof.regular_ray_gram_density_c2
+import Cartan.Proof.physical_slope_localized_area_rate
+import Cartan.Proof.slope_weak_euler_to_divergence
+import Cartan.Proof.physical_slope_ball_atlas
+import Cartan.Proof.physical_slope_chart_gate
+import Cartan.Proof.tube_gram_flux_compact_ellipticity
+import Cartan.Proof.bounded_jet_ball_gradient_holder
+import Cartan.Proof.finite_ball_chart_holder_extension
+
+namespace Cartan.Proof
+
+theorem cartan_physical_distance_slope_representatives :
+    Cartan.Spec.cartan_physical_distance_slope_representatives := by
+  have calibration := Glue.physical_slope_chamber_area_rate positive_regular_meridian_area_formula
+    physical_short_graph_reflection_doubling
+  have variation := Glue.physical_slope_chart_variation calibration physical_slope_character_average_rate
+    ball_chart_supported_test_extension regular_ray_gram_density_c2 physical_slope_localized_area_rate
+    slope_weak_euler_to_divergence
+  exact Glue.cartan_physical_distance_slope_representatives physical_slope_ball_atlas physical_slope_chart_gate
+    variation tube_gram_flux_compact_ellipticity bounded_jet_ball_gradient_holder finite_ball_chart_holder_extension
+
+end Cartan.Proof

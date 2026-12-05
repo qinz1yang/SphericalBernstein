@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_sharp_graph_height_and_slope
+import Cartan.Proof.folded_sharp_bracketing_slices
+import Cartan.Proof.folded_sharp_core_slab
+import Cartan.Proof.folded_sharp_axial_barrier
+import Cartan.Proof.folded_sharp_binding_barrier
+import Cartan.Proof.folded_sharp_intrinsic_from_height
+import Cartan.Proof.folded_sharp_center_slope_transfer
+
+namespace Cartan.Proof
+
+theorem folded_sharp_graph_height_and_slope : Cartan.Spec.folded_sharp_graph_height_and_slope :=
+  Cartan.Glue.folded_sharp_graph_height_and_slope Cartan.Proof.folded_sharp_bracketing_slices Cartan.Proof.folded_sharp_core_slab Cartan.Proof.folded_sharp_axial_barrier Cartan.Proof.folded_sharp_binding_barrier Cartan.Proof.folded_sharp_intrinsic_from_height Cartan.Proof.folded_sharp_center_slope_transfer
+
+end Cartan.Proof

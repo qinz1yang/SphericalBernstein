@@ -1,0 +1,12 @@
+import Cartan.Glue.folded_axial_prescribed_trace_residual
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_contact_euler_normal_speed
+import Cartan.Proof.folded_parallel_signed_speed_density
+import Cartan.Proof.folded_prescribed_trace_volume_balance
+
+namespace Cartan.Proof
+
+theorem folded_axial_prescribed_trace_residual : Cartan.Spec.folded_axial_prescribed_trace_residual :=
+  Cartan.Glue.folded_axial_prescribed_trace_residual Cartan.Proof.cartan_folded_smoothed_slice_buffer Cartan.Proof.folded_contact_euler_normal_speed Cartan.Proof.folded_parallel_signed_speed_density Cartan.Proof.folded_prescribed_trace_volume_balance
+
+end Cartan.Proof

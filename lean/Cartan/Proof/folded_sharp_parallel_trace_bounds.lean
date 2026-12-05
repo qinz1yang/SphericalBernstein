@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_sharp_parallel_trace_bounds
+import Cartan.Proof.folded_sharp_presented_distance_tensors
+import Cartan.Proof.folded_sharp_ray_center_extension
+import Cartan.Proof.folded_sharp_ray_center_force_bounds
+import Cartan.Proof.folded_sharp_regular_tube_level_extension
+import Cartan.Proof.folded_sharp_regular_tube_level_bounds
+import Cartan.Proof.folded_sharp_signed_ray_trace_increment
+
+namespace Cartan.Proof
+
+theorem folded_sharp_parallel_trace_bounds : Cartan.Spec.folded_sharp_parallel_trace_bounds :=
+  Cartan.Glue.folded_sharp_parallel_trace_bounds Cartan.Proof.folded_sharp_presented_distance_tensors Cartan.Proof.folded_sharp_ray_center_extension Cartan.Proof.folded_sharp_ray_center_force_bounds Cartan.Proof.folded_sharp_regular_tube_level_extension Cartan.Proof.folded_sharp_regular_tube_level_bounds Cartan.Proof.folded_sharp_signed_ray_trace_increment
+
+end Cartan.Proof

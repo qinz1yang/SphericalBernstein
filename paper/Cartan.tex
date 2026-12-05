@@ -1,0 +1,944 @@
+\documentclass[11pt]{amsart}
+\input{glyphtounicode}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{contintegraltext}{222E}
+\pdfglyphtounicode{contintegraldisplay}{222E}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{radicalbt}{221A}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbt}{005B}
+\pdfglyphtounicode{bracketrightbt}{005D}
+\pdfglyphtounicode{unionsqtext}{2294}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{theorem*}{Theorem}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\title{Minimal hyperspheres with Cartan symmetry}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+
+Let $E$ denote the space of real symmetric trace-free matrices of order three with its trace inner product. The unit sphere of $E\oplus\mathbb R^k\oplus\mathbb R$ is the round $S^{k+5}$. Write its points as $(U,Z,t)$. The group $G_k=SO(3)\times O(k)$ acts by conjugation on $U$ and by orthogonal transformations on $Z$. Put $P(U)=\sqrt6\operatorname{tr}(U^3)$. The involution $\sigma(U,Z,t)=(-U,Z,-t)$ commutes with this action. A hypersurface belongs to $\mathcal C_k$ if it is invariant and bounds a domain $\Omega$ with $\sigma(\Omega)=S^{k+5}\setminus\overline\Omega$.
+
+We construct a smooth embedded minimal standard hypersphere of this class, distinct from the equator, for every even $k\ge4$. The resulting even hypersurface dimensions are all $n\ge8$.
+
+The following identifiers specify the finite tables used in the proof.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{p{0.36\textwidth}l}
+Table & SHA-256 \\ \hline
+Folded base (\texttt{folded-base.model}) & \texttt{c7aca50e91fe1d8969f9bdb6afe85d42e41c95eb287961dff96ceaca5514f817} \\
+Fixed seed (\texttt{seed.model}) & \texttt{e85fb162849ca0489c643ab4f442d4d959e66ce05d3376bc7f1df77ed07deb88} \\
+Parameter table (\texttt{centers.family}) & \texttt{02118f5a042f0806dabf289600e843c5ba238c8562d7277e38866b434ea23fd6} \\
+Fit sites and ordinates (\texttt{ordinates.tsv}) & \texttt{466d580cb0283ac8ebca507b6d38a6c4c4305a0481dc1be3b374b52e60bc9b95} \\
+All inputs (\texttt{certificates/\allowbreak{}inputs/\allowbreak{}INPUTS.sha256}) & \texttt{5d12f5eb0e03f0d1c755a0f761c5341af5b6b02ca97457e6aad0efab78c7ccb0} \\
+Chebyshev transform & \texttt{437b270cd50b59a387cf26a43a6983332323338becabd82daf06d57e179bcf05} \\
+Quarter grid & \texttt{901eb41849507aaa5aa9edf68c4b6a9483adc1efe412e654dc86f1e057eb6d16} \\
+Physical parameter list & \texttt{9456b975edeacdbd91233089d16ff409cc324357f9e247dc85251aae1f06a03b} \\
+Integrated numerator partition & \texttt{205103d53f13f9c288588c748e0c357e4b6d2dbba909158f4058742808bb5380} \\
+Differentiated numerator partition & \texttt{e31b4a5ebc656b6522bb5d02e7416d4852cb30d8425093a48003da6f4409a76b} \\
+Geometry record manifest (\texttt{certificates/\allowbreak{}geometry/\allowbreak{}EXPECTED.sha256}) & \texttt{ac15cfd0ebfcf91c087adb0898ba3835889eab7ab665a11581e8c527dd29ed6c} \\
+Forcing record manifest (\texttt{certificates/\allowbreak{}forcing/\allowbreak{}EXPECTED.sha256}) & \texttt{5f5869d0ccffb1a74aec35bbf1e2ad1c8751472129df9530949c76734268bd02} \\
+Spectral record manifest (\texttt{certificates/\allowbreak{}spectral/\allowbreak{}EXPECTED.sha256}) & \texttt{388d94353fd358736c195c1f0750b95c10f4414c84788c7680108346e8409907} \\
+Eight-sphere data (\texttt{examples/\allowbreak{}data/\allowbreak{}S9/\allowbreak{}SHA256SUMS}) & \texttt{68abfb2827420e1e4a088ff36dfa982f6bcd42a5b520af9549c49d16af48a196} \\
+Ten-sphere data (\texttt{examples/\allowbreak{}data/\allowbreak{}S11/\allowbreak{}SHA256SUMS}) & \texttt{5f48d18ec9be70fba0ed07f75b6dc641a6efb753e34939daf40866e5cdc8616c} \\
+\end{tabular}
+\end{center}
+
+The inputs are in \texttt{certificates/\allowbreak{}inputs}, the record manifests in \texttt{certificates/\allowbreak{}geometry}, \texttt{certificates/\allowbreak{}forcing} and \texttt{certificates/\allowbreak{}spectral}, and the data of the two spheres in \texttt{examples/\allowbreak{}data}. The files \texttt{folded-base.model} and \texttt{seed.model} specify the initial surface and its fixed normal correction. The file \texttt{ordinates.tsv} lists each fit site with the file of its exact controls and the SHA-256 of that file. Each pair of integers $(m,e)$ represents $m2^e$. In each control file read the controls after the header and the common stretch, in increasing band order and within each band in increasing control order. For band $j$ prepend $\min(3j,14)$ zero controls to the $525-\min(3j,14)$ stored ones. Interpolate each control in $d$ and add \texttt{seed.model} once to the resulting angle. The Chebyshev transform encloses the coefficients of the interpolated controls, without the seed. The spectral wrapper creates the \texttt{results/\allowbreak{}root-parameter30/} aliases named in \texttt{centers.family} for the shipped profiles listed in \texttt{ordinates.tsv}. The five generated tables of the register are the forcing records \texttt{transform.bin}, \texttt{quarter-grid.json}, \texttt{physical-grid.json}, \texttt{integral/\allowbreak{}quarter.leaves} and \texttt{derivative/\allowbreak{}quarter.leaves}; only the first four entries of \texttt{physical-grid.json} are used. The Lobatto sites used for verification are specified separately from the fit sites.
+
+Write $s_0=|U_{\rm src}|^2$ for the squared source matrix radius, $u=y^2=q^2/(1+q^2)$ for the compact target axial square, and $r_b=\operatorname{sech}s_{\rm cyl}$ for the dilated target nonaxial radius. Off the binding put $D=U_{\rm src}/|U_{\rm src}|$; its chamber angle $\delta$ satisfies $P(D)=\sin(3\delta)$. The base turn changes the target eigenvalue angle. At fixed $u$ retain the source chamber label and invert $(1-s_0)H_a^2=u$ for $s_0$, where $H_a$ is the corrected axial scale. The radial derivative is negative on the geometry domain and at most $-1/1024$ in the spectral cases of the signed spectral proposition. The radial coordinate called $r$ in the spectral comparison is $s_0$.
+
+An axial dilation puts the minimal surface equations on a common hemisphere.
+
+\begin{proposition}
+Write $S^6_+\subset\mathbb R^6_x\oplus\mathbb R_y$ for the unit hemisphere with $y\ge0$. Let $M^5$ be a smooth two-sided hypersurface in the hemisphere which extends smoothly by reflection across $y=0$ and meets that face orthogonally. Choose a unit normal $N$ that extends by reflection. Write $e=\partial_y$, $b=\langle N,e\rangle$, $E=\nabla_M y$, $B(v,w)=\langle D_vw,N\rangle$, and $H=\operatorname{tr}_M B$. For $k\ge4$ set $d=3/(k-1)$. Replace each $(x,y)$ of $M$ by the points
+\[
+(x,y\omega/\sqrt d)/\sqrt{1+(d^{-1}-1)y^2},\qquad \omega\in S^{k-1}.
+\]
+The lift is stationary precisely when
+\[
+F_d=H-\frac{1-d}{1-(1-d)b^2} B(E,E)-3\frac{b}{y}=0.
+\]
+The same expression at $d=0$ gives Gaussian stationarity of the hypersurface $\sqrt3\,x/y$ on $y>0$, with weight $\exp(-|\sqrt3\,x/y|^2/2)$. At $y=0$ the continuous boundary value for $0\le d\le1$ is $H_{\partial M}+(3+d)B(e,e)$, where $H_{\partial M}$ uses the normal $N$ in the equatorial $S^5$.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Take the cone on $M$. Its Euclidean unit normal on a ray is $N$. At a point of its unit link the tangent projection of $e$ is $E+y(x,y)$. Its squared length is $1-b^2$. The second fundamental form of the cone vanishes on the radial direction and agrees with $B$ on link directions. Under $(x,y)\mapsto(x,y/\sqrt d)$ the cone tangent metric becomes the identity plus $(d^{-1}-1)$ times the tensor square of this projection. Its inverse subtracts the tensor square times $(1-d)/(1-(1-d)b^2)$. Multiplication of these two rank-one perturbations verifies the inverse formula.
+
+\textit{Step~2.} Rotate the new axial coordinate over $S^{k-1}$. The image cone has unit normal $(N_x,\sqrt d\,b\omega)/\lambda$, where $\lambda^2=1-(1-d)b^2$. Pairing second derivatives in the original cone directions with this normal divides the original second form by $\lambda$. Each of the $k-1$ unit angular directions has normal curvature $-db/(\lambda y)$. The two groups of tangent directions are orthogonal. Their total curvature trace at the unnormalized image of the unit link is $F_d/\lambda$. Dilation along a ray scales this trace inversely with radius. The radial curvature vanishes, so vanishing of the trace is equivalent to stationarity of the spherical link.
+
+\textit{Step~3.} For $y>0$ write $v=\sqrt3\,x/y$ and use $v$ as coordinates in the affine section of the cone. The area density of this section relative to $dA_M$ is $3^{5/2}y^{-6}\sqrt{1-b^2}$. Indeed, in coordinates $(v/\sqrt3,1)$ the horizontal section at height one has area element $dA_{v/\sqrt3}$. The component of the cone generator $(v/\sqrt3,1)$ perpendicular to this section in the cone has length $1/\sqrt{1-b^2}$. Integrating along the rays up to height $y$ gives cone volume $y^6 dA_{v/\sqrt3}/(6\sqrt{1-b^2})$ per section element. Integrating instead to unit radius gives $dA_M/6$.
+
+\textit{Step~4.} For $d>0$ the lift area divided by $|S^{k-1}|d^{5/2}$ has density
+\[
+W_d=\lambda\,y^{-6}\big(1+d(y^{-2}-1)\big)^{-3-3/(2d)}
+\]
+relative to $dA_M$. To see this, rotate the original cone before applying the axial dilation. Its unit link then has measure $|S^{k-1}|y^{k-1}dA_M$. The linear dilation has determinant $d^{-k/2}$ and multiplies the tangent area of the cone by $d^{-k/2}\lambda$. Normalization to the sphere divides this factor by $[1+(d^{-1}-1)y^2]^{(k+5)/2}$ by integration on rays. Substitution of $k=1+3/d$ gives the formula. On each compact subset of $y>0$ this density and its first variation converge to those of $W_0=\sqrt{1-b^2}\,y^{-6}\exp[-3(y^{-2}-1)/2]$. Step 3 identifies the latter area up to a constant with Gaussian area in $v$.
+
+\textit{Step~5.} A unit normal variation of the undilated link has normal component $1/(\lambda L)$ after lifting and normalizing, with $L=\sqrt{1+(d^{-1}-1)y^2}$. Step 2 gives lifted trace $LF_d/\lambda$. Thus the first variation of the area in Step 4 in direction $uN$ is $-\int_M u F_d W_d/\lambda^2\,dA_M$ for compactly supported $u$ in $y>0$. Passing to the limit there gives $F_0=0$ as the Gaussian equation. The weight and $1-b^2$ are positive there since $N\perp(x,y)$ implies $b^2\le1-y^2$.
+
+\textit{Step~6.} At $y=0$ orthogonality gives $b=0$ and $E=e$. Differentiating $b$ along $E$ gives $-B(E,E)$, since $D_E N$ is tangent to $M$ and $E$ is the tangential projection of $e$. Also $E(y)=1$ at that face. Hence $b/y$ extends smoothly with value $-B(e,e)$. The trace of $B$ on vectors tangent to the face is $H_{\partial M}$. Substitution gives the claimed boundary value. Smooth reflection gives local defining graphs even in $y$. On the normalized link substitute $y=\sqrt d\,|Z|/\sqrt{1-(1-d)|Z|^2}$ and divide the horizontal coordinates by the stretched radius $L$; the extra factors are smooth even functions of $|Z|$ near zero, so the reflected graph lifts smoothly. Indeed repeated differentiation of an even function $f$ uses the smooth even quotient $f'(y)/y=\int_0^1 f''(sy)\,ds$, also after tangential differentiation. The lifted equation therefore extends to the whole link.
+\end{proof}
+
+Cylinder coordinates isolate the dimension dependence in a first derivative of the defining function.
+
+\begin{proposition}
+Write $x=(U,t)$. On the region $0<|x|<1$ use coordinates $s>0$, $\theta\in S^5$ and $\omega\in S^{k-1}$ given by
+\[
+(x,Z)=(\operatorname{sech}s\,\theta,\tanh s\,\omega).
+\]
+Let $g(s,\theta)=0$ be a regular equation for the quotient by the axial rotations. Use the product metric $ds^2+g_{S^5}$ to take its gradient and Hessian. The lift is minimal if and only if
+\[
+\operatorname{tr}_{(\nabla g)^\perp}\nabla^2g + B_k(s)g_s=0,
+\qquad B_k=(k-1)\coth s-(k+4)\tanh s.
+\]
+The drift is strictly decreasing. Put $d=3/(k-1)$ and $q=\sqrt d\sinh s$. On bounded intervals of $\log q$ the limiting cylinder has coordinate $\log q$ and drift $3/q^2-5$.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Differentiation of the parametrization gives the round metric
+\[
+\operatorname{sech}^2 s\,(ds^2+g_{S^5}+\sinh^2 s\,g_{S^{k-1}}).
+\]
+The lifted area element is therefore the product area element of the five-dimensional level surface times $dA_{S^{k-1}}$ and $W_k=\sinh^{k-1}s\,\cosh^{-k-4}s$. For the unit normal $N=\nabla g/|\nabla g|$, the mean curvature convention $H=\sum_i\langle\nabla_{e_i}e_i,N\rangle$ gives $H=-\operatorname{tr}_{(\nabla g)^\perp}\nabla^2g/|\nabla g|$. Normal variation of the weighted area gives the equation $H=(\log W_k)'\langle N,\partial_s\rangle$. Since the curvature of the lift is constant along each orbit, these variations test full minimality. Logarithmic differentiation gives $B_k$ and
+\[
+B_k'=-(k-1)\operatorname{csch}^2s-(k+4)\operatorname{sech}^2s<0.
+\]
+
+\textit{Step~2.} Direct substitution gives
+\[
+\frac{dq}{ds}=\sqrt{d+q^2},\qquad B_k=\frac{3-5q^2}{q\sqrt{d+q^2}},\qquad
+d^{-5/2}W_k=q^{-5}(1+d/q^2)^{-(5+3/d)/2}.
+\]
+The functions $s-\log(2/\sqrt d)$ converge to $\log q$ with all derivatives on each compact subinterval of $q>0$. The weights there converge to $q^{-5}\exp[-3/(2q^2)]$. Euclidean coordinates $v=\sqrt3\,\theta/q$ give the metric $3q^{-2}(d(\log q)^2+g_{S^5})$. The limiting weight thus gives Gaussian area for $v$ up to the constant $3^{5/2}$. Its logarithmic derivative in $\log q$ is $3/q^2-5$.
+
+\textit{Step~3.} In particular, if a hypersurface on a collar is written as an angular graph over $X^4\subset S^5$, use signed normal distance $a$ from $X$ and a local coordinate $z$ on $X$. The defining equation $g=a-u(s,z)$ gives $g_s=-u_s$. The angular Fermi coordinates are independent of $s$. All other coefficients are those of the fixed product metric in Step 1. For a smooth even graph at $s=0$ the singular drift has a limit since $u_s(0,z)=0$.
+\end{proof}
+
+A single polynomial weight controls the forcing integrals at every axial parameter.
+
+\begin{proposition}
+In the axial dilation proposition write $a=|x|=\sqrt{1-y^2}$, $\lambda^2=1-(1-d)\langle N,\partial_y\rangle^2$, and let $dA$ be undilated hypersurface area. For $0\le d\le1$ the compact area density satisfies
+\[
+W_d\le 3^{9/2}e^{-3}\lambda y^3\le8\lambda y^3,
+\]
+with the last inequality strict for $y>0$. Suppose also that the center has regular angular slices. Use angular normal heights on these slices. Normalize cylinder area by the same constant as in Step 4 of the axial dilation proposition, so that its mass is $d\mu=W_d\,dA$. Give the signed test space the energy norm with squared integrand $u^2+|du|_{g_c^{-1}}^2$ against this mass. Its first variation $\ell_d$ at zero height satisfies
+\[
+\|\ell_d\|_{E^*}^2\le 8\int_M \frac{a^2}{\lambda} F_d^2 y^3\,dA.
+\]
+These formulas apply also to the limiting Gaussian cylinder.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Put $t=y^{-2}-1$. On dividing $W_d$ by $\lambda y^3$ one obtains
+\[
+R_d(t)=\frac{(1+t)^{9/2}}{(1+dt)^{3+3/(2d)}}.
+\]
+At zero the denominator is $\exp(3t/2)$. The derivative of $\log R_d$ is $(1-d)(3-3t/2)/[(1+t)(1+dt)]$. Hence $R_d(t)\le R_d(2)$. For $d>0$, setting $v=2d$ gives $(3+3/(2d))\log(1+2d)=3(1+v)\log(1+v)/v\ge3$, by integration of $1/(1+v)$. At $d=0$ the denominator at two equals $e^3$. The inequality $3^{9/2}<8e^3$ follows from $\sqrt3<7/4$ and $e^3>18$ by the exponential series. The density bound extends to $y=0$ by continuity.
+
+\textit{Step~2.} In the product cylinder let $X(s,D)$ be the unit angular position, let $n$ be its unit slice normal, and put $Q^2=1+\langle X_s,n\rangle^2$. The normal to the center in the product is $(n-\langle X_s,n\rangle\partial_s)/Q$. Thus changing angular height by $u$ gives normal speed $u/Q$ there. At the physical link the speed becomes $a u/(LQ)$, where $L=\sqrt{1+(d^{-1}-1)y^2}$. By the axial dilation proposition the physical curvature is $LF_d/\lambda$. The first variation in this gauge is consequently $-\int (aF_d/(\lambda Q))u\,d\mu$. For $d=0$ this identity follows on compact subregions of $0<y<1$ by taking the limit of the weighted first variations, then on the energy completion by the bound in Step 3. Equivalently it follows by varying the compact density in Step 5 of the axial dilation proposition.
+
+\textit{Step~3.} Cauchy's inequality and $Q\ge1$ bound the squared dual norm by $\int a^2 F_d^2 W_d/\lambda^2\,dA$. Step 1 gives the stated bound. If the common functional and energy mass are both divided by a positive constant, the squared dual norm is divided by that constant as well.
+\end{proof}
+
+The following second variation gives the coefficients for the signed spectral test on a moving angular slice.
+
+\begin{proposition}
+Write $X(s,z)$ for the meridian in the angular $S^2$, parametrized by the cylinder coordinate and the source eigenvalue angle. Let $n$ be its angular unit normal and $e=X_z/L$ with $L=|X_z|>0$. Write $b=\langle X_s,n\rangle$, $c=\langle X_s,e\rangle$, $R^2=1+b^2$, and let $J$ be the angular area ratio relative to the source $S^4$. Put $h=-\sum\kappa_i$ and $A_2=\sum\kappa_i^2$ for the four oriented angular principal curvatures. For an invariant variation by angular height $tu$, put $v=u_s-cu_z/L$. Its second area derivative at zero is the integral against the reference measure $w_d\,ds\,dA_{S^4}$ of
+\[
+JR\left[\frac{v^2}{R^4}+\frac{u_z^2}{R^2L^2}
++\frac{2hb}{R^2}uv+\frac{2b b_z}{R^2L^2}uu_z+(h^2-A_2-4)u^2\right].
+\]
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} At constant angular height $a$ let $X_a=X\cos a+n\sin a$, $n_a=-X\sin a+n\cos a$, and $L(a)=|\partial_zX_a|$. On a sufficiently small tube, the principal scale in direction $i$ is $\cos a-\kappa_i\sin a$. This follows by differentiating $X_a$ along the angular slice. Hence $J'(0)/J=h$ and $J''(0)/J=h^2-A_2-4$. The meridian direction is principal because it is fixed by the diagonal sign changes which act by nontrivial characters on the three orbit directions. It has the same unit tangent $e$ on the parallel slice.
+
+\textit{Step~2.} Write $c(a)=\langle\partial_sX_a,e\rangle$, so $c(0)=c$. The projection $\langle\partial_s X_a,n_a\rangle=b$ is independent of $a$ by orthonormality of $X,n$. Also $L'(0)=-\kappa_1L$, with the meridian curvature indexed first. Differentiating $b=\langle X_s,n\rangle$ in $z$ and $\langle X_z,n\rangle=0$ in $s$ gives $c'(0)=-b_z/L-\kappa_1 c$. Thus $(c/L)'(0)=-b_z/L^2$.
+
+\textit{Step~3.} The two meridian derivatives of the varied graph in the orthonormal frame $(\partial_s,e,n_a)$ are $(1,c(a),b+t u_s)$ and $(0,L(a),t u_z)$ at $a=tu$. The square root of their Gram determinant divided by $L(a)$ is
+\[
+Q(t)=\sqrt{1+(t u_z/L(tu))^2+[b+t u_s-t(c(tu)/L(tu))u_z]^2}.
+\]
+The orbit and meridian measures together give the integrand $J(tu)Q(t)$. At zero, $Q=R$ and $Q'=bv/R$. The angular square in the radicand contributes $u_z^2/(R L^2)$ to $Q''(0)$. The last square and the derivative of its normalizing factor give $v^2/R^3+2b b_z u u_z/(R L^2)$. The product rule applied to $J(tu)Q(t)$ gives the displayed formula. The calculation extends across regular reflected faces by continuity.
+\end{proof}
+
+A negative signed second variation excludes the great sphere.
+
+\begin{proposition}
+Every smooth $G_k$-invariant minimal hypersurface in the signed class which has a negative signed area variation supported in $0<|(U,t)|<1$ differs from every great sphere. Here $k\ge2$.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} An invariant great sphere has an invariant normal line. The connected groups $SO(3)$ and $SO(k)$ fix every vector on this line. A trace-free symmetric matrix commuting with all rotations is zero, and the only vector fixed by $SO(k)$ in $\mathbb R^k$ is zero. Thus its equation is $t=0$.
+
+\textit{Step~2.} In the cylinder of the cylinder equation the equator consists of fixed angular slices $S^4\subset S^5$. In this chart the angular normal height has quadratic form
+\[
+\int w_d\,(u_s^2+|\nabla_{S^4}u|^2-4u^2)\,ds\,dA_{S^4}
+\]
+up to a common positive multiplier. This is the angular second variation with $J=R=L=1$ and $b=c=h=A_2=0$. The same formula follows from differentiating the four parallel factors $\cos a$ at $a=0$. On this equator $\sigma$ sends $D$ to $-D$ and reverses $e_t$. Thus the signed height vanishes at the central seam $z=0$, where $D$ and $-D$ are conjugate.
+
+\textit{Step~3.} The angular measure of an invariant test on $0\le z\le\pi/6$ is proportional to $\cos(3z)\,dz$. The function $v=\sin(3z)$ satisfies $-(\cos(3z)v')'=18\cos(3z)v$. Write $u=vf$. Integration by parts gives
+\[
+\int_0^{\pi/6}\cos(3z)(u_z^2-18u^2)\,dz
+=\int_0^{\pi/6}\cos(3z)v^2 f_z^2\,dz\ge0.
+\]
+The quotient is regular at the seam by oddness. The boundary term $\cos(3z)vv'f^2$ vanishes at both ends. The negative variation in the assertion contradicts Step 2.
+
+\textit{Step~4.} At a stationary hypersurface a compactly supported variation has the same second area derivative as its scalar normal speed in any transverse chart. To see this, reparametrize its images as transverse graphs. The first derivative of the graph family is determined by its normal component, and the term containing its second derivative is multiplied by the vanishing first variation. This also proves the assertion when the negative direction is exhibited in a moving angular chart. A negative vector in the completion of smooth compactly supported signed tests may be approximated by such tests when the signed quadratic form is bounded in the energy norm.
+\end{proof}
+
+A maximum estimate for the angular height gradient controls the slope in the stationary graph continuation.
+
+\begin{proposition}
+In the product cylinder let $a$ be signed angular distance from the center slice at each $s$. Put $Q=|\bar\nabla a|$ in the product metric and $\nu_0=\bar\nabla a/Q$. Use $H_W=H-B_k\langle\nu,\partial_s\rangle$ with the trace convention of the cylinder equation. On the tube write $QH_W(\{a=\mathrm{constant}\})=F+aL$. Suppose
+\[
+1\le Q\le M,\quad |\bar\nabla^2a|_{\rm op}\le K,\quad |\bar\nabla\bar\nabla^2a|\le T,
+\quad |L|\le D,\quad |\bar\nabla L|\le E,\quad K\ge1.
+\]
+The tensor norm for the third derivative bounds evaluation on three unit vectors. Suppose a smooth oriented graph $S$ satisfies $H_W(S)=\Phi$ for an ambient function $\Phi$. Require $|F|,|\Phi|\le f\le1$ and $|\bar\nabla F|,|\bar\nabla\Phi|\le g$. On $S$ assume $|a|\le h$, $|\nabla_S a|\le1/4$, and $\langle\bar\nabla a,\nu\rangle>0$. Choose $A>0$ so that
+\[
+A^2\ge2(D+4T+17K^2+3K),\qquad A^2h\le K.
+\]
+For finite $k$ suppose the graph is smooth and even at the axial face. Require the height and its gradient to tend to zero at the binding and, if $d=0$, also as $\log q$ tends to $-\infty$. Then with $H_*=\sup_S|a|$ one has
+\[
+\sup_S|\nabla_S a|\le
+(A+16K+2E/A^2)H_* +2[(1+M)g+3Kf]/A^2
++\sqrt{2D H_*^2+2(1+M)fH_*}.
+\]
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Put $p=\nabla_S a$, $P=|p|$, $U=\nabla_S^2a$, $C=\bar\nabla^2a$ and $\omega=\langle\bar\nabla a,\nu\rangle$. Then $\omega^2=Q^2-P^2$ and $\omega>3/4$. Let $\mathcal D=\Delta_S+B_k\langle\partial_s,\nabla_S\rangle$. Tracing the ambient Hessian on $S$ and substituting the equation on $S$ gives
+\[
+\mathcal Da=-(F+aL)+\omega\Phi+C(\nu_0,\nu_0)-C(\nu,\nu).
+\]
+Indeed on the level surface through the point the same trace plus $B_k\partial_s a$ equals $-QH_W$ of that level. Since $|\nu-\nu_0|\le2P$, it follows that $|\mathcal Da|\le(1+M)f+D|a|+4KP$.
+
+\textit{Step~2.} Maximize $Z=P^2+A^2 a^2$. At a positive maximum one has $U(p,\cdot)=-A^2a\,p^\flat$. The spherical factor here has unit curvature and the cylinder metric is the product metric. Write $S_1$ for the shape operator of the graph in this product. The restriction identity $U=C|_{TS}+\omega S_1^\flat$ gives $|S_1p|\le3KP$. Let $\Pi_0,\Pi$ denote the projections orthogonal to $\nu_0,\nu$. At the maximum
+\[
+\bar\nabla_p\nu_0=\Pi_0 C^\sharp p/Q,
+\qquad \bar\nabla_p\nu=(\Pi C^\sharp p+A^2a p)/\omega .
+\]
+The projection difference has operator norm $P/Q$. Also $1/\omega-1/Q=P^2/[\omega Q(Q+\omega)]\le P^2$. Thus the difference of the two normal derivatives has norm at most $2KP^2+2A^2|a|P$. Differentiating the definition of $\omega$ gives $|p(\omega)|\le KP+3KP^2\le 3KP$.
+
+\textit{Step~3.} Differentiate Step 1 along $p$. The term $p(aL)$ has absolute value at most $DP^2+E|a|P$. In the difference of the two curvature contractions the terms differentiating $C$ are bounded by $4TP^2$. Those differentiating the normals are bounded by $8K^2P^2+4KA^2|a|P$ using Step 2. Consequently
+\[
+p(\mathcal Da)\ge-(D+4T+8K^2)P^2-(E+4KA^2)|a|P-[(1+M)g+3Kf]P.
+\]
+
+\textit{Step~4.} In the Bochner formula for $\mathcal D$, the Ricci term on $p$ is $\mathrm{Ric}_S(p,p)-\nabla_S^2\log w_d(p,p)$. The Gauss equation gives the sum of ambient sectional curvatures, $H\langle S_1p,p\rangle$ and $-|S_1p|^2$. The ambient sum is nonnegative. The Hessian of $\log w_d$ on the graph equals $B_k'\langle p,\partial_s\rangle^2+B_k\langle\nu,\partial_s\rangle\langle S_1p,p\rangle$ on $(p,p)$. Subtracting it leaves the nonnegative term $-B_k'\langle p,\partial_s\rangle^2$. Substitution of the graph equation and Step 2 bound the Ricci term below by $-(9K^2+3K)P^2$. The Bochner formula follows by differentiating $|\nabla_S a|^2/2$ in a normal frame, commuting one pair of covariant derivatives and differentiating the drift. Adding half the weighted Laplacian of $A^2 a^2$ now gives at the maximum
+\[
+\tfrac12 A^2 P^2\le [(E+8KA^2)H_*+(1+M)g+3Kf]P + A^2[D H_*^2+(1+M)fH_*].
+\]
+At an axial face maximum the same computation holds by taking limits from the interior. Reflection gives a smooth double there. At the face $\partial_s$ is tangent to the graph and has unit length. In smooth product coordinates on the graph, its tangent projection has axial coefficient one and angular coefficients zero there. At a critical point of $Z$ its first derivatives vanish. Taking a limit on the normal meridian gives $B_k\langle\partial_s,\nabla_S Z\rangle\to(k-1)\nabla_S^2Z(\partial_s,\partial_s)\le0$. The nonnegative term involving $-B_k'$ may be discarded before taking this limit. The binding condition ensures attainment unless $Z$ is zero. The positive root bound $x^2\le bx+c\Rightarrow x\le b+\sqrt c$ and $\sqrt Z\le P+AH_*$ give the claim.
+\end{proof}
+
+The intrinsic slope proposition uses a parallel trace difference determined by angular geometry.
+
+\begin{lemma}
+Write $S_0$ for the angular shape operator, $v=\langle X_s,n\rangle$ for angular normal velocity, and $T_0$ for the tangential velocity at fixed labels. Extend $F=QH_W(\{a=0\})$ constantly in the angular distance coordinate. With $P_a=I-S_0\tan a$, the coefficient in the proposition is
+\[
+L=\frac{\tan a}{a}\left(\operatorname{tr}[(I+S_0^2)P_a^{-1}]+\frac{\langle P_a^{-1}\nabla v,\nabla v\rangle}{1+v^2}\right).
+\]
+Use its continuous value at zero. The gradient $\nabla v$ in this expression uses the center angular metric.
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} The angular tube is $X_a=X\cos a+n\sin a$. Differentiating $n\cdot X=n\cdot X_i=0$ gives $n_s=-vX-S_0T_0-\nabla v$. Thus the tangential shift at distance $a$, expressed in the original label coordinates, is $T_a=T_0-\tan a\,P_a^{-1}\nabla v$. At fixed ambient angular point one has $a_s=-v$. The angular normal is $n_a=-X\sin a+n\cos a$ and $Q^2=1+v^2$.
+
+\textit{Step~2.} The angular tangent Hessian of $a$ is minus the parallel shape operator $S_a=(S_0+I\tan a)P_a^{-1}$. Its angular entries with $n_a$ vanish. Its mixed entry with $\partial_s,n_a$ also vanishes because $v$ is constant on angular normal rays. Its $ss$ entry is $-v_s+\langle T_a,\nabla v\rangle$, by differentiation at fixed ambient angular point. Substituting $\nu_0=(n_a-v\partial_s)/Q$ into the trace formula of Step 1 of the proposition gives
+\[
+Q H_W(\{a=\mathrm{constant}\})=\operatorname{tr}S_a+(v_s-\langle T_a,\nabla v\rangle)/Q^2+B_k v.
+\]
+Subtracting its value at zero and dividing by $a$ gives the formula.
+\end{proof}
+
+The signed seam supplies boundary values for a radial comparison on short cylinder strips.
+
+\begin{proposition}
+Use the notation of the preceding intrinsic slope estimate. Let $0\le d\le1$, and put $I_c=\{3/8\le q\le11\}$, $I_b=\{1/3\le q\le12\}$. Let $u$ be a smooth signed angular graph with $|\nabla_Sa|\le1/16$, $|u_z|\le2$, and positive normal pairing. Assume on $I_b$ that $Q\le2$, $|\bar\nabla^2a|_{\rm op}\le5$, $|L|\le31$ and $|F|,|H_W(S)|\le f\le1$. Give $[0,\pi/6]$ the angular probability measure $3\cos(3z)\,dz$. Suppose its center energy norm $N$ satisfies
+\[
+N^2\ge\int_{I_b}\int_0^{\pi/6}\frac{w_d(s)}{64}\,u_z^2\,3\cos(3z)\,dz\,ds.
+\]
+Then
+\[
+\sup_{I_c}|u|\le\frac{129}{128}(2^{-41}+2^{17}N)+\frac{f}{2048}.
+\]
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} The drift $B=(3-5q^2)/(q\sqrt{q^2+d})$ has absolute value at most $22$ on $I_b$. The weight $w_d=q^{-5}(1+d/q^2)^{-(5+3/d)/2}$ has its minimum there at an endpoint. At $q=12$ one has $w_d\ge12^{-5}(1-4/144)>2^{-18}$. At $q=1/3$ the inequality $\log(1+9d)\le9d/(1+5d/3)$ follows by differentiating, since $(1+5d/3)^2\le1+9d$ for $0\le d\le1$. Hence $w_d\ge3^5 e^{-27/2}>3^{-9}>2^{-18}$ there. The formulas extend to zero by taking limits. Every $s_0$ of $I_c$ has its entire interval of radius $h=1/256$ in $I_b$, by integrating $ds=dq/\sqrt{q^2+d}$ on the two buffers.
+
+\textit{Step~2.} Each half of this interval has integral of $w_d/64$ greater than $2^{-32}$. On each half one may thus choose a slice with $\int u_z^2\,3\cos(3z)\,dz\le2^{32}N^2$. With $e=2^{-42}$ the reciprocal angular density has integral $\log\cot(3e/2)/9$ from zero to $\pi/6-e$. This integral is less than $4$, since $\tan t\ge t$ and $42\log2<36$. The seam has $u=0$. On the two chosen slices Cauchy's inequality up to $\pi/6-e$ and $|u_z|\le2$ on the remaining interval give $|u|\le T=2^{-41}+2^{17}N$.
+
+\textit{Step~3.} Write $\mathcal D=\Delta_S+B\langle\partial_s,\nabla_S\rangle$, $C=\bar\nabla^2a$ and $P=|\nabla_Sa|$. The graph and parallel level normals satisfy $\|\nu\otimes\nu-\nu_0\otimes\nu_0\|_{\rm op}=P/Q$. Their projection difference has rank at most two. The two trace identities in the preceding intrinsic slope estimate therefore give
+\[
+|\mathcal Da|\le3f+31|a|+10P,\qquad
+\mathcal Ds=B+H_W(S)\langle\nu,\partial_s\rangle.
+\]
+The second identity uses $\bar\nabla^2s=0$. The tangential projection of $\partial_s$ on the parallel level has length $1/Q$, because the angular component of $\bar\nabla a$ has length one. Projection on the graph consequently gives $|\nabla_S s|^2\ge(1-P)^2/Q^2\ge225/1024$.
+
+\textit{Step~4.} Let $U$ be the maximum of $|u|$ between the chosen slices. At an interior positive maximum of either $\pm a-[T+t(h^2-(s-s_0)^2)]$, with $t>0$, one has $P\le2th$. The drifted Laplacian at that point is at least $jt-3f-31U$, with $j=2(225/1024-33h)>1/8$, by Step 3. This contradicts the maximum condition whenever $jt>3f+31U$. Both slice boundaries and the seam satisfy the upper comparison. The regular lifted angular chart includes the focal orbit in its interior. Taking the infimum in $t$ gives $U\le(jT+3h^2 f)/(j-31h^2)$. The coefficients satisfy $j/(j-31h^2)<129/128$ and $3h^2/(j-31h^2)<1/2048$.
+\end{proof}
+
+The intrinsic gradient of the angular distance bounds the derivative of the graph height $u$ in the center energy metric.
+
+\begin{lemma}
+Write $g_c$ for the induced product metric on the center. On an angular normal tube $|a|\le h$ suppose $|S_0|_{\rm op},|\nabla_X b|\le K$, where $b=\langle X_s,n\rangle$ and $\nabla_X$ is the gradient along the angular slice. Then
+\[
+|du|_{g_c^{-1}}\le\frac{1+2Kh}{1-P}\,P,
+\qquad P=|\nabla_Sa|<1.
+\]
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} For a center tangent vector let $\xi$ be its time component and $U$ its angular component tangent to the slice. Its length squared is $(1+b^2)\xi^2+|U|^2$. At constant height its time component is unchanged and its angular normal component is $b\xi$. Its angular tangent component, identified by parallel translation on the normal circle, is
+\[
+(\cos a\,I-\sin a\,S_0)U-\xi\sin a\,\nabla_X b.
+\]
+Indeed angular differentiation of $X\cos a+n\sin a$ gives the first factor. If the time velocity has tangential part $T$, the tangential part of $n_s$ is $-S_0 T-\nabla_Xb$ by differentiating $\langle n,X_D\rangle=0$ along time. The triangle inequality gives the fixed-height differential norm at most $1+2Kh$ from $g_c$ to the ambient product metric.
+
+\textit{Step~2.} The graph differential adds $Y_a\,du$ to this map, with $|Y_a|=1$. Differentiate $a=u$ along the resulting tangent of a center unit vector to obtain $|du(v)|\le P(1+2Kh+|du(v)|)$. Taking the supremum proves the bound.
+\end{proof}
+
+The local physical equation gives compactness at fixed dimension from a bound on the first jet.
+
+\begin{lemma}
+Let $m>2$. On a ball in $\mathbb R^m$ let smooth graphs $v$ solve $\partial_i A^i(x,v,Dv)=b(x,v,Dv)$ with uniformly bounded $v,Dv$. Suppose the coefficients have bounded derivatives of every fixed order on an open neighborhood of the bounded jet set, and $A_p$ is symmetric with fixed ellipticity bounds there. On every smaller ball the solutions have uniformly bounded derivatives of every fixed order. The same equation bootstraps a $C^3$ solution to smoothness.
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} For $z=\partial_l v$ the weak equation is $\operatorname{div}(A_p\nabla z)=\operatorname{div}G$ with $G^i=b\delta_l^i-A^i_{x_l}-A^i_vz$. Both $G$ and $z$ are bounded. Testing with $\eta^2z$ for an interior cutoff bounds $\int|D^2v|^2$ on smaller balls by ellipticity and Cauchy's inequality. Testing with $\eta^2(z-l)_+$ gives
+\[
+ \int_{B_t}|\nabla(z-l)_+|^2\le C(s-t)^{-2}\int_{B_s}(z-l)_+^2+C|B_s\cap\{z>l\}|. 
+\]
+The same constants work for $-z$. Here the balls are concentric and $t<s$.
+
+\textit{Step~2.} On $B_{2R}$ subtract the minimum of $z$, divide by its oscillation $M>0$, and scale $R$ to one. The normalized function $w$ takes values in $[0,1]$. The last term in Step 1 gains the factor $(R/M)^2$. Replacing $w$ by $1-w$ if necessary gives $|B_1\cap\{w\le1/2\}|\ge |B_1|/2$. Fix an integer $J\ge2$ and suppose $R/M\le2^{-J}$. At levels $l_j=1-2^{-j}$ for $1\le j\le J$, the energy on $B_1$ above $l_j$ is at most $C4^{-j}$. Clip $w-l_j$ between zero and $l_{j+1}-l_j$. The $L^1$ Poincaré inequality on $B_1$ bounds its integral by $C$ times the integral of its gradient since it vanishes on at least half the ball. By Cauchy's inequality,
+\[
+ |B_1\cap\{w>l_{j+1}\}|^2\le C|B_1\cap\{l_j<w<l_{j+1}\}|. 
+\]
+Summation bounds the measure above $l_J$ by $C/\sqrt{J-1}$. The rescaled excess $y=2^J(w-l_J)_+$ takes values in $[0,1]$ and satisfies Step 1 at nonnegative levels with a bounded last coefficient. Put $r_i=1/2+2^{-i-1}$, $a_i=(1-2^{-i})/2$ and $Y_i=|B_{r_i}\cap\{y>a_i\}|$. The ball Sobolev inequality with exponent $2m/(m-2)$ applied to a cutoff of $(y-a_i)_+$ gives $Y_{i+1}\le(C16^iY_i)^{m/(m-2)}$. Indeed the squared gradient integral on the intermediate ball is bounded by $C4^iY_i$ by Step 1, and the next level increment is $2^{-i-2}$. An induction with $Y_i\le c b^{-i}$ for sufficiently large $b$ and sufficiently small $c$ gives convergence to zero when $Y_0\le c$. Choose $J$ to ensure this. It follows that $\operatorname{osc}_{B_{R/2}}z\le(1-2^{-J-1})M$, or $M<2^J R$. Iterating over nested balls gives a uniform interior Hölder estimate for $Dv$, taking an exponent $0<\alpha<1$ with $4^{-\alpha}>1-2^{-J-1}$. The case $M=0$ is immediate.
+
+\textit{Step~3.} In nondivergence form the symmetric coefficient is $A_p$, with source $b-\sum_i(A^i_{x_i}+A^i_v v_i)$. Both are uniformly Hölder on smaller balls. After rescaling a nested ball to $B_4$, apply Dong and Kim, *On $C^1$, $C^2$, and weak type-$(1,1)$ estimates for linear elliptic operators*, Theorem 1.6. The strong $W^{2,2}$ hypothesis holds by Step 1. The Hölder bounds give Dini mean oscillation for both coefficient and source. The concluding modulus estimate in the proof of that theorem gives an interior $C^{2,\beta}$ bound for some $\beta>0$. In fact its smoothed moduli sum terms with weights $2^{-i}$ at scales $\min(1,\kappa^{-i}r)$ for fixed $0<\kappa<1$. For $0<\beta<\alpha$ with $\kappa^{-\beta}<2$ these sums and their Dini integrals are bounded by $Cr^\beta$, after reducing $\beta$ to accommodate the power term of the estimate. The interior Hessian $L^1$ norm in that formula is bounded by Step 1.
+
+\textit{Step~4.} For a linear nondivergence equation $a^{ij}w_{ij}=F$ with Lipschitz coefficients and $F\in L^2$, writing it as a divergence equation gives a source bounded in $L^2$ by $C(\|F\|_2+\|Dw\|_2)$. Test the divergence form with a backward difference quotient of a cutoff squared times the corresponding forward difference quotient of $w$, with a minus sign. The principal term controls the squared gradient of the forward quotient on a smaller ball. The coefficient difference term is bounded by the Lipschitz constant times $|Dw|$. The backward quotient on the source test has $L^2$ norm bounded by the gradient norm of the cutoff test. Cauchy's inequality absorbs these terms and gives the interior $W^{2,2}$ estimate. Differentiate the equation of Step 3. Its coefficients are now Lipschitz, and the differentiated source and the differentiated coefficient times the known Hessian are Hölder. Apply this $W^{2,2}$ estimate and Theorem 1.6 again on smaller balls. Iteration gives uniform interior bounds of each fixed order. For a $C^3$ solution use difference quotients in place of each new derivative. Their sources have the same uniform Hölder bounds by integration of the derivatives already controlled along coordinate segments. The uniform estimates and passage to the limit justify the differentiation.
+\end{proof}
+
+The compact physical hypersurfaces allow continuation with estimates in the cylinder metric.
+
+\begin{proposition}
+Fix $k\ge4$. Let $M$ be a smooth embedded standard sphere of the signed class with a regular equivariant angular normal tube. Write $X(s,D)$ for its angular slices, $n$ for their unit normal and $Y=X\cos a+n\sin a$ for the angular tube. Let $D$ run over the unit matrix sphere. At the axial face require an embedded limiting slice with an angular tube and a smooth even extension of $X,n$ in the signed axial variable. At the binding put $r=\operatorname{sech}s$. Require
+\[
+X=(D,0)+O(r^2),\qquad n=(0,1)+O(r^2)
+\]
+with the same estimates under angular differentiation and $r\partial_r$ through order three. Orient $n$ so that signed displacements satisfy $u(s,-D)=-u(s,D)$.
+
+Let $\Psi$ be smooth in a physical neighborhood of the tube, invariant under $G_k$ and odd under $\sigma$. Suppose $M$ has physical trace $\Psi|_M$. Consider physical area plus $(1-\tau)$ times swept volume with integrand $\Psi$, choosing the sign so that stationarity prescribes the trace $(1-\tau)\Psi$. Let $g_c$ be the induced product cylinder metric on the center. Let $E$ be the signed energy completion of smooth compactly supported interior tests with squared density $u^2+|du|_{g_c^{-1}}^2$ against its weighted cylinder area.
+
+Impose bounds $|u|\le h$, $|du|_{g_c^{-1}}\le p$ with $0<h,p\le1/128$, and any auxiliary open bound on the intrinsic angular distance gradient that contains the center. Require a larger embedded angular tube about the closed height range. Assume that each smooth compact physical solution in the closed bounds improves every bound by a fixed positive margin. Suppose the angular Hessian at each such solution extends to a bounded form with trivial kernel on $E$. Then there exists a smooth embedded minimal hypersphere in the signed class. If the area Hessian there has a strictly negative signed direction, the sphere differs from every great sphere.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} On the regular cylinder a graph has parametrization $(s,Y(s,D,u(s,D)))$. These coordinates and their angular normal are transverse on every closed bounded time interval in the interior. Near the axial face use the physical axial vector $Z$ as coordinate. The variables satisfy $s=\operatorname{artanh}|Z|$. Even extension makes $Y$ smooth in $(Z,D,a)$ at zero. The regular limiting tube gives smooth physical graph charts there. Bounds for $u_s$ and the angular derivatives give physical first derivative bounds on smaller fixed charts for all the graphs under consideration.
+
+\textit{Step~2.} Near the binding put $\xi=rD$ and consider the map $\Xi(\xi)=rY_U(s,D,u)$. The center metric tends to $ds^2+g_{S^4}$ in these coordinates. On a sufficiently small punctured ball the gate gives $|r\nabla_\xi u|\le5p$, since $r_s=-r\tanh s$. The difference $\Xi(\xi)-(\cos u)\xi$ and its first Euclidean derivative have bounds $O(r^3)$ and $O(r^2)$, uniformly on the gate, by the endpoint hypotheses. The differential of $(\cos u-1)\xi$ has norm at most $h^2/2+5hp$. After defining $\Xi(0)=0$ and shrinking the ball, $\Xi-I$ has Lipschitz constant less than $1/2$. This follows by integrating on segments, splitting at zero if necessary. The map is injective and its image contains the concentric ball of half the radius. Indeed the equation $\xi=b-(\Xi-I)(\xi)$ is a contraction on the closed ball for such $b$. The same derivative argument bounds the Lipschitz constant of $rY_t$. Thus the hypersurfaces are single physical graphs $t=g(U)$ there, times the axial orbit direction in the smooth coordinate $(U,t,\omega)\mapsto(U,\sqrt{1-|U|^2-t^2}\,\omega,t)$. These graphs and those of Step 1 give a fixed finite physical graph cover with uniform first derivative bounds for this $k$.
+
+\textit{Step~3.} A smooth signed graph has $g(0)=0$, $dg(0)=0$ and $d^2g(0)=0$. Oddness gives the first and third identities. The differential is a conjugation-invariant linear form on trace-free matrices, giving the second. Therefore its angular displacement and its first angular and $r\partial_r$ derivatives are $O(r^2)$ on the binding end. To see this directly, divide the physical equation by $r$. Its left side is $Y_t$ and its right side is $g(rY_U)/r$. The angular height derivative of their difference tends to one as $r\to0$, $u\to0$. The equation itself first gives $\sin u=O(r^2)$ on the height gate. Differentiation gives the stated estimates. This division also shows that a small signed physical $C^{2,\alpha}$ perturbation of a smooth solution has close angular height and first derivatives up to the binding. On the common ball the difference of the physical graph functions vanishes with its first derivative at zero, so division by $r$ and application of one scaled derivative are continuous from $C^2$ to the uniform norm. The assertion on the remaining charts follows from transversality and compactness.
+
+\textit{Step~4.} Write $q_u=|\bar\nabla(a-u)|$ on the graph, extending $u$ constantly in the $a$ coordinate. Its physical normal speed under angular velocity $z$ is $rz/q_u$. This follows because $d(a-u)(Y_a)=1$ and the physical base metric is $r^2$ times the product metric. A smooth signed physical normal Jacobi field $v$ thus gives angular velocity $z=q_uv/r$. Its scalar function on the physical binding graph is odd and conjugation invariant. Hence $v=O(r^3)$ with corresponding differentiated estimates. The speed $q_u$ and its first scaled derivatives are bounded there by the smooth graph equation in Step 3 and the endpoint assumptions. Consequently $z$ and its first scaled derivatives are $O(r^2)$. At the axial face it is regular and even. It belongs to $E$. At large $s$ use cutoffs of bounded derivative and the integrability of $w_d$. At $s=0$ use cutoffs on $[\epsilon,2\epsilon]$ whose squared gradient contributes $O(\epsilon^{k-2})$, since the weight there is $O(s^{k-1})$.
+
+\textit{Step~5.} At a critical point the bilinear Hessians in two graph charts agree after identification of their normal velocities. On compact sets of the open cylinder this is the second derivative chain rule, with the acceleration term multiplied by the zero first variation. A smooth signed physical kernel vector therefore gives $D^2\mathcal I_\tau(u)[z,w]=0$ for every smooth compactly supported signed $w$. Boundedness and density give this identity for every $w\in E$. The kernel assumption gives $z=0$, hence $v=0$.
+
+\textit{Step~6.} In physical round normal graphs the linearization is symmetric and elliptic on the compact hypersurface. It preserves signed functions. Adding a sufficiently large positive mass makes its form an equivalent signed $H^1$ inner product by ellipticity and Cauchy's inequality. Hilbert space representation gives its weak inverse. The mass is compact relative to this inverse. Indeed after localization in a finite atlas, the squared $L^2$ norm of the Fourier tail beyond frequency $N$ is at most $N^{-2}$ times the squared gradient norm on a periodic chart box. The unshifted operator is thus identity minus a compact self-adjoint operator for the new inner product. A signed weak kernel field satisfies the full equation by signed group averaging. The local difference quotient estimate in Step 4 of the physical regularity lemma and its iterates for smooth linear coefficients give $H^{j+2}$ regularity for $H^j$ data. For the induction differentiate the weak equation, treating coefficient derivatives times previously bounded derivatives as sources on smaller charts. The kernel is therefore smooth and zero by Step 5. Identity minus a compact operator with zero kernel is bounded below, for a sequence contradicting this has a convergent normalized subsequence by compactness. Its range is closed and its orthogonal complement is zero. This gives a weak inverse, and the same local estimates give a bounded inverse from signed $H^j$ to signed $H^{j+2}$. Take an integer $j>(k+4)/2+3$. The normal graph equation is continuously differentiable between these spaces since the top derivatives enter linearly with smooth first-jet coefficients. For the local composition estimate, use Hölder's inequality in each differentiated product, placing an order-$l$ derivative of an $H^j$ factor in $L^{2j/l}$ by the ball Sobolev inequalities for $1\le l\le j$. Undifferentiated factors are bounded. Applying these estimates to the first two derivatives of a smooth composition and integrating on the segment between two arguments gives continuous differentiability. The implicit function theorem, the Sobolev embedding into $C^3$, and Step 3 continue each solution strictly inside the bounds. The physical regularity lemma makes these solutions smooth.
+
+\textit{Step~7.} Consider smooth solutions in the closed gate with parameters tending to $\tau$. Write their physical equations in the charts of Steps 1 and 2 as $\partial_iV^i(x,g,Dg)=b(x,g,Dg,\tau)$. The symmetric matrix $V^i_{p_j}$ is uniformly elliptic on the bounded gradient range by the graph area formula on these compact charts. The physical regularity lemma gives uniform interior bounds of every fixed order. Smaller charts still cover the graphs. A convergent subsequence gives a compact embedded smooth signed limit solving the prescribed equation. The graph coordinates and their first derivatives converge in the open cylinder, so the limit lies in the closed bounds. Steps 1 through 3 control both ends.
+
+\textit{Step~8.} Continue the solution at the center, where $\tau=0$. The local uniqueness of Step 6 and compactness of Step 7 continue its branch up to $\tau=1$. Indeed a sequence approaching the supremum of a maximal continuation interval has a smooth limit strictly inside the bounds. Step 7 gives convergence in the topology of Step 6 on a subsequence. The local solution map at the limit contains this subsequence eventually by local uniqueness. Local uniqueness then extends the branch past an interior endpoint. The physical graph path preserves the smooth diffeomorphism type and the coorientation. Its signed symmetry exchanges the cooriented sides, as at the initial center. At $\tau=1$ stationarity is minimality. The signed equator proposition proves the last assertion.
+\end{proof}
+
+The folded chart gives a smooth physical reference and a prescribed force at the binding.
+
+\begin{lemma}
+In the folded chart let $r=|U|=\sin\beta$, $s=r^2$, $p=P(U)$ and $w=p/r^3$. Use the normal angle with the fixed odd seed and the odd Legendre bands of degree $2j+1$ with common radial multiplier $z^{3/2}$, where $z=s/[\tau+(1-\tau)s]$, $0<\tau<1$. Let the radial splines have degree thirteen and simple interior knots. Require their first $\min(3j,14)$ controls to vanish in band $j$. Assume the chart has positive axial scale, strict radial descent and embedded slices with a buffered regular angular tube. For each finite $k$ its axial lift is an embedded standard sphere of the signed class. It admits smooth approximations preserving every strict tube, variation, curvature and spectral inequality used in the uniform cylinder gates proposition. A smooth signed ambient prescribed force on each such approximation can agree with the center trace and have arbitrarily small height derivative of its angular volume density, with arbitrarily small loss in the frozen scalar and gradient bounds.
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} With $z$ on the first clamped span the ascending basis function of index $i$ vanishes to order at least $i$. In the knot recursion reaching this index requires at least $i$ factors with left knot zero. Thus for $j\le4$ the spline on this span is divisible by $z^{3j}$, and for $j\ge5$ it vanishes. A term with angular monomial $w^{2l+1}$, $l\le j$, has a numerator $s^{3j+3/2}w^{2l+1}=s^{3(j-l)}p^{2l+1}$. All other radial factors are smooth in $s$. The fixed odd Chebyshev seed of degree $2j+1$ has the same property since its multiplier contains the corresponding power of $r^3$. Hence the angle is a smooth odd invariant function of the matrix entries at the binding.
+
+\textit{Step~2.} The base height before normalization is $p a(s)$. Its turn is the angle with tangent $w\sqrt{1-w^2}\,s^3 f(s,p^2)$ for a smooth coefficient $f$. Before unit normalization its matrix component is
+\[
+\frac{(1-p^2f)U+sp f\,\nabla P(U)/3}{\sqrt{1+p^2(s^3-p^2)f^2}}.
+\]
+Indeed $\nabla P(U)-3pU/s$ is tangential to the source matrix sphere, and has squared norm $9(s^3-p^2)/s$. This identity follows from $\nabla P=3\sqrt6(U^2-sI/3)$ and $\operatorname{tr}(U^4)=s^2/2$. The formula proves smoothness also at a repeated eigenvalue. The base differential in matrix directions is the identity at the binding. Its unit normal is smooth, and its angular correction has order $r^3$ there by Step 1. The compact normal graph and its axial dilation thus give a regular matrix-disk graph with matrix differential a positive multiple of the identity. In the matrix direction $D$ of the source its unit angular point is $(D,0)+O(r_b^2)$ and its angular normal is $(0,1)+O(r_b^2)$, where $r_b$ denotes the physical nonaxial radius. These estimates hold with angular and $r_b\partial_{r_b}$ derivatives by the smooth matrix formulas and positive radial differential. The constants may depend on the fixed $k$.
+
+\textit{Step~3.} At the other end use signed source axial coordinate $c=\cos\beta$. The matrix and height components are even in $c$, the axial coordinate has the form $cG(c^2,D)$ with positive $G$, and the final spline span extends across $c=0$. After dilation and normalization the target axial vector is the source axial vector times a positive smooth even scale. Its differential in the collapsed vector directions is an isomorphism. At the binding it is the matrix differential of Step 2 that is invertible. The inverse function theorem in these two coordinates gives the smooth lifted endpoint charts. Between them a fixed target radius and the embedded slice determine the source matrix direction, and radial descent then fixes the source radius. Each axial orbit is parametrized by its own unit direction where it has positive radius. This gives immersion and injectivity on the standard parameter sphere. The compact injective immersion is an embedding. Its normal is cooriented and reverses under $\sigma$. The two local sides extend to the two domains of an embedded sphere, so $\sigma$ exchanges them.
+
+\textit{Step~4.} Across an interior knot the two polynomial pieces agree to order twelve. This follows by twelve applications of the derivative-control recursion, ending in a continuous piecewise linear spline. Their difference is a multiple of the thirteenth power of the distance to the knot. Replace the switch between them by a smooth cutoff in a neighborhood of width $e$. The change tends to zero through six derivatives, with bound $O(e^7)$. The finitely many modified collars lie in the regular cylinder and the ends retain their exact maps. Averaging is unnecessary since the angular factors keep their symmetries. The inverse charts, metrics, tube tensors and first-variation coefficients converge uniformly there. The area Hessians converge in energy operator norm by Cauchy's inequality applied to their coefficient matrices. The squared energies are relatively equivalent with constants tending to one. The same reasoning and finite total mass give convergence of the first variations in dual norm. Strict inequalities and buffered tube injectivity persist, using local inverse charts and separation of nonlocal pairs on the modified compact region. The interpolating change gives the same smooth sphere type. Equivalently the smooth lifted map from the standard source sphere of Step 3 stays an embedding.
+
+\textit{Step~5.} Write $t=g(U)$ on the resulting physical binding cap. Its signed physical trace $H_c(U)$ is smooth, odd and invariant. Its linear part vanishes by invariance, and its constant and quadratic parts vanish by oddness. Extend $H_c$ there by the same function of $U$ in the ambient cap. Write $r_b=|(U,t)|$ and let $J$ be the parallel slice volume ratio. The angular volume density of this extension is $r_b JH_c(r_bY_U)$. At zero angular height this equals $t_0=r_bH_c(r_bX_U)$, the density giving the prescribed center equation. Away from the binding take the physical force $t_0/(r_bJ)$. It is smooth at the axial end by Step 3. Interpolate the two choices on $e<r_b<2e$ by a smooth radial cutoff with bounded scaled derivatives. In the binding collar the angular densities and their first scaled spatial and height derivatives are $O_k(e^4)$ by the cubic vanishing. The difference vanishes at zero height. On a buffered tube the angular projection, Jacobian and their first product derivatives are bounded, including at this end. It follows that the ambient traces and their product gradients differ from the frozen ones by $O_k(e^4)$, and the additional height derivative of the angular volume density has the same bound. A sufficiently small $e$ supplies the required slack for each fixed $k$.
+\end{proof}
+
+The following bounds give strict height and slope improvement at every physical dimension with the stated center data.
+
+\begin{proposition}
+Use angular probability measure and time weight $w_d$ in the induced cylinder energy. Suppose a smooth compact signed physical center satisfies the endpoint and tube hypotheses of the compact continuation proposition. Assume that its signed area Hessian has negative index two and spectral distance at least $255/65536$ from zero in this energy. Use angular height $h=2^{-23}$ and center derivative bound $p=1/120000$. Assume the following inequalities on the tube throughout these bounds.
+
+The intrinsic slope constants $(M,K,T,D,E)$ are at most $(2,12,1536,96,24000)$. The angular slice shape has Hilbert--Schmidt norm at most $5$, its normal speed $v$ satisfies $Q_0=\sqrt{1+v^2}\le3/2$, and $|\nabla_X v|\le2$. The angular meridian length factor $\ell$ is at most $8$. The mass ratio $J_0 Q_0$, relative to the static unit angular sphere, satisfies $J_0 Q_0/\ell^2\ge1/10$ on $1/3\le q\le12$.
+
+The first variation has dual norm at most $2^{-53}$. A prescribed homotopy as in the compact continuation proposition has angular trace $F$ at zero and prescribed ambient trace $\Phi$ in the product cylinder, with $|F|,|\Phi|\le f=2^{-30}$ and $|\bar\nabla F|,|\bar\nabla\Phi|\le g=1/2048$. Here $F=Q_0H_W(M)$ is extended constantly in angular height. The height derivative of the prescribed volume density relative to the induced center mass is at most $1/65536$ in absolute value. At zero height its unscaled value relative to the center slice measure is $F/Q_0$ before multiplication by $1-\tau$.
+
+On the two ends assume the negative area first variation $E(t\phi)$ per unit weighted center slice area satisfies $-\partial_t E(t\phi)\ge1$ for $|t|\le2^{-20}$. Use $\phi=1-4q^2$ on $q\le3/8$ and $\phi=1+5\sin(3z)-\sin^2(3z)$ on $q\ge11$. Then the center continues to a smooth embedded minimal hypersphere of the signed class which differs from every great sphere.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} At a point of a slice diagonalize its shape $S$. Put $C=I\cos a-S\sin a$, $J=\det C$ and let $V$ be the tangential part of slice velocity. For a covector put $z=\nabla_Xu$, $e=(u_s-\langle V,z\rangle)/Q_0$ and $b=(z,e)$. Inverting the center metric gives $|du|_{g_c^{-1}}=|b|$. Differentiating the angular parallel map gives slice scale $C$, angular normal time speed $v$, and tangential velocity $CV-\sin a\,\nabla_X v$. Thus the area integrand per induced center mass is
+\[
+J\,\frac{\sqrt{1+|(0,v)+L(a)b|^2}}{Q_0},\qquad
+L(a)(z,e)=(C^{-1}z,Q_0e+\sin a\langle C^{-1}\nabla_X v,z\rangle).
+\]
+This follows by multiplying the angular tube volume by the length of the covector $d(a-u)$.
+
+\textit{Step~2.} Here are rational bounds for the first three derivatives of this fiber integrand. Put
+\[
+i=(1-h^2/2-5h)^{-1},\quad j=(5+h)i,\quad l=(5+2h)i,\quad D_1=(1+5h)^4.
+\]
+For an eigenvalue $c$ of $C$ one has $c\ge i^{-1}$, $|c'/c|\le j$. The vector of the four ratios $c'/c$ has Euclidean length at most $l$. Bounds for the norms of $L,L',L'',L'''$ are respectively
+\[
+M_0=\max(i,3/2)+2hi,\quad M_1=ij+2i^2,\quad
+M_2=i(1+2j^2)+4ji^2,\quad M_3=i(5j+6j^3)+(4+12j^2)i^2.
+\]
+Indeed $c''=-c$, $(c'/c)'=-1-(c'/c)^2$, and $(\sin a/c)'=1/c^2$. The bounds for $|J'|/J,|J''|/J,|J'''|/J$ are $j_1=2l$, $j_2=4+3l^2$, $j_3=20l+3l^3$. To see this, the derivatives divided by $J$ are the elementary symmetric expressions $e_1,-4+2e_2,-10e_1+6e_3$ in the four ratios. Their elementary symmetric functions in absolute values are bounded by $\binom4m(l/2)^m$, by replacing pairs by their average at fixed sum and applying Cauchy's inequality. Also $J\le D_1$.
+
+\textit{Step~3.} The function $q(w)=\sqrt{1+|w|^2}$ has first three derivative norms bounded by $1,1,3$. Its Hessian is $(I-t\otimes t)/q$ with $t=w/q$, and differentiating gives the third bound. Write $a_i=pM_i$ for $i=1,2,3$. For the third derivative blocks with respectively $0,1,2,3$ covector slots, the product and chain rules give the following bounds, each multiplied by $D_1$:
+\[
+\begin{aligned}
+&j_3(1+M_0p)+3j_2a_1+3j_1(a_1^2+a_2)+3a_1^3+3a_1a_2+a_3,\\
+&j_2M_0+2j_1(a_1M_0+M_1)+(3a_1^2+a_2)M_0+2a_1M_1+M_2,\\
+&j_1 M_0^2+3a_1 M_0^2+2M_1M_0,\qquad 3M_0^3.
+\end{aligned}
+\]
+Substitution of $h,p$ bounds the four blocks by $476,330,44,11$. The row sums of the two-by-two matrix of Hessian block differences are then at most $L_*=806h+374p$. Integrating its pointwise bilinear estimate against induced mass gives the energy operator bound. At $(tu,t\,du)$ the bound is $tL_*$.
+
+\textit{Step~4.} Put $\gamma=255/65536$ and $\eta=1/65536$. Since $L_*+\eta<\gamma$, the forced Hessian at each solution is invertible by the Neumann series and has negative index two. Indeed on the positive and negative spectral subspaces the respective signs persist. Integrating the gradient equation from zero to a solution gives $(L_0+K)u=-\tau\ell_0$ in the energy dual with $\|K\|\le L_*/2+\eta$. Here $L_0$ is the center area Hessian. The signed physical height belongs to the completion by the end cutoff estimates. Thus its energy norm satisfies
+\[
+ N\le\frac{2^{-53}}{\gamma-L_*/2-\eta}. 
+\]
+
+\textit{Step~5.} Use also the intrinsic gate $P=|\nabla_Sa|\le1/16$. The fixed-height meridian length is at most $8(1+5h)$. Hence $|u_z|\le8(1+5h)P/(1-P)<2$ by differentiating $a=u$. In the proof of the core radial comparison use time half-width $1/512$. The energy controls $|u_z|^2$ with density at least $w_d/10$, since its gradient density includes the nonnegative square $J_0Q_0(u_s-\langle V,\nabla_Xu\rangle)^2/Q_0^2$ in addition to the angular gradient. Each half-strip in Step 2 of that proof has mass at least $2^{-18}/5120$. Its angular slice estimate is therefore $T_c=2^{-41}+75000N$, using $4\cdot5120\cdot2^{18}<75000^2$. The radial comparison constant in Step 4 of that proof can be taken as $j_c=2(225/1024-47/512)>1/4$. Indeed $|B|\le22$ and $2K+f\le25$. Substitution of $D\le96$ and $M\le2$ yields
+\[
+ H_c\le (257/256)T_c+f/16384. 
+\]
+
+\textit{Step~6.} At contact of the angular graph with $t\phi$ the first jets agree. The slope Hessian of the area integrand is positive. At an upper contact this gives $E(u)\le E(t\phi)$, and at a lower contact the inequality reverses. At a regular axial face the difference of axial first derivatives is zero, and the singular drift limit has the sign of the difference of axial second derivatives by evenness. The graph has zero seam height and its height tends to zero at the binding. The range of $\phi$ is $[7/16,1]$ on the axial end and $[1,5]$ on the binding end. Thus at each contact $|t|\le16h/7<2^{-20}$. At a solution the prescribed equation and the derivative bound on its density give $|E(u)-E(0)|\le f+2\eta h<2f$. Applying the end comparisons to both signs gives
+\[
+ H=\sup|u|\le5\max\{(257/256)T_c+f/16384,\ 2f\}. 
+\]
+
+\textit{Step~7.} Take $A=160$ in the intrinsic slope proposition. Its absorption inequalities follow from $160^2\ge 2(96+4\cdot1536+17\cdot12^2+36)$ and $160^2 h\le12$. Use $K=12$ as a chosen upper bound, even when the tensor norm is smaller. Its conclusion is
+\[
+ P\le (352+48000/160^2)H+2(3g+36f)/160^2+\sqrt{192H^2+6fH}. 
+\]
+Using the bound for $N$ in Step 4, Step 6 gives $H<1843/10^{11}$. Substitution of this upper bound gives $P<7/10^6$. The direct center slope lemma gives $|du|_{g_c^{-1}}\le(1+24h)P/(1-P)<p$. Both height gates and the intrinsic derivative gate improve strictly. The compact continuation proposition applies. The negative signed direction from Step 4 at the minimal graph excludes the equator.
+\end{proof}
+
+The measured normal speed permits a larger dual forcing bound.
+
+\begin{corollary}
+Under the other hypotheses of the uniform cylinder gates proposition, suppose $Q_0\le13/10$. Then its continuation conclusion holds with a dual norm bound of $2^{-52}$ and an ambient force derivative bound of $1/128$.
+\end{corollary}
+
+\begin{proof}
+\textit{Step~1.} Angular distance has fixed angular gradient of length one, and at fixed ambient angle its time derivative is the negative angular normal speed of the moving slice. This speed equals $v$ throughout each parallel since differentiation of $X\cos a+n\sin a$ has projection $v$ on its angular normal. Thus $Q=Q_0$ on every parallel, and $M=13/10$ is admissible. In Step 2 of the proposition replace $3/2$ by $13/10$ in $M_0$. The four bounds of Step 3 become $476,314,36,7$, and $L_*=790h+350p$. In Step 4 replace the numerator by $2^{-52}$.
+
+\textit{Step~2.} Use time half-width $1/128$, which fits inside the same buffers. The radial comparison gives $j_c=2[(15/16)^2/(13/10)^2-47/128]>3/10$. Its two factors are bounded by $33/32$ and $1/1024$, and $4\cdot1280\cdot2^{18}<37500^2$. Hence $H\le5\max\{(33/32)(2^{-41}+37500N)+f/1024,2f\}$.
+
+\textit{Step~3.} Take $g=1/128$ and $A=136$. The two absorption inequalities hold. The slope estimate gives
+\[
+ P\le(328+48000/136^2)H+2[(23/10)g+36f]/136^2+\sqrt{192H^2+(23/5)fH}. 
+\]
+Direct substitution gives $H<1813/10^{11}$ and $(1+24h)P/(1-P)<83/10^7<p$. The proposition now gives the continuation.
+\end{proof}
+
+Samples in the axial parameter control the forcing in a fixed weighted space.
+
+\begin{proposition}
+Let $P$ be a polynomial of degree at most $m$ with values in a real Hilbert space. Let $\theta_j\in[0,\pi]$, and suppose every point of $[0,\pi]$ lies within $h$ of one of the $\theta_j$. If $mh<\pi/2$, then
+\[
+\max_{-1\le x\le1}\|P(x)\|\le\frac{\max_j\|P(\cos\theta_j)\|}{\cos(mh)}.
+\]
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Let $p$ be a real trigonometric polynomial of degree at most $m$, with $\sup|p|=M$. For $M'>M$ one has $|p'|\le m\sqrt{M'^2-p^2}$. For $m=0$ the claim is immediate. Suppose it fails at $t$ with $p'(t)>0$. Choose $q$ of the form $M'\cos(m\theta+\varphi)$ so that $q(t)=p(t)$ and $q'(t)>0$. Then $(p-q)'(t)>0$. At each minimum of $q$ one has $p-q>0$ and at each maximum one has $p-q<0$. Between the minimum and maximum enclosing $t$ there are at least three distinct zeros, since $p-q$ crosses zero with positive derivative at $t$. Each of the other $2m-1$ intervals between consecutive extrema also contains a zero. Multiplication of the Laurent polynomial $p-q$ by $e^{im\theta}$ gives an ordinary polynomial of degree at most $2m$ in $e^{i\theta}$. Its alternating signs imply that it is nonzero. This contradicts the number of zeros. Replacing $p$ by $-p$ handles a negative derivative.
+
+\textit{Step~2.} Choose $t$ so that $M=\|P(\cos t)\|$ is maximal. When $M>0$ use the unit vector $P(\cos t)/M$ to project $P(\cos\theta)$ onto a real scalar $p(\theta)$. Its maximum is $M=p(t)$. By Step 1 the derivative of $\arccos(p/M')$ has absolute value at most $m$. Integrating to the nearest sample and letting $M'\downarrow M$ gives $p(\theta_j)\ge M\cos(mh)$. The case $M=0$ gives the same conclusion.
+\end{proof}
+
+The parameter sampling proposition also controls an integral with a varying density.
+
+\begin{corollary}
+Let a squared forcing integral be $I(x)=\int |U(x,y)|^2 J(x,y)\,d\nu(y)$ on a fixed measure space, for $-1\le x\le1$. Suppose every point of $[0,\pi]$ lies within $h$ of a sample angle $\theta_j\in[0,\pi]$. Suppose $0\le J(x,y)\le B(y)^2$ throughout, and $B(y)^2\le b^2J(x_j,y)$ at each sample $x_j=\cos\theta_j$. Suppose $B U$ has a polynomial approximation of degree $m$ in $x$ with $mh<\pi/2$ and uniform $L^2(\nu)$ error at most $e$. Then
+\[
+\sup_x\sqrt{I(x)}\le b\sec(mh)\max_j\sqrt{I(x_j)}+[1+\sec(mh)]e.
+\]
+If $BU$ continues holomorphically to a neighborhood of the closed Bernstein ellipse of radius $r>1$ in the complexified Hilbert space, and its norm there is at most $M_1$, one may take $e=2M_1r^{-m}/(r-1)$.
+\end{corollary}
+
+\begin{proof}
+\textit{Step~1.} The approximating polynomial has sample norms at most $b\max_j\sqrt{I(x_j)}+e$. Apply the proposition and the uniform approximation bound.
+
+\textit{Step~2.} Compose $BU$ with $x=(z+z^{-1})/2$. Its Laurent coefficients at indices $i$ and $-i$ agree. The integral on $|z|=r$ bounds the coefficient at $i\ge0$ by $M_1r^{-i}$ in norm. Keeping the terms with $|i|\le m$ gives a polynomial in $x$ and the discarded norms on $|z|=1$ have sum at most $2M_1r^{-m}/(r-1)$.
+\end{proof}
+
+The compact forcing between sampled parameters is controlled by a fixed collection of real spatial integrals.
+
+\begin{proposition}
+Use the folded family of Step 1 and the two node lists of Step 4. Form the four whole-chamber bounds of Step 5. In the induced cylinder energy, with half-chamber angular probability and time weight $w_d$, the dual first variation, the compact curvature and its round source derivative satisfy the interpolated bounds of Step 8 throughout $[0,1/4]$ and the direct nodal bounds at each of the four physical parameters.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Write $d=3/(k-1)$, $r=\sin\beta$, $c=\cos\beta$, $s=r^2$, $w=\sin(3\delta)$, $C=\cos(3\delta)$, $v=w^2$, $p=v(1-v)$. The ordered chamber has $|\delta|\le\pi/6$. Integrate its positive half and reflect. In an orthonormal matrix section frame the radial and angular basis vectors rotate at unit speed with $\delta$. Our slot order is the two matrix coordinates, the axial coordinate, and the height. Write $D_t=t+(1-t)s$, $z_t=s/D_t$. The following finite arrays identify the moving center (identifiers are given in the data register). Radial base and seed rows are shifted Chebyshev series evaluated at $z_{t_0}$. The base height row is $a$, the turn rows are $b_i$, $0\le i\le15$, and the seed rows are $e_i$, $0\le i<12$. The two base scales are $t_0=8070450532247929\,2^{-58}$ and $t_1=7747632510958012\,2^{-61}$. Put
+\[
+ b=\sum_i z_{t_1}^{3i+3} b_i T_i(2v-1),\qquad f_{\rm seed}=r^3wD_{t_1}^{-3/2}\sum_i z_{t_1}^{3i}e_i T_{2i+1}(w)/w . 
+\]
+Use the polynomial extension of each odd quotient at zero. Turn the frame by $\arctan(wCb)$. In this frame let $P$ be the unit ray of $(r,0,c,r^3wa)$. With $h=(1+pb^2)^{-1}$ put
+\[
+ t=1+h[3(1-2v)b+6p b_v],\quad j=-(3a+2sa_s)t+6s(1-v)b_s a h,\quad R=-sat+(1-s)j,\quad Z=-at-j.
+\]
+The base unit normal $n$ is the normalization of $(swR,-3sCa,cr^3wZ,t)$ in the turned frame. Pairing with the base radius and its two derivatives gives zero by $R-sZ=j$ and $R+c^2Z+at=0$.
+
+Let $\tau=6646139978924579364519035301401723\,2^{-117}$ and $z=z_\tau$. With $P_l$ the Legendre polynomial normalized at one, the raw unit ray is
+\[
+ X=P\cos f+n\sin f,\qquad f=f_{\rm seed}+z^{3/2}\sum_{b'=0}^{95}P_{2b'+1}(w)\sum_{i=0}^{524}B_i(z)c_{b'i}(d). 
+\]
+The $B_i$ are normalized clamped splines of degree thirteen at $(1-\cos(j\pi/512))/2$ for $0\le j\le512$, both end knots repeated fourteen times. Set the first $\min(3b',14)$ controls of each band to zero. Every other control is the polynomial of degree at most thirty interpolating its specified dyadic values at the thirty-one distinct dyadic fit sites. The seed is added once.
+
+\textit{Step~2.} In the original rotating frame write $X=gY$, $Y=(rA,rwCB,c,r^3wE)$, $L=|Y|^2=g^{-2}$. Thus $g=X_y/c$ with its continuous endpoint value. Write $T=(Y,Y_\beta,Y_\delta/r)$, $N=\star\bigwedge T$ oriented towards positive height at the binding, $J=|N|$, $D=|N_x|^2+dN_y^2$, where $x$ includes height. The compact normal is $N/J$, $b_y=N_y/J$, $y=cg$, $a_x=|X_x|$, $\lambda=\sqrt D/J$. For $B(V,V)=\langle D_V V,N/J\rangle$ on the raw unit link write $H_0=\operatorname{tr}B$ (including the three matrix orbit directions). The compact forcing and the lifted spherical mean curvature trace are
+\[
+ F_d=H_0-(1-d) B(\nabla y,\nabla y)/\lambda^2-3b_y/y,\qquad H_{\rm sph}=\sqrt{1+(d^{-1}-1)y^2}\,F_d/\lambda . 
+\]
+Indeed stretching the cone in $y$ by $d^{-1/2}$ adds $(d^{-1}-1)dy^2$ to its tangent metric. Its inverse subtracts $(1-d)/\lambda^2$ times the square of the tangent projection of the axial unit vector. The radial direction has zero second form. Each new axial orbit curvature contributes $-db_y/(y\lambda)$ and $d(k-1)=3$. Normalization to the spherical link multiplies the cone trace by the stretched radius. Reflection gives $b_y/y\to-B(\partial_y,\partial_y)$ at the axial face. The compact formula extends to $d=0$.
+
+Here is an equivalent cofactor calculation that specifies the analytic quantity used below. Set $m_{ij}=d\operatorname{adj}(T_x^tT_x+d^{-1}T_y^tT_y)_{ij}$, with the columns of $T=(Y,Y_\beta,Y_\delta/r)$ indexed $0,1,2$ (cone ray, $\beta$, $\delta$). Equivalently each entry is the signed scalar product of the complementary column wedges with axial two-minors weighted by one and the others by $d$. Cauchy--Binet gives the scaled determinant $D$. Write $Y_{ij}$ for the ordinary second derivatives in $\beta,\delta$ divided by $r$ for each angular index, differentiating the frame as well. For the three positive matrix gap forms $h_i$, put
+\[
+ F_d=\frac{\sqrt L}{J}\left[ D^{-1}\sum_{i,j=1}^2 m_{ij}\langle N,Y_{ij}\rangle-\sum_{i=1}^3\frac{h_i(N)}{h_i(Y)}-3N_y/c\right]. 
+\]
+The identity follows by tracing in the stretched tangent metric and differentiating each orbit rotation in its own coordinate plane. The gap product is a fixed constant times $r^3 C W$, with $W=A(A^2-3pB^2)-vB(3A^2-pB^2)$, by cubing the horizontal complex coordinate. Put $K=F_d/(rw)$,
+\[
+ A_d=g^{13}JDW,\qquad H=A_d K . 
+\]
+In the unit gauge the minor, its weighted square and the stripped gap cubic scale by $g^3,g^6,g^3$ respectively. The last factor $g$ is the stripped axial coordinate. Clearing the orbit denominators on the unit ray gives a polynomial in its jets, divided only by fixed spatial factors. In particular $H$ is entire in $d$ at interior points.
+
+For clarity an explicit cancellation on the faces is as follows. Expand $N=(swU,sCV,cr^3wZ_1,T_1)$ by the indicated three-minors. Put $S_1=(rw)^{-1}\sum_{i,j=1}^2m_{ij}\langle N,Y_{ij}\rangle$ on $rw\ne0$, with the extension by cancellation described below. The three second pairings have factors $rw,rcC,rw$ respectively, and $m_{12}$ has factor $cwC$. To see this, the two differentiated columns are $(cA_r,cwCB_r,-r,scwE_r)$ and $(wC l,m,0,sC h_1)$ where $A_r=A+2sA_s$, $B_r=B+2sB_s$, $E_r=3E+2sE_s$, $l=6A_v-B$, $m=A+3(1-2v)B+6pB_v$, $h_1=3E+6vE_v$. Differentiating once more and pairing gives polynomial quotients. For instance the mixed quotient is $vU(6\partial_v A_r-B_r)+V[A_r+3(1-2v)B_r+6p\partial_v B_r]+T_1(3E_r+6v\partial_v E_r)$. Logarithmic differentiation of the gap cubic now gives
+\[
+ H=g^{12}\{S_1W-3D[(A^2-pB^2)(U-V)-2AB((1-v)V+vU)+s Z_1 W]\}. 
+\]
+This also follows by taking the real part of $3(C+iw)(A+iwCB)^2(wU+iCV)$ and cancelling $wC$. These formulas extend to the closed chamber. As a Laurent polynomial in the constant term of the stripped raw axial jet $g$, the last expression has vanishing negative coefficients by the cleared unit-ray cofactor polynomial (the length factor cancels before restricting to unit rays). The identity for arbitrary raw jets follows by column scaling and holds on the faces by continuity. Hence the numerator and its first spatial derivatives can be bounded even at complex zeros of $g$.
+
+\textit{Step~3.} Use the induced mass divided by $|S^4|$ after removing the constant physical factor $|S^{k-1}|d^{5/2}$. Put $t=y^{-2}-1$, $q=y/a_x$, $d\xi=dq/\sqrt{q^2+d}$. The mass equals $w_d\,dA_{\rm cyl}/|S^4|=W_d\,dA_M/|S^4|$, where
+\[
+w_d=q^{-5}(1+d/q^2)^{-(5+3/d)/2},\qquad W_d=\lambda y^{-6}(1+dt)^{-3-3/(2d)}.
+\]
+Indeed cone area scales by $d^{-k/2}\lambda$ after axial rotation contributes $y^{k-1}$, and radial projection divides by the stretched radius to the power $k+5$. Take exponential limits at zero. The squared energy is the integral of $u^2+|du|^2_{g_c^{-1}}$ against this mass. An angular height variation has spherical normal speed $a_xu/(Q\sqrt{1+(d^{-1}-1)y^2})$, where $Q=\sqrt{1+v_n^2}$ for the normal slice velocity $v_n$ in cylinder time. This follows by projecting the slice normal onto the product normal $(n_{\rm slice}-v_n\partial_\xi)/Q$. Thus the first variation integrates $-a_x F_du/(Q\lambda)$. The logarithmic derivative of $W_d/(\lambda y^3)$ in $t$ is $(1-d)(3-3t/2)/[(1+t)(1+dt)]$. At $t=2$ the quotient is at most $3^{9/2}e^{-3}<8$ by $(1+u)\log(1+u)\ge u$. Cauchy--Schwarz gives $\|\ell_d\|^2\le8\int a_x^2 y^3 F_d^2\,dA_M/(\lambda |S^4|)$. The limit follows on compact interior supports and extends by this estimate.
+
+The section area is $rJ/L^{3/2}$, the projected gap factor is $r^3CW/L^{3/2}$. The angular probability on the reflected half is $3C\,d\delta=dv/(2\sqrt v)$ by integrating $C$ on the full chamber. Since $d\beta=ds/(2rc)$ the last majorant equals
+\[
+ I_d=\int a_x^2\Gamma K^2\,d\mu=\int (\Lambda_d H)^2\,d\eta,\quad d\mu=2s^{5/2}(1-s)\sqrt v\,ds\,dv,\quad d\eta=s\,d\mu,
+\]
+\[
+\Gamma=J^2W/(\sqrt D L^{9/2}),\quad P_0=A^2+pB^2+s^2vE^2,\quad a_x^2=sg^2P_0,\quad \Lambda_d=\sqrt{P_0}/[\sqrt W (g^6D)^{5/4}].
+\]
+Direct cancellation proves the second identity. Positivity of $g,W,D,P_0,P_0+s(1-s)\partial_s P_0$ ensures a regular real chart and slicing since $a_x^2/y^2=sP_0/(1-s)$. The finite geometry bounds supply regular slicing at the fixed physical points.
+
+\textit{Step~4.} The parameter nodes on the quarter slab $[0,1/4]$ are $d_j=(1-\cos(j\pi/128))/8$, $0\le j\le128$. A second list consists of the four exact fractions $3/(k-1)$ for $k=8,10,12,14$. On this list use each bound directly. For both lists visit all $512$ spans, mapping native knot $z$ to $s=\tau z/[1-(1-\tau)z]$. Rectangles are specified by a dyadic subinterval of the span and a dyadic subinterval of $[0,1]_v$.
+
+Evaluate all control polynomials at the node. The rational inverse of $(T_j(2d_i-1))_{ij}$ exists by distinctness. With integer unit $2^{-192}$ round inverse entries and inputs with error at most one unit each. For integer representatives $p_i,q_i$, the product sum in these units has radius $1+\lceil(\sum_i(|p_i|+|q_i|)+31)/2^{192}\rceil$ about its rounded center. For a Lobatto enclosure $[l,u]$ use $T_j(l+u-1)$ with additional error $j^2(u-l)$, since $|T'_j|\le j^2$. For cosine endpoints use reflection and repeated positive half-angle square roots with outward integer rounding. For quadrature orders three times a power of two start also with $\cos(\pi/3)=1/2$. The enclosing parameter is used throughout the curvature calculation. Spline derivatives follow by adjacent control differences times the current degree divided by the corresponding nonzero knot difference. Use de Boor on the active span, divide derivatives by factorials for Taylor coefficients, and continue that same polynomial when taking complex spatial bounds. Convexity of the de Boor weights on the real span permits intersection with the active control hull.
+
+On a spatial rectangle with widths $h_s,h_v$ let $B_c=8h_sh_v\sup s^{5/2}(1-s)\sqrt v$, allowing separate upper bounds in the product. In each variable Lebesgue measure is bounded by $\pi/2$ times the width times Chebyshev probability. Thus $d\mu$ is bounded by $B_c$ times tensor Chebyshev probability. Obtain a direct interval for $K$, and a degree-seven Taylor polynomial with residual bounded by $M$ on a product of disks containing the cell's Bernstein ellipses of radius $\rho=7/4$. A disk centered at the midpoint needs radius at least $h_i(\rho+\rho^{-1})/4$. Rational interval or directed dyadic arithmetic suffices. For example propagate on larger disks the absolute coefficient norm $\sum|c_{ij}|R_1^iR_2^j$ and a residual radius. Multiply by convolution, adding discarded terms and the three polynomial--error and error--error contributions to the radius. Restriction to a smaller concentric disk reduces a tail starting at total degree eight by the eighth power of the maximum radius ratio. For inversion factor out the nonzero constant and bound the geometric series when the remaining norm is less than one. Binomial series for square roots and the even entire series for cosine and sinc give enclosures by the sum of absolute omitted coefficients. Spatial differentiation on smaller disks follows by coefficientwise Cauchy bounds, or by differentiating the defining expressions before truncation. Inclusion holds by induction, absolute convergence and outward rounding. All reciprocal and disk containment tests must succeed. One may refine the box whenever a test fails.
+
+Choose a supported order $7<n\le192$. On the rescaled square the Chebyshev coefficients of the residual have magnitude at most $4M\rho^{-i-j}$ by two Laurent integrals. Truncate at $i,j<n$. The error is at most $t_n=8M\rho^{-n}/(1-\rho^{-1})^2$. Compute the tensor root mean square $a_n$ of $K$ on the real Lobatto points using weights $1/n$ in the interior and $1/(2n)$ at either end. Summing the $2n$ circle roots and pairing cosines shows exactness through degree $2n-1$ against Chebyshev probability. Hence the continuous norm of the retained polynomial is its discrete norm and $\|K\|_2\le a_n+2t_n$. The smaller of this and the direct magnitude bound is denoted by $h$. For the direct-only choice $n=0$ take $h$ equal to the direct bound and $t_0=0$. All weights are positive. In particular $I_d$ on the cell is at most $B_c\sup\Gamma\,h^2$, since $a_x^2\le1$.
+
+\textit{Step~5.} Denote the integer scale by $U_0=2^{512}$. After the four depth/index entries and the order $n$, divide the eight recorded integers by $U_0$ and denote the results in order by $e_c,g_c,h_c^2,b_c,\gamma_c,c_c,a_c,t_c$. They are upward bounds, respectively, for the cell energy from Step 4, squared round source gradient, $h^2$, $B_c$, $\sup\Gamma$, $\sup A_d^2$, the nodal root mean square (direct bound at order zero), and $t_n$. The energy field rounds the product before extracting its upper endpoint. The common integral has two available bounds on the cell,
+\[
+ I_d({\rm cell})\le \min\{e_c,\ \bar\Lambda^2 s_+ b_c h_c^2 c_c\}, 
+\]
+where $\bar\Lambda$ bounds $\Lambda_d$ over the whole cell. This second bound retains the additional radial vanishing. The sums of $b_ch_c^2$, $b_ch_c^2c_c$ and $s_+ b_ch_c^2c_c$ majorize the integrals of $K^2,H^2,sH^2$ in $d\mu$ respectively. A sharper implementation may intersect cellwise with the parameter-cover leaves. Summation always precedes the maximum over nodes.
+
+Set $u_c^2=\max(1,2n)^2 h_c^2$. Then $|K|^2\le u_c^2$, $|F_d|^2\le s_+v_+u_c^2$. Indeed the orthonormal discrete basis through degree $n-1$ is $1,\sqrt2 T_1,\ldots,\sqrt2 T_{n-1}$. Its evaluation has squared norm at most $2n-1$ per axis. The truncated polynomial consequently has pointwise magnitude at most $(2n-1)(a_c+t_c)$, and the error is at most $t_c$. This proves the assertion also when the direct bound wins the minimum. The two source gradient components, up to reflection signs, are
+\[
+ \sqrt{(1-s)v}(K+2sK_s),\qquad 3\sqrt{1-v}(K+2vK_v). 
+\]
+In particular the angular component includes the inverse source radius. Both the direct interval evaluation and its refinement at fixed outer weight $\sqrt{s_+}$ bound these components (divide the weighted angular square by the same $s_+>0$). A second bound for $n>0$ uses $a=2n(a_c+2t_c)$ and $b'=(n-1)^2a+(n+4)^2t_c$. Each derivative in a normalized cell coordinate is at most $b'$ by the same basis estimate and $|T_j'|\le j^2$. In the discarded strips the geometric index excess of ratio $4/7$ has first two moments $4/3,44/9$, so the derivative majorant sums to at most $(n+4)^2t_c$. One can replace $g_c$ by its minimum with
+\[
+ (1-s_-)v_+(a+4s_+b'/h_s)^2+9(1-v_-)(a+4v_+b'/h_v)^2 . 
+\]
+Use certified upper coordinate endpoints and positive lower widths here. On each node sum the integral bounds and maximize the three squared bounds for $F_d,K,\nabla_{\rm source}F_d$ separately. Denote the square roots of the four resulting maxima over the node list by $B_*,S_*,K_*,G_*$, in this order.
+
+For the gradient refinement interpolate each stripped component on a tensor Lobatto grid of order $j$. Its supremum is at most the nodal maximum times $(2+\sum_{i=1}^j1/i)^2$ plus $16M\rho^{-j}/[(\rho-1)(1-\rho^{-1})]$. Indeed interpolation aliases each cosine to a cosine of magnitude at most one. The error is at most twice the coefficient sum beyond degree $j$ in either variable. Use the whole disk norm for $M$ when the polynomial part exceeds degree $j$. For the interpolation norm extend the samples evenly to $2j$ circle points. Their cardinal kernel is $\sin(ju)\cot(u/2)/(2j)$ by the finite cosine sum with half last mode. Its absolute value is at most one and at most $1/(j|u|)$ on $0<|u|\le\pi$. On each side of the evaluation point the first sample costs at most one, and the subsequent distances are at least $i\pi/j$. This proves the stated tensor bound.
+
+\textit{Step~6.} A parameter ellipse of radius $R$ refers to $x=(\zeta+\zeta^{-1})/2$ for $|\zeta|=R$ in the affinely rescaled interval. The full parameter is $x=2d-1$. On the full ellipse of radius four, $|\Im f|\le501/1024$. To check this, sum $(4^j-4^{-j})/2$ times the sum over bands of the maximum absolute mode-$j$ control. The seed is real, the real spatial spline is convex and $|P_l(w)|\le1$ by averaging $(w+i\sqrt{1-w^2}\cos\theta)^l$ in $\theta$ (sum its generating series). For the quarter slab choose parameter radius $R=8$. Its image obeys $|2d-1|\le3/4+(8+1/8)/8<15/8$, hence lies inside the full ellipse.
+
+The following finite enclosure data concern only smooth factors. On each leaf $C'$ of an integral cover retain $0<l\le\Lambda_d\le h'$ for every real $d$ in the slab, and $|H|\le M_{C'}$ on its parameter ellipse. A second cover uses $A_d$ and the two real logarithmic derivatives $L_i(d)=\partial_i\log A_d$, $i=s,v$. Fix a real target $t$ on the slab. Use the scalar $U_t=rwH/A_t$ and the vector
+\[
+V_t=A_t^{-1}\left(\sqrt{(1-s)v}\,[H+2s(H_s-L_s(t)H)],\quad 3\sqrt{1-v}\,[H+2v(H_v-L_v(t)H)]\right).
+\]
+At the target these are the compact trace and its source gradient. At another real node their norms are at most $q_1 S_*$ and $q_1G_*+q_2 K_*$, where $q_1$ bounds $A_j/A_t$. For $q_2$ multiply $q_1$ by the Euclidean norm of the two interval widths of $L_s,L_v$ weighted by $2s\sqrt{(1-s)v},6v\sqrt{1-v}$. This is the product rule applied before taking absolute values.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrll}
+integral leaves & $h'/l$ & $20\sum\eta(C')h'^2 M_{C'}^2$ & derivative leaves & $q_1,q_2$ & scalar and vector ellipse bounds \\ \hline
+$17244$ & $12$ & $<2^{453}$ & $6627$ & $32,49152$ & $2^{49},2^{65}$ \\
+\end{tabular}
+\end{center}
+
+The squared mass column uses the coefficient two in $d\eta$. For each rectangle it suffices to sum $2\Delta s\Delta v\,s_+^3\sqrt{s_+v_+}(1-s_-)h'^2 M_{C'}^2$. This yields a complex norm below $2^{225}$ in the fixed Hilbert space $L^2(h'^2d\eta)$.
+
+\textit{Step~7.} Start with $32$ radial bins in $s$ and eight bins in $u\in[0,1/4]$, $v=(1-u)(1-4u)^2$. Alternate closed bisections in $s,u$. On each piece enclose the real jets through the orders used in Steps 1--2 by spline derivative hulls and interval polynomial evaluation. For boxes meeting several native spans take the hull over the intersected spans. Convert each $P_{2j+1}(w)/w$ to a polynomial in $2v-1$ by the Legendre recurrence, or by cosine expansion. Intersect interval ranges with centered Taylor bounds. Test positivity as in Step 3. Compute $l,h'$ from the displayed formula for $\Lambda_d$. Compute the divider and $L_i=13g_i/g+(J^2)_i/(2J^2)+D_i/D+W_i/W$ on the real slab only.
+
+For complex bounds differentiate the control nets in space before summing the parameter modes. Enclose real projections of modes $j\ge5$ by symmetric intervals using $4^j$ times their absolute control bounds. All subsequent spline and angular contractions of a projected jet are real linear. Taking the projection in the direction of the resulting coefficient bounds its modulus. Treat the first five modes separately and add the seed. The resulting absolute Taylor jets of $f/(r^3w)$ majorize the raw coefficient jets by the product rule. More explicitly, for $z=f^2$ each Taylor coefficient through order three of $\cos\sqrt z,\operatorname{sinc}\sqrt z$ about the actual constant $z$ has modulus at most two. This follows from $(\cos\sqrt z)'=-\operatorname{sinc}(\sqrt z)/2$, $\operatorname{sinc}\sqrt z=\int_0^1\cos(t\sqrt z)dt$ and $\cosh(501/1024)<2$. For the positive-order increment with coefficientwise majorant $I$, use $2\sum_{i=0}^3 I^i$, truncating to the required order.
+
+For dividing raw jets by $g$, keep all higher coefficients fixed and move its constant coefficient to an auxiliary circle of radius $R_0$ at least one and at least its magnitude. The reciprocal jet there is bounded through order $j$ by $R_0^{-1}\sum_{i=0}^j (I_g/R_0)^i$ for the positive-order majorant $I_g$. Substitute in the polynomial for $H$ in Step 2, including the outer $g^{12}$. The maximum modulus principle in the auxiliary variable proves the bound at the original constant term, by the polynomial identity there. For the derivative cover keep order three through the quotient, then order one through the second derivative contraction, majorizing each product by convolution and each subtraction by addition. For the integral cover take powers of two $R_0,L_0\ge1$ so raw Taylor coefficients of orders zero, one, two are bounded by $R_0,R_0L_0,R_0L_0^2$. On the auxiliary circle divided values, first and second derivatives are bounded by $1,2L_0,12L_0^2$. In the cofactor formula the stripped first columns have entries bounded by $16L_0$, the four stripped minors by $672L_0^2$, the three stripped second pairings by $2^{20}L_0^4$, the stripped cofactors by $2^{14}L_0^2$, and $|D|\le2^{21}L_0^4$, $|W|\le8$. These follow by substitution in the minor expansions ($p\le1/4$, $|d|<2$, $|1-d|<3$). Thus $M_{C'}=2^{44}R_0^{12}L_0^6$ suffices. The real intervals, complex majorants and leaf sums use outward endpoints throughout. Checking each pair of children against its parent, starting at the specified roots, certifies inclusion of all endpoints.
+
+\textit{Step~8.} For a Hilbert-valued real polynomial of degree $m$ take its scalar projection along a maximizing vector at $x=\cos\theta_0$. The resulting real trigonometric polynomial $p$ has norm and maximum $M$. For $M'>M$ it satisfies $|p'|\le m\sqrt{M'^2-p^2}$. Otherwise compare at a violating point with a phase translate of $M'\cos(m\theta)$ having the same value and derivative sign. For positive derivative the difference crosses upwards while it must pass from positive to negative between the adjoining extrema. There are three zeros in that interval and one between every other pair of extrema. A nonzero trigonometric polynomial of degree $m$ has at most $2m$ zeros per period by multiplication by $e^{im\theta}$. Change sign for a negative derivative. Integrating the derivative of $\arccos(p/M')$ to a nearest node then letting $M'\downarrow M$ gives the norming factor $\sigma=\sec(m\pi/(2N))$ when $m<N$. Zero and constant polynomials satisfy the same inequality directly.
+
+On a parameter ellipse with norm bound $M_1$, Laurent integration and symmetry bound the uniform degree-$m$ approximation error by $e=2M_1 R^{-m}/(R-1)$. This holds also in a Hilbert space by scalar projection. Sampling the truncation and adding its error gives $\sigma$ times the largest nodal norm plus $(1+\sigma)e$. For $H$ in the fixed Hilbert space the largest nodal norm is at most $(\max h'/l)B_*$, and the real target norm dominates $\sqrt{I_d}$. Use $m=104$ with $\sigma<4$ (use $\sin(3\pi/32)>1/4$). For the frozen scalar and vector take $m=40$ with $\sigma\le8/7$ by $\cos t\ge1-t^2/2$. The resulting bounds are
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+dual norm & compact supremum $S$ & source gradient supremum $G$ \\ \hline
+$42B_*+2^{-86}$ & $(8/7)32S_*+2^{-71}$ & $(8/7)(32G_*+49152K_*)+2^{-55}$ \\
+\end{tabular}
+\end{center}
+
+The sampling factor is at most $7/2$, since $\cos(104\pi/256)=\sin(3\pi/32)>2/7$ by $25/8<\pi<22/7$ and $\sin t\ge t-t^3/6$. Its product with the ratio $12$ gives the coefficient $42$. The integral error is bounded by $10\cdot2^{225}/(7\cdot8^{104})$. At a fixed physical node the corresponding three bounds are $B_*,S_*,G_*$ without interpolation.
+\end{proof}
+
+The following estimate uses angular displacement and the induced cylinder energy on the center. Both forms may be multiplied by the same positive constant.
+
+\begin{proposition}
+Let the center be the folded family of the forcing proposition. Take either $0\le d\le1/128$ or $d=3/(k-1)$ for even $8\le k\le384$. The Riesz operator of its area Hessian in the signed energy space has negative index two and spectrum disjoint from $(-1/256,1/256)$.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Put $x=\log q$, $q=\sqrt d\sinh s$ for $d>0$, and $s=x$ for $d=0$. Write $\gamma=dx/ds=\sqrt{1+d/q^2}$. In the ordered eigenvalue chamber take the half interval $0\le z\le\pi/6$ from the reflection seam to the double eigenvalue. The product of the three eigenvalue gaps gives the angular factor $\rho=\cos(3z)$. The radial and axial scales give the measure $W\rho\,ds\,dz$, up to a common constant, where
+\[
+W=q^{-5}(1+d/q^2)^{-(5+3/d)/2},\qquad W_0=q^{-5}\exp[-3/(2q^2)].
+\]
+Indeed the two scales are proportional to $(q^2+d)^{-1/2}$ and $q/(q^2+d)^{1/2}$ and occur to powers five and $k-1$. The space is the completion of smooth invariant displacements odd under side interchange. Their values vanish at the seam. At the focal orbit they lift smoothly across the collapsing angular direction.
+
+Write $X$ for the angular slice, $N$ for its unit normal, $L=|X_z|$, $a=X_s\cdot X_z/L^2$, $b=X_s\cdot N$, $R^2=1+b^2$, and $J$ for angular slice area relative to $\rho\,dz$. The meridian metric is $R^2ds^2+L^2(dz+a\,ds)^2$. With $v=u_s-au_z$ the squared norm $E(u)$ integrates $JR(u^2+v^2/R^2+u_z^2/L^2)$ against the preceding measure. The normal component of the angular variation $uN$ in the cylinder is $u/R$.
+
+\textit{Step~2.} Move to $X\cos f+N\sin f$. At constant $f$ the four tangential stretches are $\cos f-\kappa_i\sin f$ in the principal frame, with meridian first. Thus $J'/J=h=-\sum_i\kappa_i$ and $J''/J=h^2-\sum_i\kappa_i^2-4$ at zero. Differentiating the orthogonalities gives $N_s\cdot X_z=-b_z-\kappa_1 a L^2$, hence $a'(0)=-b_z/L^2$. The normal speed at fixed parallel angle remains $b$. For variable $f$ the area factor is
+\[
+J(f)\sqrt{1+f_z^2/L(f)^2+(b+f_s-a(f)f_z)^2}.
+\]
+Its second derivative at $f=t u$, divided by $JR$, is
+\[
+v^2/R^4+u_z^2/(R^2L^2)+2hbu v/R^2
++2bb_z u u_z/(R^2L^2)+(h^2-\textstyle\sum_i\kappa_i^2-4)u^2.
+\]
+This defines $Q$. In particular differentiating the meridian drift contributes even when the slice at one time is equatorial. At a stationary equator $Q+eE$ has density $(1+e)|du|^2+(e-4)u^2$. In general write its density relative to $W\rho$ as $g^tKg+2u\ell^tg-pu^2$, $g=(u_s,u_z)$. The shift $e=\pm1/256$ multiplies the unshifted principal matrix by $1+eR^2$ and subtracts $eJR$ from $p$. In the tables both signs enter the coefficient series as exact dyadic constants.
+
+\textit{Step~3.} The finite data are the base, seed and exact dyadic ordinates in the accompanying tables. Here $r=|U_{\rm src}|^2$. The normal angle divided by $r^{3/2}\sin(3z)$ contains the stripped seed and a sum of $96$ bands $P_{2j+1}(\sqrt v)/\sqrt v$, where $v=\sin^2(3z)$ at the source angle before radial inversion. Each radial coefficient is $D^{-3/2}$ times a spline of degree thirteen at $r/D$, $D=\tau+(1-\tau)r$. The knots are $(1-\cos(i\pi/512))/2$ for $0\le i\le512$, with endpoint multiplicity fourteen. Missing initial controls, of number $\min(3j,14)$, are zero. The controls interpolate the 31 nodal arrays by the Lagrange polynomial; at $d=0$ this gives the zero-node array. Multiply the stripped total by $r^{3/2}\sin(3z)$ before rotating the base through the normal angle.
+
+For enclosure use normalized derivatives (Taylor coefficients). At derivative level $i$ replace each consecutive control pair by its forward difference times $(14-i)/(i(t_{j+14}-t_{j+i}))$ for knot sequence $t$. Contract with the lower degree spline weights on every intersected span and take the hull. The angular polynomials can be evaluated in $T_h(2v-1)$. With $c_i=4^{-i}\binom{2i}{i}$, start a suffix at zero and replace it by $2c_{j+h+1}c_{j-h}$ minus itself for $h=j,\ldots,0$. Use twice the suffix except at $h=0$, where one copy suffices. This follows by expanding the two binomial factors of the Legendre generating function and dividing by $\cos\theta$, $v=\cos^2\theta$. About the midpoint $c$ of a parameter box use the nearest nodal array plus interpolated differences from that array. Expand each Lagrange factor in the centered parameter divided by the box radius (zero radius is evaluated directly). Keep its linear coefficient through spatial evaluation, bound its square by $[0,1]$, its cube by $[-1,1]$, and the higher terms by their absolute sum. A midpoint rounded down uses the distance to the upper endpoint as radius.
+
+Let $H_a$ be the axial scale of the corrected chart. In the wall coordinate $w=\sin^2(\pi/6-z)$ the radial equation is $F=(1-r)H_a^2=q^2/(1+q^2)$. The end values are $1,0$. On the whole source rectangle $[0,1]\times[0,1/4]$ the branch test gives $-F_r\ge1/1024$. Thus each target has one inverse. Differentiate at fixed target by $D_w=\partial_w-(F_w/F_r)\partial_r$. Radial differentiation at fixed wall gives $X_s=2(1-F)\sqrt{F(F+d(1-F))}\,X_r/F_r$. Enclose $F$ and the six form entries on bisected rectangles by their midpoint Taylor formula with interval remainder. For a target interval $I$ and trial midpoint $r_0$, intersect each candidate with $r_0+(F(r_0,w)-I)/(-F_r)$. Hull all surviving candidates. Restore the factors $\sqrt w$ in the mixed and angular linear entries. The resulting fields are $K_{ss},K_{zz},\gamma K_{sz},\gamma\ell_s,\ell_z,p$. The branch checks give $1/256\le L^2,JR\le256$, $R^2,a^2\le256$ in every case and a row-sum bound below $4096$ for the tested minus form. Hence $E$ is equivalent to weighted first-order energy and $Q$ extends continuously to its completion.
+
+Here are explicit chart coordinates for Step 3. Write $D_g=g+(1-g)r$, $p=r/D_{\tau_b}$ and $t=r/D_{g_b}$ for the two stretches in the base data. Evaluate all radial polynomial rows in $T_i(2p-1)$. Call the height row $A$, the shift rows $B_j$, and the twelve fixed seed rows $S_j$. Use
+\[
+B=\sum_{j=0}^{15}t^{3j+3}B_j T_j(2v-1),\qquad C=C_{\rm full}+D_{g_b}^{-3/2}\sum_{j=0}^{11}t^{3j}S_j O_j,
+\]
+where $O_0=1$, $O_j=2T_j(2v-1)-O_{j-1}$ for $j>0$, and $C_{\rm full}$ is the spline sum above. In the diagonal section of the source sphere use the orthonormal frame of matrix radius, matrix angle, axial radius and scalar height. The first two axes rotate through angle $z$ with the source matrix. The base unit point in this frame is
+\[
+Y=\frac{1}{\sqrt{1+r^3vA^2}}
+\left(\frac{\sqrt r}{\sqrt{1+v(1-v)B^2}},
+\frac{\sqrt{rv(1-v)}B}{\sqrt{1+v(1-v)B^2}},\sqrt{1-r},r^{3/2}\sqrt v A\right).
+\]
+Use the oriented spherical normal $n$ to this surface (positive scalar direction at the unperturbed flat base), differentiating the moving axes as well as the components. Rotate to $Y\cos f+n\sin f$, $f=r^{3/2}\sqrt v\,C$. Its axial coordinate is $\sqrt{1-r}\,H_a$. Delete the axial coordinate and normalize the three others to obtain $X$. These formulas extend by limits at the edges. For interval evaluation the factors vanishing there are canceled before division. For example $v=(1-w)(1-4w)^2$, and if the three angular coordinates in the fixed wall frame are $(X_1,\sqrt w X_2,X_3)$, the canceled orbit factor in $J$ is $-X_2(3X_1^2-wX_2^2)/(3-4w)$. Multiply this by $L$. The sign tests are $X_1>0$, $X_2<0$, $3X_1^2-wX_2^2>0$.
+
+\textit{Step~4.} For each parameter box with upper endpoint $d_+$ take the following cut $q_L$ and exponent $\alpha$.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+Condition & $q_L$ & $\alpha$ \\ \hline
+$d_+\le1/512$ & $11/50$ & $4$ \\
+$1/512<d_+\le1/16$ & $11/50$ & $8$ \\
+$1/16<d_+$ & $1/8$ & $12$ \\
+\end{tabular}
+\end{center}
+
+Take $q_R=16$. On the left subtract $u_s^2/4$ from the minus density, on the right subtract $u_z^2/2$. For the resulting principal part $K_0$ test positive leading minor and determinant. The completed square costs at most $p+\ell^t K_0^{-1}\ell$. The verified upper bounds on this cost are respectively
+\[
+\tfrac14\alpha\left(\frac{3-5q_L^2}{q_L\sqrt{q_L^2+d_+}}-\alpha\right),\qquad 9.
+\]
+In these tests the mixed and axial linear entries carry an extra $\gamma$. Average the tested inequality and its reflection $u_s\mapsto-u_s$ with weights $(1\pm1/\gamma)/2$ to recover the physical inequality. Test the left tail in $1/2\le r\le1$ and the right in $0\le r\le1/32$, skipping only rectangles strictly separated in $F$ from the relevant tail. Strict separation at the inner radial faces and monotonicity prove coverage.
+
+On the left $(\log W)_s=(3-5q^2)/(q\sqrt{q^2+d})$ decreases. Expanding $\int W(u_s+\alpha u)^2$ gives the lower boundary cost $-\alpha W(q_L)u(q_L,z)^2/4$, integrated against $\rho\,dz$. The far endpoint term has favorable sign. On the right $\phi=\sin(3z)$ satisfies $-(\rho\phi')'=18\rho\phi$. Integration of $\rho\phi^2|(u/\phi)'|^2$ gives $\int\rho u_z^2\ge18\int\rho u^2$. Oddness at zero and vanishing density at the focal wall remove the boundary terms. The right boundary cost is zero.
+
+In units of $W\rho$ the integrated spectral tail losses at $q_L$ and $16$ are $\alpha/4$ and zero. They follow directly from the two reserved derivative terms. The height barriers at $q=3/8,11$ are a separate comparison.
+
+\textit{Step~5.} On the compact window use $m_d=W/\gamma$ and conjugate to $U=\sqrt{m_d/m_c}\,u$, where $c$ is the midpoint of the outward-rounded endpoints of the parameter box, rounded down on the $2^{-160}$ grid. In $dx$ the common density is $m_c$. The derivative becomes $U_x-TU$ with
+\[
+T=\tfrac12\partial_x\log(m_d/m_c)=\frac{(d-c)(6q^2-3)}{2(q^2+d)(q^2+c)}.
+\]
+Thus with $A=\gamma^2 K_{ss}$, $B=\gamma K_{sz}$, $l=\gamma\ell_s$, the two linear entries become $l-TA,\ell_z-TB$ and the potential becomes $p+2Tl-T^2A$. The left cost carries $\gamma_d m_c$. Divide the window uniformly into $256$ by $56$ rectangles in $(x,z)$, and each rectangle into $16$ by $16$ boxes for coefficient enclosure. Scale derivatives by the reciprocal cell widths and density by $m_c\Delta x\Delta z\rho$. Use unit cell coordinates $(t,y)$. In the last angular column extract $\omega=1-y$ from $\rho$, leaving $3\Delta z\,\operatorname{sinc}(3\Delta z(1-y))$. Else take $\omega=1$.
+
+For the minus form transfer a divergence to the edges. Replace the scaled $(\ell,p)$ by $(\ell-V/\omega,p+\operatorname{div}V/\omega)$. The original equals the adjusted integral plus $\int_{\partial}U^2V\cdot n$. Take $V_t=\rho$ times the linear interpolant of its two face constants. At row $i$ the face value before multiplication by $\rho$ is $m_c\Delta z[(1-\beta)\operatorname{mid}(\gamma\ell_s)-\beta]$ with $h=(1-3i/256)_+$ and $\beta=h^2(3-2h)$, using the face midpoint in angle. Use instead $-\alpha\gamma_d m_c\Delta z/4$ on the left and zero on the right. Take $V_y=m_c\Delta x$ times the linear interpolant of the edge constants $\rho\operatorname{mid}(\ell_z)$ at the radial midpoint, with zero exterior values. In a focal cell interpolate the bottom constant by $(1-y)^2$. Thus the divided angular divergence there is $-2m_c\Delta x$ times the bottom constant. Each interior trace cancels pointwise. The outward flux on the left pays exactly the tail cost.
+
+\textit{Step~6.} Write $\langle\cdot\rangle$ for the probability average proportional to $\omega$ on a unit cell, $M=\langle U\rangle$. Keep one mean $f_i$ on each radial face and each interior angular face. The seam mean is zero. Integration by parts gives $f_i-M=\langle\psi_i\partial_{j(i)}U\rangle$, with radial shapes $t-1,t$ and ordinary angular shapes $y-1,y$. In the focal column use only the bottom angular shape $(y-1)/2$. Indeed the derivative of $2(1-y)(y-1)/2$ is $2(1-y)$ and its bottom value is $-1$. Radial face means there use $2(1-y)dy$, and the bottom angular mean uses $dt$, exactly as on the adjacent ordinary cell. No focal trace is needed.
+
+For the adjusted entries let $C=K^{-1}$ and $H=\langle\nabla U^tK\nabla U\rangle$. Then $\langle(U-M)^2\rangle\le\nu H$, where $\nu$ bounds the maximum row sum in absolute value of $D^{1/2}CD^{1/2}$, $D=\operatorname{diag}(1/8,1/8)$ ordinarily and $D=\operatorname{diag}(1/8,3/16)$ at the wall. Indeed the pairwise variance formula and Cauchy's inequality on the segment joining two points give derivative weight $v(1-v)/2$ for uniform density. For density $2v$ the weight is $\int_0^v\int_v^1 4ab(b-a)\,db\,da=2v^2(1-v)/3\le 2v/12$. Reflect and apply these inequalities successively to the two coordinates, using Jensen for the conditional mean.
+
+Put $D_0=\sup\ell^t C\ell$, $S=\min((\sup p-\inf p)/2,\sqrt{\langle p^2\rangle-\langle p\rangle^2})$. Use upper bounds for both quantities. Expanding $U=M+(U-M)$ and applying Cauchy and Young gives the lower bound
+\[
+\eta H+2M\langle\ell^t\nabla U\rangle-(\langle p\rangle+\tau)M^2,\quad
+\eta=1-2\sqrt{\nu D_0}-\nu(\sup p)_+-S^2\nu/\tau.
+\]
+Take $\tau=S\sqrt{\nu\max(\sup|p|,D_0)}$, dropping both terms involving $\tau$ when $S=0$. Round $\tau$ up and $\eta$ down. The tests give $\eta>0$. Complete the square with $\nabla U+MC\ell/\eta$. Its face moments are $f-M\xi$ with $\xi_i=1-\langle\psi_i(C\ell)_{j(i)}\rangle/\eta$. Testing against the face shapes and maximizing over their multipliers bounds the square below by $|f-M\xi|_{G^{-1}}^2$, where $G_{ij}=\langle\psi_i\psi_j C_{j(i)j(j)}\rangle$ (the second subscript denotes the axis of the second face). Use a point upper bound for $G$ in quadratic-form order, paying for off-diagonal interval radii on both diagonals by Young's inequality. Integrate the shape products by polynomial moments on each subbox.
+
+For clarity, let $H_0$ be the inverse of this upper Gram matrix, $b_0$ the componentwise center of the enclosure of $\xi$, and $d_0=\eta\|H_0\|_\infty\sum_i\sup|\xi_i-b_{0i}|^2$. For a positive fraction $\epsilon\le1/8$ set $P=\eta(1-\epsilon)H_0$ and $c_0=-\langle p\rangle-\tau-\langle\ell^t C\ell\rangle/\eta-d_0/\epsilon$. Young's inequality now gives $|f-M b_0|_P^2+c_0 M^2$. Use $\epsilon=0$ and zero penalty at $d_0=0$. The tested pivot $b_0^tP b_0+c_0$ is strictly positive. Minimization in $M$ leaves the face block
+\[
+P-\frac{P b_0 b_0^tP}{b_0^tP b_0+c_0}.
+\]
+Multiply by $1/2$ in the focal column to undo probability normalization. Assembly with shared faces gives a lower comparison for every smooth height including both tails.
+
+\textit{Step~7.} For the plus form use continuous bilinear nodal heights on the same window with zero cut and seam values. Extend by zero to both tails after undoing conjugation. Focal Lipschitz heights can be flattened in a collar of width $\delta$ at squared derivative cost $O(\delta^2)$ because the measure vanishes linearly. Smoothing across cell edges and odd reflection at the seam then give elements of the completion. On each subbox take the upper principal diagonals, lower potential, and centers of the remaining entries. Pay for each centered error $2e|ab|$ by $e(ha^2+b^2/h)$ with positive $h$. This gives an upper pointwise quadratic form. Integrate products of bilinear hats and their derivatives by degree-two moments in each variable, including the focal density. Negate the result before assembly.
+
+\textit{Step~8.} Use outward interval endpoints in both local comparisons. In band assembly choose the lower endpoint of an off-diagonal entry and subtract the enclosure width from each affected diagonal. This lowers the quadratic form since $2|ab|\le a^2+b^2$. Pivot in the shared-face or nodal ordering without permutation. At a nonzero finite pivot $h$ with column $v$, enclose the update $-vv^t/h$ and lower the remaining block by the same rule. Congruence with the exact pivot decomposition lifts each lowered complement to a lower comparison for the preceding matrix. Thus the pivot signs give the inertia of a lower comparison, which suffices in both applications.
+
+For the scalar enclosures use dyadics on the $2^{-160}$ grid rounded out, then outward binary endpoints of precision $53$ for the jets and matrices. Take interval products by extrema and use sign reversal of a downward operation for an upward endpoint. Widen the upper square root by one neighbor. Retain subnormal values and reject invalid operations, zero divisors and overflow. A choice of flux center or positive Young parameter need only be a definite dyadic. For exponential on $[0,1/2]$ take degree $48$ with twice the next term as error, then square after argument halving and use reciprocation for negative input. For logarithm reduce by powers of two and use $2\sum_{j=0}^{55}h^{2j+1}/(2j+1)$, $h=(u-1)/(u+1)$, with error $2|h|^{113}/(113(1-h^2))$. For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with $48$ terms and the alternating remainder. For sinc use terms through degree $64$ and the next term as absolute error on arguments of square at most three. For the squared-angle chart argument of modulus at most one, use the cosine and sinc series through index eighteen. The coefficient tail after normalized differentiation of order $i\le5$ is bounded by $2\binom{19}{i}/38!<2^{-96}$ times the corresponding first omitted power, by the ratio test. These rules also enclose derivatives at zero.
+
+The finite tests use the closed boxes $[i,i+1]/16384$ for $0\le i<128$, and the singletons $3/(k-1)$ for the stated even $k$. In every case the minus face comparison has $2$ negative and $28470$ positive pivots. The negated plus nodal comparison has $14278$ negative and $2$ positive pivots. The dimensions are $256(2\cdot56-1)+56$ and $255\cdot56$, respectively. At $d=3/7$ the two comparisons use $q_L=1/8$, $\alpha=12$ and $93031$ and $93064$ inverse patches.
+
+A strictly negative smooth plane for $Q-E/256$ maps injectively by its face means to a negative plane, so has dimension at most two. Any finite strictly negative plane in the completion can be approximated by smooth generators without changing strict negativity. The positive plane in the negated trial comparison supplies two strictly negative directions for $Q+E/256$. For the bounded self-adjoint representative of $Q$ in $E$, the spectral projection on $(-\infty,1/256)$ therefore has rank at most two, and its subprojection on $(-\infty,-1/256)$ has rank at least two. The projections coincide. This proves the proposition and gives inverse norm at most $256$. Since $3/385\le1/128<3/383$, the moving estimates cover every even $k\ge8$.
+\end{proof}
+
+The folded family has a common angular tube and satisfies the nonlinear geometric estimates at the required parameters.
+
+\begin{lemma}
+Use the folded degree-thirty family of the signed cylinder comparison with $0\le d\le1/3$ or $d=3/7$. Throughout the tube $|a|\le2^{-15}$ one may take
+\[
+ (M,K,T,D,E)=(2,12,1536,96,24000) 
+\]
+in the intrinsic slope proposition. The angular slice shape has Hilbert--Schmidt norm less than $5$, its normal speed satisfies $Q_0=\sqrt{1+b^2}<13/10$, and $|\nabla_X b|<2$. Its meridian length factor satisfies $\ell<8$ and $\ell^2/(J_0Q_0)<10$. For compact scalar bound $S$ and round source derivative bound $G$, the ambient cylinder traces of the frozen volume prescription have magnitudes at most $2S$ and gradient lengths at most $16S+8G$. Both end comparisons of the uniform cylinder gates proposition hold for $0\le d\le1/4$ and at $d=3/7,1/3,3/11$.
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} Write $z$ for source eigenvalue angle at fixed target radius, $\ell=|X_z|$, $e=X_z/\ell$ and $n=X\times e$ in the oriented angular section. Let $b=\langle X_s,n\rangle$, $c=\langle X_s,e\rangle$ and $b'=b_z/\ell$, using cylinder time $s$. The angular principal curvatures are $\kappa_0=\langle X_{zz},n\rangle/\ell^2$ and minus the three ordered eigenvalue gaps of $n$ divided by the corresponding gaps of $X$. The collapsing gap is divided before taking the focal limit. Set $r_i=\cos a-\kappa_i\sin a$, $c_i=(\sin a+\kappa_i\cos a)/r_i$ and $j_a=c-b'\sin a/r_0$. On a parallel slice the section time derivative is $bn_a+r_0j_ae$. For any invariant scalar in the ambient product the three derivatives in the time, meridian and normal frame are $$ \partial_s-j_a\ell^{-1}\partial_z-b\partial_a,\qquad (\ell r_0)^{-1}\partial_z,\qquad \partial_a. $$ Thus $|da|^2=1+b^2$. The nonzero components of $C=\bar\nabla^2a$ are $C_{ss}=-b_s+j_a b'$, $C_{se}=-b'/r_0$, and the four angular diagonal entries $-c_i$. In the intrinsic slope proposition the parallel trace quotient is $$ L=\frac{\tan a}{a}\left[\sum_i\frac{1+\kappa_i^2}{1-\kappa_i\tan a} +\frac{(b')^2}{(1+b^2)(1-\kappa_0\tan a)}\right]. $$ Apply the displayed three derivatives to bound $|dL|$. The quotient at zero is evaluated by the identity $\sin a/a=\int_0^1\cos(ta)\,dt$.
+
+\textit{Step~2.} For $\bar\nabla C$ differentiate the horizontal block in the three frame directions. The frame rotation from $e$ toward $n_a$ has coefficients $b'/r_0,c_0,0$. The off-diagonal terms introduced by rotation are counted with both placements of the last two slots. Differentiation of an angular principal entry in a horizontal direction gives its derivative from Step 1. Commuting the first two slots changes this entry by at most the absolute normal component of that horizontal direction, by the product curvature identity. Diagonal half turns eliminate all entries with an unmatched off-diagonal matrix slot except the triple of three distinct orbit directions. This triple is symmetric by the curvature identity. Differentiate along rotation of the two eigenvectors with largest gap. The connection coefficient multiplying the difference of the other two curvatures is the reciprocal of $\sqrt2$ times that gap. The largest gap is at least the matrix radius since the sum of the three squared gaps is three times the squared radius. On the tube that radius is at least $|X_U|\cos a-|\sin a|$. This gives a nonsingular upper bound for the remaining entries. The square root of the sum of their squared bounds with all multiplicities bounds the needed tensor norm.
+
+\textit{Step~3.} The inverse slice chart in the signed cylinder comparison uses the compact target $u=y^2=q^2/(1+q^2)$ and the wall variable $w=\sin^2(\pi/6-z)$. At fixed $u$, angular differentiation uses the derivative of the radial inverse. Time differentiation is $2(1-u)\sqrt{u[u+d(1-u)]}\,\partial_u$. Differentiate the square of this velocity first when computing the time acceleration. All ingredients in Steps 1 and 2 now use only bounded spatial jets and the positive sheet factors. Use $32$ equal starting radial intervals and $16$ equal starting wall intervals. Subdivide each rectangle until its upper tensor norm bounds pass, preserving the full closed height interval in every rectangle. The $64$ consecutive closed parameter intervals $[i,i+1]/192$ have $911077$ accepted source leaves. Their upper integers in $(M,K,T,D,E)$ are $2,12,1536,96,23921$. At $3/7$ the corresponding upper integers are $2,12,1535,96,21345$. All the covers check positive principal stretches, the strict ordering on the open chamber and the positivity of the stripped collapsing gap at the focal wall, $|X_U|>1/4$, $\ell<8$ and $(\arg X_U+2X_t)_z>1/2$. At each slice the ordered section has $|X_U|>1/4$, angular curvatures smaller than $8$ in absolute value and $(\arg X_U+2X_t)_\delta>1/2$. For label separation at most $1/64$, the section arclength $b$ is at most $1/8$. Its acceleration in unit arclength has norm at most $9$. The chord length is at least $b(1-81b^2/6)>b/2$ by integrating the projection on the initial tangent. Its normal component is at most $9b^2/2$. At larger separation the monotone projection differs by at least $1/128$ and is $10$-Lipschitz in the chord there, since the matrix radius is at least $1/4$. These bounds give $2|n\cdot(X'-X)|\le2560|X'-X|^2$ for distinct aligned section points. Hence a point on the angular normal of height $|a|\le2^{-15}$ is supported uniquely at its own foot. On full orbits the matrix scalar product is maximal for aligned ordered eigenframes, by the doubly stochastic squares of the change-of-frame entries and summation by parts. The gap of each parallel matrix is its original gap times $\cos a-\kappa_i\sin a>0$, so equality for the same foot preserves its multiplicity blocks. The positive principal scales give immersion. This proves the buffered tube needed for the much smaller continuation gate.
+
+\textit{Step~4.} The force multipliers can be tested before multiplication by the small compact trace. Write $\rho=\sqrt{1-y^2}$, $\lambda_d^2=1-(1-d)N_y^2$ and $J_a=\prod_i r_i$. Angular first variation gives the level trace multiplier $A=Q_0\rho/\lambda_d$ and prescribed trace multiplier $C_0=A/(Q_0J_a)$. Extend the first constantly along the angular normal and evaluate the second on the tube. Let $H$ be the operator norm, for invariant scalars, of the differential of the foot map on the meridional variables $(\beta,\delta)$ with metric $d\beta^2+\sin^2\beta\,d\delta^2$. To compute $H$, apply the three derivatives of Step 1 to $\beta$ and the source angle, multiplying the latter row by $\sin\beta$. Take the norm of this two-row matrix. The time velocity and radial inverse factors in Step 3 give regular scaled entries across the two caps. The product rule bounds each trace gradient by its multiplier gradient times $S$ plus its multiplier times $HG$.
+
+\textit{Step~5.} The following are simultaneous upper endpoints multiplied by $256$, rounded upwards. The fields are $A,|dA|,AH,C_0,|dC_0|,C_0H,|S_0|_{\rm HS}^2,b^2,|\nabla_Xb|^2,\ell^2/(J_0Q_0),\ell^2$. Here $S_0$ denotes the angular shape. The calculations use the interval $a\in[-2^{-15},2^{-15}]$ and the regular wall limits from Steps 1 through 4.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+[0,1/3]&256&152&289&257&876&289&6400&164&1024&2353&8115\\
+3/7&256&155&326&257&707&326&6398&161&1024&2335&7883.
+\end{array}
+\]
+The first row uses the sixteen intervals $[i,i+1]/6144$, $0\le i<16$, and the intervals $[i,i+1]/384$, $1\le i<128$. The second uses one spatial cover with $20820$ leaves. The strict bounds in the assertion follow from the unrounded endpoints. In particular $1+164/256<(13/10)^2$.
+
+\textit{Step~6.} For the two ends take the functions $\phi_A=1-4q^2$ and $\phi_B=1+5\sin(3z)-\sin^2(3z)$. Differentiate the area first variation on the actual contact graphs $X\cos(t\phi)+n\sin(t\phi)$ over $|t|\le2^{-20}$. If the contact slice has shape $S_Y$, normal and tangent velocities $b_Y,T_Y$, angular normal $n_Y$ and Jacobian $J_Y=dA_Y/dA_X$ at fixed source label, its negative first variation in the reference height is $$ \frac{J_Y\langle Y_a,n_Y\rangle}{\sqrt{1+b_Y^2}} \left[\operatorname{tr}S_Y+\frac{(\partial_s-T_Y\cdot\nabla)b_Y}{1+b_Y^2}+B b_Y\right]. $$ The expression follows by tracing along its four slice directions and the orthogonal time tangent, then multiplying by the transverse speed. The product of $B$ with the radial derivative has the regular factor $B(q^2)'=6-10q^2$. The interval derivative of the displayed expression is less than $-1$ on both collars. For the $128$ intervals $[i,i+1]/512$, $0\le i<128$, the axial and binding covers have $4872771$ and $13127180$ active spatial leaves respectively. Their lower margins for the negative derivative are $2251800925220505/2251799813685248$ and $4503614259837409/4503599627370496$. The remaining three parameters are interior to the verified intervals $[(3\cdot65536-1),(3\cdot65536+1)]/[65536(k-1)]$, $k=8,10,12$. In each case the two covers also satisfy the two displayed lower margins. The nonlinear height comparison uses only this contact derivative.
+\end{proof}
+
+The following distance estimate treats the two smallest centers in their physical spherical metrics.
+
+\begin{lemma}
+Let a closed two-sided signed standard sphere in the unit $S^{n+1}$ have an embedded physical normal tube of radius $1/1024$. Use $D,P,m$ for its gradient energy, potential energy with $V=n+|S|^2$, and squared mass. Assume the four signed index comparisons of the two finite centers proposition. In the following rows the columns are upper bounds for $V$, area, $\sup|H|$ and $\|H\|_2$:
+\[
+\begin{array}{c|rrrr}
+8&4393&60&4/10^{10}&4/10^{12}\\
+10&1346&42&1/10^8&3/10^{12}.
+\end{array}
+\]
+Each center has a signed minimal normal graph with height less than $1/320000$.
+\end{lemma}
+
+\begin{proof}
+\textit{Step~1.} Write $C_t=I\cos t-S\sin t$, $J_t=\det C_t$, and $d$ for center distance. The area density on a height graph $u$ equals $J_u/\omega$ where $\omega=(1+|C_u^{-1}du|^2)^{-1/2}$. The normal component of unit height velocity is $\omega$. Thus $D\mathcal A(u)=(1-\tau)D\mathcal A(0)$ prescribes $H_\Sigma=(1-\tau)H/J_u$. On the graph put $p=\nabla_\Sigma d$, $L=160$, $W^2=|p|^2+L^2d^2$, and impose $W\le\rho=1/2000$. Then $1-\omega^2=|p|^2$, $|u|\le\rho/L$ and $|du|\le\|C_u\||p|/\omega$. We may use the relaxed potential bounds $4394,1347$ and area bounds $61,43$ respectively. The eigenvalues of $C_u$ lie between $999/1000$ and $1001/1000$. Thus $j=(Vu^2+|du|^2)^{1/2}<1/1995$ and the graph-to-center volume ratio is less than $33/32$.
+
+The signed equation yields the full trace equation used in the estimates. Its residual $H_\Sigma J_u-(1-\tau)H$ transforms by the normal character $\chi$. For any smooth test $z$, its pairing with the residual is unchanged on replacing $z$ by the Haar average of $\chi(g)z(gx)$ over the rotations and the involution. Thus arbitrary local tests may be used after imposing the signed equation.
+
+\textit{Step~2.} The area density as a function of the normalized height jet $(y,b)=(\sqrt Vt,du)$ has third derivative of norm less than $15$ in the ball of radius $1/32$. Here are bounds for that calculation. Set $\lambda=V^{-1/2}$ and $c_i=\cos(\lambda y)-\kappa_i\sin(\lambda y)$ for each principal curvature. From $n\lambda^2+\sum_i(\lambda\kappa_i)^2=1$ one obtains $15/16<c_i<17/16$ and $\|(c_i')\|_2<65/64$. Put $l_i=c_i'/c_i$. Then $\|l\|_2<11/10$, $l_i'=-\lambda^2-l_i^2$, and $|\sum_i l_i(0)|=\lambda|H|<1/128$. Consequently $|(\log J)''|<9/4$, $|(\log J)'|<1/12$ and $|(\log J)'''|\le2\lambda^2/12+2(11/10)^3$. Bounds for $J,J',J'',J'''$ in absolute value are $65/64,1/10,5/2,7/2$. On differentiating each $c_i^{-2}$ the successive multipliers are $-2l_i$, $2\lambda^2+6l_i^2$ and $-16\lambda^2l_i-24l_i^3$. This bounds the norms of $C^{-2}$ and its first three derivatives by $8/7,3,9,40$. For $B=b^t C^{-2}b$ the first three derivatives have norms at most $2(8/7)/32+3/32^2$, $16/7+12/32+9/32^2$, and $18+54/32+40/32^2$. The chain rule gives $65/64,1/24,7/5,41/4$ for $\sqrt{1+B}$ through order three. Multiplying by $J$ gives the third derivative bound.
+
+\textit{Step~3.} The zero-jet Hessian of area is $D-P+\int H^2u^2$. The averaged Hessian $\mathcal L=\int_0^1D^2\mathcal A(tu)\,dt$ therefore differs from $D-P$ by at most $(15j/2+\sup H^2/n)(D+P)<(D+P)/256$. The endpoint Hessian differs by less than $(D+P)/64$. Multiplying the two mass-shifted index comparisons by $255/256$ and $257/256$ gives index at most two for $\mathcal L-(255/128)m$ and at least two for $\mathcal L+(257/128)m$. Since $\mathcal L$ is elliptic on the compact physical center, its mass realization has discrete spectrum. This follows by a coercive mass shift and compactness of the energy embedding as in the compact continuation proposition. Its inverse in $L^2$ has norm at most $128/255<51/100$. The two energy-shifted comparisons give spectral distance at least $1/64$ for $D-P$ in $D+P$, so the endpoint Hessian has zero signed kernel.
+
+For a $C^4$ center one may first approximate the folded map in $C^3$ by smooth equivariant embeddings using local smoothing, group averaging and radial projection. The tube on the smaller height range persists by compactness. On the fixed original sphere the transported forms and squared norms change by $o(1)$ times $D+P$, and the mass densities by a factor $1+o(1)$. In the preceding argument the derivative estimates are strictly below $1/256$ and $1/64$. The errors fit in those strict margins before applying the original signed comparisons. After changing back to the approximating mass one may still use $51/100$ for the inverse norm. The true smoothed traces satisfy the relaxed bounds $(1/(2\cdot10^9),41/10^{13})$ and $(1/(5\cdot10^7),4/10^{12})$. All subsequent estimates use these relaxed values.
+
+Indeed the transported averaged form exceeds $(255/256)[D-(257/255)P-2m]+(255/128)m$ and is bounded above by $(257/256)[D-(255/257)P+2m]-(257/128)m$, with the original forms on the right. Choose the smoothed mass $m_e\le(1001/1000)m$. The third mass eigenvalue is then at least $(255/128)(1000/1001)$, and the second is at most $-(257/128)(1000/1001)$. Hence $(1001/1000)(128/255)<51/100$ bounds the inverse relative to $m_e$.
+
+\textit{Step~4.} Put $h=\sup|H|$ and $h_2=\|H\|_2$ for this center. The equation gives $\mathcal L(u,\cdot)=\tau\int H\,\cdot$. Hence $\|u\|_2\le(51/100)h_2$ and
+\[
+ 255\|du\|_2^2\le257\sup V\,\|u\|_2^2+256h_2\|u\|_2. 
+\]
+By Step 1, $\|W\|_{L^2(\Sigma)}\le90 h_2$ in both cases. For the parallel shape $S_t=(S+\tan t)(I-S\tan t)^{-1}$ use $|S_t|_{\rm HS}\le K$, with $K=68$ in dimension eight and $K=37$ in dimension ten. Indeed its norm is bounded by $(\sqrt{\sup V-n}+\sqrt n\tan(\rho/L))/(1-\sqrt{\sup V-n}\tan(\rho/L))$. Also $\partial_t\operatorname{tr}S_t=n+|S_t|^2$. If $B=\Delta_\Sigma d$, projection onto the graph tangent gives
+\[
+ |B|\le(n+K^2)|d|+K|p|^2+h. 
+\]
+Here the coefficient of the original $H$, after subtracting its appearance in $\operatorname{tr} S_u$, has absolute value at most one, since $0\le(1-\tau)\omega/J_u\le2$. Put $q=W^2+h^2$. Cauchy's inequality gives $|B|\le b\sqrt q$ and $|B||p|\le b' q$ for $(b,b')=(30,15)$ and $(9,9/2)$, respectively. In detail one may take $b=\sqrt{[(n+K^2)/L]^2+1}+K\rho$ and $b'=\sqrt{[(n+K^2)/L]^2+1}/2+K\rho$ before rounding upwards.
+
+\textit{Step~5.} Write $T=\nabla_\Sigma^2d$. Its relation to the physical shape is $\omega S_\Sigma=T-\bar\nabla^2d|_{T\Sigma}$. Then
+\[
+ |S_\Sigma p|^2\le\omega^{-2}\{33|p|^2|T|^2+(33/32)K^2 |p|^2\}. 
+\]
+In the Gauss formula for $\operatorname{Ric}_\Sigma(p,p)$ the mixed mean curvature term costs at most $|S_\Sigma p|^2/64+16(2h)^2|p|^2$. The inequalities $(65/64)33\rho^2<(1-\rho^2)^2$ and $(65/64)(33/32)K^2/(1-\rho^2)^2+16(2h)^2<L^2+n-1$ show that $|T|^2+\operatorname{Ric}_\Sigma(p,p)+L^2|p|^2\ge0$. The Bochner formula therefore gives
+\[
+ \tfrac12\Delta_\Sigma q\ge \langle p,\nabla B\rangle+L^2dB. 
+\]
+
+\textit{Step~6.} For fixed $y\in\Sigma$ let $k_s(x)=(4\pi s)^{-n/2}\exp(-|x-y|^2/(4s))$ in Euclidean chord distance and $I(s)=\int_\Sigma q k_s$. The squared Euclidean mean curvature is at most $m_0=n^2+1$. Differentiating the Gaussian and completing its normal square gives $(\partial_s-\Delta_\Sigma)k_s\ge-m_0 k_s/4$. Integration of Step 5 by parts, using $\int k_s\langle p,\nabla B\rangle=-\int k_s B^2-\int B\langle\nabla k_s,p\rangle$, yields
+\[
+ I'\ge-c_1 I-2b'\sqrt{I(I'+nI/(2s))},\qquad c_1=m_0/4+2b^2+2Lb. 
+\]
+At $I'\le0$ this gives $I'\ge-(c_1+c_2/\sqrt s)I$, with $c_2=2b'\sqrt{n/2}$, and the same inequality holds when $I'>0$. At zero $I(0+)=q(y)$ by a tangent-plane chart. The analogous mass estimate applied to $1$ gives $\int k_s\le(4\pi t)^{-n/2}|\Sigma|\exp(m_0t/4)$ for $s\le t$. Hence
+\[
+ W(y)\le e^{c_1s/2+c_2\sqrt s}\left[(4\pi s)^{-n/4}90h_2+(4\pi t)^{-n/4}\sqrt{(33/32)|M|}\,e^{m_0t/8}h\right]. 
+\]
+Take $t=1/5$. In dimension eight use $(c_1,c_2,s)=(11417,60,1/3400)$ as upper constants in the exponential. In dimension ten use $(3068,21,1/700)$. Using $\pi>3$ the two resulting upper bounds are $118000000h_2+130h$ and $50000000h_2+220h$. For exact evaluation upper square roots on the mesh $2^{-100}$ suffice, and for $0\le x<42$ in the exponential bounds (as holds for every exponential argument here) sum through degree forty with tail at most $x^{41}/[41!(1-x/42)]$. On the relaxed inputs these bounds are at most $96773/200000000$ and $511/2500000$, both strictly less than $\rho$.
+
+\textit{Step~7.} On the compact center the signed elliptic linearization is Fredholm of index zero by the coercive mass shift and the compact mass embedding; Step 3 gives a trivial signed kernel. The local inverse argument of the compact continuation proposition applies directly to physical normal graphs. The bound in Step 6 improves the start gate, and the physical regularity lemma gives compactness on a finite normal graph atlas. The signed continuation from zero reaches $\tau=1$ and gives the stated minimal graph. The swept graph remains in the tube, preserves the smooth sphere type and reverses coorientation under the given side exchange.
+
+For a smoothed reference, the strict improvement in Step 6 leaves a uniform height margin below $1/320000$. The first derivatives of the final height are bounded by Step 1. The tube coordinates of the smoothed reference converge in $C^1$ to the original tube coordinates on this smaller closed strip. Thus projection onto the original center is a local diffeomorphism on the final graph. It is a covering of degree one by the graph isotopy. For sufficiently close smoothing its original height also lies strictly below $1/320000$.
+\end{proof}
+
+Two physical normal graph constructions give the first two even axial dimensions.
+
+\begin{proposition}
+For $k=4$ and $k=6$ the round sphere $S^{k+5}$ contains a smooth embedded minimal hypersphere of class $\mathcal C_k$ which differs from every great sphere.
+\end{proposition}
+
+\begin{proof}
+\textit{Step~1.} Use the center and finite comparisons in \cite[Lemma~1]{S9} for $k=4$ and \cite[Lemma~1]{S11} for $k=6$. Each center is a folded signed normal graph over a standard sphere. Write $n=k+4$, $V=n+|A|^2$, $H=\operatorname{tr}A$, and $a=\inf\sqrt{|U|^2+|Z|^2}$ on the center. In the two cases the certified tube radius is at least $1/1024$. The bounds appearing in those lemmas are
+\[
+\begin{array}{c|ccccc}
+k&\sup V& |M|&\sup |H|&\|H\|_2&a\text{ lower bound}\\ \hline
+4&4393&60&1/2500000000&4/10^{12}&1/2+1/100000\\
+6&1346&42&1/10^8&3/10^{12}&538/1024-1/80 .
+\end{array}
+\]
+Here $|M|$ is physical area and $\|H\|_2$ is unnormalized. The six-axial horizontal bound exceeds $1/2+1/100000$.
+
+\textit{Step~2.} On the signed test space let $D(u)=\int|du|^2$, $P(u)=\int Vu^2$ and $m(u)=\int u^2$. In both cases the finite lower comparisons give at most two negative directions for $D-(257/255)P-2m$ and $D-(65/63)P$. Two conforming trial directions give at least two negative directions for $D-(255/257)P+2m$ and $D-(63/65)P$. These are the four comparisons required by Lemma 20; the two unshifted-mass comparisons also give the inverse-norm bound in the companion normal graph lemmas by Step 7 of their respective Lemmas 1.
+
+\textit{Step~3.} The physical distance estimate applied to these inputs gives the minimal graphs with displacement less than $1/320000$. Its improved height-gradient bounds are $96773/200000000$ and $511/2500000$ in dimensions eight and ten respectively, both below $1/2000$. Normal projection preserves the standard sphere type.
+
+\textit{Step~4.} The normal and height sign conventions give conjugation invariance and reversal of the oriented normal by $\sigma$. Both $SO(k)$ and $O(k)$ have the same orbits on the axial factor, giving the asserted full group invariance. The sphere separates its ambient sphere, and reversal of the coorientation exchanges the two complementary domains. The focal-corner height of the base is greater than $3/\sqrt{13}$ in both constructions. Its change in passing to the center is at most $17/1000$ or $1/80$, respectively. The smoothing may be taken arbitrarily close, and the final normal displacement is smaller than $1/320000$. The resulting height is positive at the corresponding point. The signed equator proposition identifies the only invariant great sphere as $t=0$.
+\end{proof}
+
+The real nodal sums give the remaining first-variation and trace bounds.
+
+\begin{lemma*}
+The moving center satisfies the three forcing hypotheses of the sharp normal speed corollary on $[0,1/4]$ and at $3/7,1/3,3/11$.
+\end{lemma*}
+
+\begin{proof}
+\textit{Step~1.} On each radial span use the positive quadrature and both pointwise bounds of the forcing proposition. Sum the spatial energies at each node before taking the maximum over nodes. The next four columns give strict upper bounds for the integral of the squared forcing and the squared suprema of the compact trace, its stripped factor and its source gradient.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+Nodes & Count & Spatial leaves & Integral & Trace squared & Stripped square & Gradient squared \\ \hline
+Quarter grid & 129 & 885645 & $2^{-117}$ & $2^{-86}$ & $2^{-65}$ & $2^{-35}$ \\
+Physical nodes & 4 & 27494 & $2^{-120}$ & $2^{-88}$ & $2^{-68}$ & $2^{-38}$ \\
+\end{tabular}
+\end{center}
+
+\textit{Step~2.} For each node sum the recorded upward-rounded cell-energy numerators at scale $2^{-512}$. The maxima of these sums, in the order of the two rows, are $N_1$ and $N_2$, where
+\begin{align*}
+N_1&=4601159762\,8838006359\,8668881469\,0086907002\,2272124964\,1353119889\\
+&\qquad3288061021\,9316627196\,4073298061\,3571575400\,0041638654\,915417420,\\
+N_2&=7070527891\,2524474031\,8820996378\,8600454233\,7268546527\,3216101507\\
+&\qquad5719598482\,6153293595\,2234396486\,6923220785\,3499270087\,26422680.
+\end{align*}
+All $512$ radial roots and the two complete angular walls are included. The physical list contains the three stated points and $3/13$, which also lies in $[0,1/4]$.
+
+\textit{Step~3.} Division by $2^{512}$ gives upper bounds for the integrals. Take $B_*,S_*,K_*,G_*$ from these bounds and the maxima, before the rounding to powers of two in the table. The quarter-row bound is $42B_*+2^{-86}$ for the dual norm, $(8/7)32S_*+2^{-71}$ for the compact supremum and $(8/7)(32G_*+49152K_*)+2^{-55}$ for the source gradient. Use the nodal bounds directly at the three physical parameters. In both cases the dual estimate is strictly below $2^{-52}$. The two ambient estimates $2S$ and $16S+8G$ are strictly below $2^{-30}$ and $1/128$. The strict comparisons also follow by squaring positive rational upper roots at scale $2^{-240}$ in the four nodal quantities.
+\end{proof}
+
+The angular construction gives all the remaining hyperspheres.
+
+\begin{theorem*}
+For every even $k\ge4$, the round unit $S^{k+5}$ has a smooth embedded minimal standard $S^{k+4}$ of class $\mathcal C_k$ which differs from every great sphere.
+\end{theorem*}
+
+\begin{proof}
+\textit{Step~1.} For $k=4,6$ use the two physical normal graph constructions. For $k=8,10,12$ take the moving center at the corresponding physical node. For every even $k\ge14$ one has $0<d=3/(k-1)\le3/13<1/4$. The preceding lemma supplies the forcing estimates in the induced energy on this entire interval.
+
+\textit{Step~2.} The angular tube, meridian stiffness and two height comparisons hold at these parameters by the moving center geometry lemma. For even $8\le k\le384$ the signed spectral proposition applies at the listed parameter. For even $k\ge386$ it applies since $0<3/(k-1)\le3/385<1/128$. In both cases the signed center Hessian has index two and its signed spectrum has distance at least $1/256$ from zero.
+
+\textit{Step~3.} The folded ends lemma supplies a smooth center and smooth physical forcing. The geometric and integral inequalities have strict slack, and the center energy forms converge under the stated smoothing. The difference between $1/256$ and $255/65536$ absorbs the smoothing in the inverse estimate. Apply the sharp normal speed corollary at this fixed $k$. Its compact continuation gives a smooth embedded minimal standard sphere, and its signed negative directions exclude the equator. Its cooriented complementary domains are exchanged by $\sigma$, as required.
+\end{proof}
+
+\begin{thebibliography}{S11}
+
+\bibitem[S9]{S9} A non-equatorial embedded minimal eight-sphere in the round nine-sphere, \texttt{examples/\allowbreak{}S9.pdf} in this repository.
+
+\bibitem[S11]{S11} A non-equatorial embedded minimal ten-sphere in the round eleven-sphere, \texttt{examples/\allowbreak{}S11.pdf} in this repository.
+
+\end{thebibliography}
+
+
+\end{document}

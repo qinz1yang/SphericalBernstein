@@ -1,0 +1,12 @@
+import Cartan.Defs
+import Cartan.Lib.FoldedOrbitLift
+import Cartan.Lib.FoldedBufferedTube
+import Cartan.Lib.RoundPatchCalculus
+
+namespace Cartan.Spec
+
+/-- A lift of smooth rows is smooth wherever the source matrix is nonzero, including at repeated eigenvalues and at a zero axial vector. -/
+def folded_lift_smooth_matrix_locus : Prop :=
+  ∀ (data : Cartan.MovingData) (dim : ℕ) (param : ℝ), 0 < param → Cartan.Folded.BufferedTube data param → ∀ rows : Cartan.Folded.BandRows, (∀ band, ContDiff ℝ Cartan.Round.smoothOrder (rows band)) → ∀ lift : Cartan.Sphere (dim + 4) → Cartan.Sphere (dim + 5), Cartan.FoldedOrbitLift.IsMeridianLift (Cartan.Folded.dilatedSection param (Cartan.Folded.roundSection data rows)) lift → ∀ point, Cartan.FoldedOrbitLift.matrixPart point ≠ 0 → ContMDiffAt (modelWithCornersSelf ℝ (Cartan.Vec (dim + 4))) (modelWithCornersSelf ℝ (Cartan.Vec (dim + 5))) Cartan.Round.smoothOrder lift point
+
+end Cartan.Spec

@@ -1,0 +1,13 @@
+import Cartan.Glue.folded_core_slab_level_presentation
+import Cartan.Proof.folded_slab_smooth_ray_map
+import Cartan.Proof.folded_slab_ray_inverse
+import Cartan.Proof.folded_slab_angular_distance_unit
+import Cartan.Proof.folded_slab_invariant_height_lift
+import Cartan.Proof.folded_slab_chart_carrier
+
+namespace Cartan.Proof
+
+theorem folded_core_slab_level_presentation : Cartan.Spec.folded_core_slab_level_presentation :=
+  Cartan.Glue.folded_core_slab_level_presentation Cartan.Proof.folded_slab_smooth_ray_map Cartan.Proof.folded_slab_ray_inverse Cartan.Proof.folded_slab_angular_distance_unit Cartan.Proof.folded_slab_invariant_height_lift Cartan.Proof.folded_slab_chart_carrier
+
+end Cartan.Proof

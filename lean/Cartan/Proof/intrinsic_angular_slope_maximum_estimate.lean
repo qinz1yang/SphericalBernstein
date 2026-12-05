@@ -1,0 +1,17 @@
+import Cartan.Glue.intrinsic_angular_slope_maximum_estimate
+import Cartan.Proof.angular_slope_energy_attains_maximum
+import Cartan.Proof.angular_slope_contact_normal_variation
+import Cartan.Proof.angular_slope_trace_contact_lower_bound
+import Cartan.Proof.angular_slope_punctured_bochner_inequality
+import Cartan.Proof.angular_graph_axial_maximum_test
+import Cartan.Proof.slope_energy_quadratic_absorption
+
+namespace Cartan.Proof
+
+theorem intrinsic_angular_slope_maximum_estimate : Cartan.Spec.intrinsic_angular_slope_maximum_estimate :=
+  Cartan.Glue.intrinsic_angular_slope_maximum_estimate
+    angular_slope_energy_attains_maximum angular_slope_contact_normal_variation
+    angular_slope_trace_contact_lower_bound angular_slope_punctured_bochner_inequality
+    angular_graph_axial_maximum_test slope_energy_quadratic_absorption
+
+end Cartan.Proof

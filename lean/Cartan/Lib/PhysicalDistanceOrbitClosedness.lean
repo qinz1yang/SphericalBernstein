@@ -1,0 +1,42 @@
+import Cartan.Lib.PhysicalDistanceSecantClosedness
+import Cartan.Glue.cartan_physical_distance_slope_representatives
+import Cartan.Glue.physical_slope_chart_variation
+import Cartan.Glue.physical_slope_chamber_area_rate
+import Cartan.Glue.physical_schauder_chart_euler_equation
+import Cartan.Proof.physical_short_graph_reflection_doubling
+import Cartan.Proof.physical_slope_character_average_rate
+import Cartan.Proof.ball_chart_supported_test_extension
+import Cartan.Proof.regular_ray_gram_density_c2
+import Cartan.Proof.physical_slope_localized_area_rate
+import Cartan.Proof.slope_weak_euler_to_divergence
+import Cartan.Proof.physical_slope_ball_atlas
+import Cartan.Proof.physical_slope_chart_gate
+import Cartan.Proof.tube_gram_flux_compact_ellipticity
+import Cartan.Proof.bounded_jet_ball_gradient_holder
+import Cartan.Proof.finite_ball_chart_holder_extension
+import Cartan.Proof.short_graph_variation_signed_projection
+import Cartan.Proof.schauder_patch_compact_test_lift
+import Cartan.Proof.schauder_tube_density_regular
+import Cartan.Proof.schauder_patch_area_variation_formula
+import Cartan.Proof.schauder_patch_weak_to_chart_equation
+
+namespace Cartan.PhysicalDistanceOrbitClosedness
+
+theorem closed_of_orbit_area (orbitArea : Spec.positive_regular_meridian_area_formula) :
+    Spec.cartan_physical_distance_closed_parameter_set := by
+  have calibrated := Glue.short_signed_area_variation_calibration orbitArea
+    Proof.physical_short_displaced_meridian_regular Proof.physical_displaced_density_integrable_on_chamber
+    Proof.physical_short_positive_orbit_identification Proof.physical_short_graph_reflection_doubling
+    Proof.physical_open_tube_signed_line
+  have chartEuler := Glue.physical_schauder_chart_euler_equation calibrated Proof.short_graph_variation_signed_projection
+    Proof.schauder_patch_compact_test_lift Proof.schauder_tube_density_regular Proof.schauder_patch_area_variation_formula
+    Proof.schauder_patch_weak_to_chart_equation
+  have ballEuler := Glue.physical_slope_chart_variation
+    (Glue.physical_slope_chamber_area_rate orbitArea Proof.physical_short_graph_reflection_doubling)
+    Proof.physical_slope_character_average_rate Proof.ball_chart_supported_test_extension Proof.regular_ray_gram_density_c2
+    Proof.physical_slope_localized_area_rate Proof.slope_weak_euler_to_divergence
+  exact PhysicalDistanceSecantClosedness.closed_of_chart_equations (Glue.cartan_physical_distance_slope_representatives
+    Proof.physical_slope_ball_atlas Proof.physical_slope_chart_gate ballEuler Proof.tube_gram_flux_compact_ellipticity
+    Proof.bounded_jet_ball_gradient_holder Proof.finite_ball_chart_holder_extension) chartEuler
+
+end Cartan.PhysicalDistanceOrbitClosedness

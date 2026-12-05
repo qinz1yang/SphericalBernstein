@@ -1,0 +1,9 @@
+import Cartan.Lib.PhysicalHessianZeroSlabEnergy
+import Cartan.Proof.physical_slab_graph_profile_integral
+
+namespace Cartan.Proof
+
+theorem physical_distance_chart_energy_and_mass_tests : Cartan.Spec.physical_distance_chart_energy_and_mass_tests :=
+  PhysicalHessianZeroSlabEnergy.from_profile_integral physical_slab_graph_profile_integral
+
+end Cartan.Proof

@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_sharp_axial_barrier
+import Cartan.Proof.folded_axial_prepared_barrier_drop
+import Cartan.Proof.folded_axial_zero_trace_bound
+import Cartan.Proof.folded_axial_prescribed_trace_residual
+import Cartan.Proof.folded_axial_height_extension
+import Cartan.Proof.folded_axial_support_trace_test
+import Cartan.Proof.folded_axial_signed_ratio_comparison
+
+namespace Cartan.Proof
+
+theorem folded_sharp_axial_barrier : Cartan.Spec.folded_sharp_axial_barrier :=
+  Cartan.Glue.folded_sharp_axial_barrier Cartan.Proof.folded_axial_prepared_barrier_drop Cartan.Proof.folded_axial_zero_trace_bound Cartan.Proof.folded_axial_prescribed_trace_residual Cartan.Proof.folded_axial_height_extension Cartan.Proof.folded_axial_support_trace_test Cartan.Proof.folded_axial_signed_ratio_comparison
+
+end Cartan.Proof

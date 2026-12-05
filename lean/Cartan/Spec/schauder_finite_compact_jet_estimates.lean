@@ -1,0 +1,11 @@
+import Cartan.Defs
+import Cartan.Lib.PhysicalSchauderLinearJets
+import Cartan.Lib.EllipticInteriorRegularity
+
+namespace Cartan.Spec
+
+/-- A finite family of C¹ symmetric positive definite coefficients and scalar data on the compact time and jet range has common ellipticity and Hölder bounds when evaluated at the first jets of graphs with the prescribed height and C¹ Hölder bounds. -/
+def schauder_finite_compact_jet_estimates : Prop :=
+  ∀ (dim count : ℕ) (exponent chartBound : ℝ), 0 < exponent → exponent ≤ 1 → 0 ≤ chartBound → ∀ (coef : Fin count → ℝ × Cartan.DivergenceJets.Jet dim → Cartan.Vec dim →L[ℝ] Cartan.Vec dim) (data : Fin count → ℝ × Cartan.DivergenceJets.Jet dim → ℝ), let domain := Cartan.PhysicalSchauderAtlas.ball dim 2; let compact := Set.Icc (0 : ℝ) 1 ×ˢ Cartan.PhysicalSchauderLinearJets.compactJets dim chartBound; (∀ index, ContDiffOn ℝ 1 (coef index) compact ∧ ContDiffOn ℝ 1 (data index) compact) → (∀ index pair, pair ∈ compact → (∀ left right, inner ℝ (coef index pair left) right = inner ℝ left (coef index pair right)) ∧ ∀ vec ≠ 0, 0 < inner ℝ (coef index pair vec) vec) → ∃ lower upper bound : ℝ, 0 < lower ∧ lower ≤ upper ∧ 0 ≤ bound ∧ ∀ (index : Fin count) (time : Set.Icc (0 : ℝ) 1) (graph : Cartan.Vec dim → ℝ), (∀ point ∈ domain, |graph point| ≤ Cartan.PhysicalSchauderLinearJets.heightCap) → Cartan.EllipticRegularity.HolderJetBound domain 1 exponent chartBound graph → (∀ point ∈ domain, (↑time, Cartan.DivergenceJets.firstJet graph point) ∈ compact) ∧ (∀ point ∈ domain, |graph point| ≤ bound) ∧ (∀ point ∈ domain, ∀ left right, inner ℝ (coef index (↑time, Cartan.DivergenceJets.firstJet graph point) left) right = inner ℝ left (coef index (↑time, Cartan.DivergenceJets.firstJet graph point) right)) ∧ (∀ point ∈ domain, ∀ vec, lower * ‖vec‖ ^ 2 ≤ inner ℝ (coef index (↑time, Cartan.DivergenceJets.firstJet graph point) vec) vec ∧ inner ℝ (coef index (↑time, Cartan.DivergenceJets.firstJet graph point) vec) vec ≤ upper * ‖vec‖ ^ 2) ∧ Cartan.EllipticRegularity.HolderJetBound domain 0 exponent bound (fun point => coef index (↑time, Cartan.DivergenceJets.firstJet graph point)) ∧ Cartan.EllipticRegularity.HolderJetBound domain 0 exponent bound (fun point => data index (↑time, Cartan.DivergenceJets.firstJet graph point))
+
+end Cartan.Spec

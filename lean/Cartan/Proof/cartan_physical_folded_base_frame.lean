@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_physical_folded_base_frame
+import Cartan.Proof.cartan_folded_base_source_coverage
+import Cartan.Proof.cartan_folded_base_smooth_position
+import Cartan.Proof.cartan_folded_base_position_injective
+import Cartan.Proof.cartan_folded_base_position_embedding
+import Cartan.Proof.cartan_folded_base_sampled_unit_normal
+import Cartan.Proof.cartan_folded_base_normal_shape_bound
+
+namespace Cartan.Proof
+
+theorem cartan_physical_folded_base_frame : Cartan.Spec.cartan_physical_folded_base_frame :=
+  Cartan.Glue.cartan_physical_folded_base_frame Cartan.Proof.cartan_folded_base_source_coverage Cartan.Proof.cartan_folded_base_smooth_position Cartan.Proof.cartan_folded_base_position_injective Cartan.Proof.cartan_folded_base_position_embedding Cartan.Proof.cartan_folded_base_sampled_unit_normal Cartan.Proof.cartan_folded_base_normal_shape_bound
+
+end Cartan.Proof

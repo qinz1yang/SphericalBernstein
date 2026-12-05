@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_axial_dilation_and_gaussian_lift
+import Cartan.Proof.axial_reflected_force_face_limit
+import Cartan.Proof.axial_affine_gaussian_force_criterion
+import Cartan.Proof.axial_rotated_link_regularity
+import Cartan.Proof.axial_rotated_link_normal_trace
+import Cartan.Proof.axial_rotated_link_area_element
+import Cartan.Proof.axial_compact_lift_stationarity_from_trace
+
+namespace Cartan.Proof
+
+theorem cartan_axial_dilation_and_gaussian_lift : Cartan.Spec.cartan_axial_dilation_and_gaussian_lift :=
+  Cartan.Glue.cartan_axial_dilation_and_gaussian_lift Cartan.Proof.axial_reflected_force_face_limit Cartan.Proof.axial_affine_gaussian_force_criterion Cartan.Proof.axial_rotated_link_regularity Cartan.Proof.axial_rotated_link_normal_trace Cartan.Proof.axial_rotated_link_area_element Cartan.Proof.axial_compact_lift_stationarity_from_trace
+
+end Cartan.Proof

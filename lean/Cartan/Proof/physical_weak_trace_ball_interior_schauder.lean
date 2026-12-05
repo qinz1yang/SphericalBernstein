@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_weak_trace_ball_interior_schauder
+import Cartan.Proof.weak_trace_ball_mollified_data
+import Cartan.Proof.weak_trace_ball_variational_replacements
+import Cartan.Proof.weak_trace_ball_smooth_interior_rep
+import Cartan.Proof.weak_trace_ball_smooth_l2_estimate
+import Cartan.Proof.weak_trace_ball_compact_jet_limit
+import Cartan.Proof.weak_trace_ball_finite_patching
+
+namespace Cartan.Proof
+
+theorem physical_weak_trace_ball_interior_schauder : Cartan.Spec.physical_weak_trace_ball_interior_schauder :=
+  Cartan.Glue.physical_weak_trace_ball_interior_schauder Cartan.Proof.weak_trace_ball_mollified_data Cartan.Proof.weak_trace_ball_variational_replacements Cartan.Proof.weak_trace_ball_smooth_interior_rep Cartan.Proof.weak_trace_ball_smooth_l2_estimate Cartan.Proof.weak_trace_ball_compact_jet_limit Cartan.Proof.weak_trace_ball_finite_patching
+
+end Cartan.Proof

@@ -1,0 +1,8 @@
+import Cartan.Proof.ambient_holder_two_jet_subsequence
+
+namespace Cartan.PhysicalAmbientHolderCompactness
+
+theorem ambient_subsequence : Cartan.Spec.ambient_holder_two_jet_subsequence :=
+  Cartan.Proof.ambient_holder_two_jet_subsequence
+
+end Cartan.PhysicalAmbientHolderCompactness

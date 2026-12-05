@@ -1,0 +1,16 @@
+import Cartan.Glue.cartan_angular_forcing_weight
+import Cartan.Proof.compact_weight_sharp_envelope
+import Cartan.Proof.angular_area_differentiate_density
+import Cartan.Proof.angular_density_rate_residual_identity
+import Cartan.Proof.angular_budget_density_integrable
+import Cartan.Proof.angular_test_mass_le_energy
+import Cartan.Proof.angular_forcing_weighted_cauchy
+
+namespace Cartan.Proof
+
+theorem cartan_angular_forcing_weight : Cartan.Spec.cartan_angular_forcing_weight :=
+  Cartan.Glue.cartan_angular_forcing_weight compact_weight_sharp_envelope
+    angular_area_differentiate_density angular_density_rate_residual_identity
+    angular_budget_density_integrable angular_test_mass_le_energy angular_forcing_weighted_cauchy
+
+end Cartan.Proof

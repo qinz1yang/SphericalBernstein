@@ -1,0 +1,14 @@
+import Cartan.Glue.round_signed_prescribed_implicit_graph
+import Cartan.Proof.round_closed_surface_cutoff_retraction
+import Cartan.Proof.round_signed_third_jet_holder_lift
+import Cartan.Proof.round_signed_graph_residual_derivative
+import Cartan.Proof.round_signed_holder_jacobi_isomorphism
+import Cartan.Proof.round_signed_holder_graph_bootstrap
+import Cartan.Proof.round_holder_graph_compact_image
+
+namespace Cartan.Proof
+
+theorem round_signed_prescribed_implicit_graph : Cartan.Spec.round_signed_prescribed_implicit_graph :=
+  Cartan.Glue.round_signed_prescribed_implicit_graph Cartan.Proof.round_closed_surface_cutoff_retraction Cartan.Proof.round_signed_third_jet_holder_lift Cartan.Proof.round_signed_graph_residual_derivative Cartan.Proof.round_signed_holder_jacobi_isomorphism Cartan.Proof.round_signed_holder_graph_bootstrap Cartan.Proof.round_holder_graph_compact_image
+
+end Cartan.Proof

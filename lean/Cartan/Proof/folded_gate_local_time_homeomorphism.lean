@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_gate_local_time_homeomorphism
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_gate_meridian_coorientation
+import Cartan.Proof.folded_gate_round_jacobi_kernel
+import Cartan.Proof.round_signed_prescribed_implicit_graph
+import Cartan.Proof.folded_gate_short_normal_equation_iff
+import Cartan.Proof.folded_upgrade_fixed_normal_jets
+
+namespace Cartan.Proof
+
+theorem folded_gate_local_time_homeomorphism : Cartan.Spec.folded_gate_local_time_homeomorphism :=
+  Cartan.Glue.folded_gate_local_time_homeomorphism Cartan.Proof.cartan_folded_smoothed_slice_buffer Cartan.Proof.folded_gate_meridian_coorientation Cartan.Proof.folded_gate_round_jacobi_kernel Cartan.Proof.round_signed_prescribed_implicit_graph Cartan.Proof.folded_gate_short_normal_equation_iff Cartan.Proof.folded_upgrade_fixed_normal_jets
+
+end Cartan.Proof

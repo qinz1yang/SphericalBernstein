@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_two_physical_normal_graphs
+import Cartan.Proof.cartan_physical_center_signed_tube
+import Cartan.Proof.cartan_physical_chamber_metric_and_mass
+import Cartan.Proof.cartan_physical_face_index_caps
+import Cartan.Proof.cartan_physical_trial_index_planes
+import Cartan.Proof.cartan_physical_distance_minimal_graph
+import Cartan.Proof.cartan_physical_short_graph_geometry
+
+namespace Cartan.Proof
+
+theorem cartan_two_physical_normal_graphs : Cartan.Spec.cartan_two_physical_normal_graphs :=
+  Cartan.Glue.cartan_two_physical_normal_graphs Cartan.Proof.cartan_physical_center_signed_tube Cartan.Proof.cartan_physical_chamber_metric_and_mass Cartan.Proof.cartan_physical_face_index_caps Cartan.Proof.cartan_physical_trial_index_planes Cartan.Proof.cartan_physical_distance_minimal_graph Cartan.Proof.cartan_physical_short_graph_geometry
+
+end Cartan.Proof

@@ -1,0 +1,19 @@
+import Cartan.Lib.PreparedCayleyAmbientReadings
+import Cartan.Glue.folded_sharp_prepared_distance_cayley_bounds
+import Cartan.Glue.folded_sharp_prepared_cayley_compact_metric_errors
+import Cartan.Proof.folded_sharp_prepared_cayley_compact_quadratic_errors
+import Cartan.Proof.folded_sharp_prepared_cayley_regular_rank
+import Cartan.Proof.folded_sharp_prepared_cayley_cap_metric_germs
+import Cartan.Proof.folded_sharp_cayley_bounds_of_metric_germ_or_error
+import Cartan.Proof.folded_sharp_cayley_tensor_bounds_reflection
+
+namespace Cartan.Proof
+
+theorem folded_sharp_prepared_distance_cayley_bounds : Cartan.Spec.folded_sharp_prepared_distance_cayley_bounds :=
+  Cartan.Glue.folded_sharp_prepared_distance_cayley_bounds folded_sharp_prepared_cayley_regular_rank
+    folded_sharp_prepared_cayley_cap_metric_germs
+    (Cartan.Glue.folded_sharp_prepared_cayley_compact_metric_errors PreparedCayleyAmbientReadings.compact_errors
+      folded_sharp_prepared_cayley_compact_quadratic_errors)
+    folded_sharp_cayley_bounds_of_metric_germ_or_error folded_sharp_cayley_tensor_bounds_reflection
+
+end Cartan.Proof

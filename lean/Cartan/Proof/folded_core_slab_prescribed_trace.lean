@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_core_slab_prescribed_trace
+import Cartan.Proof.folded_buffer_fitted_force_margin
+import Cartan.Proof.folded_buffer_frozen_force_stability
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_prescribed_trace_volume_balance
+import Cartan.Proof.folded_buffer_meridian_mean_conversion
+import Cartan.Proof.folded_buffer_signed_mean_extension
+
+namespace Cartan.Proof
+
+theorem folded_core_slab_prescribed_trace : Cartan.Spec.folded_core_slab_prescribed_trace :=
+  Cartan.Glue.folded_core_slab_prescribed_trace Cartan.Proof.folded_buffer_fitted_force_margin Cartan.Proof.folded_buffer_frozen_force_stability Cartan.Proof.cartan_folded_smoothed_slice_buffer Cartan.Proof.folded_prescribed_trace_volume_balance Cartan.Proof.folded_buffer_meridian_mean_conversion Cartan.Proof.folded_buffer_signed_mean_extension
+
+end Cartan.Proof

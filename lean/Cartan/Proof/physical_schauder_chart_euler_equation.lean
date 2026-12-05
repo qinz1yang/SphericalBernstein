@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_schauder_chart_euler_equation
+import Cartan.Proof.short_signed_area_variation_calibration
+import Cartan.Proof.short_graph_variation_signed_projection
+import Cartan.Proof.schauder_patch_compact_test_lift
+import Cartan.Proof.schauder_tube_density_regular
+import Cartan.Proof.schauder_patch_area_variation_formula
+import Cartan.Proof.schauder_patch_weak_to_chart_equation
+
+namespace Cartan.Proof
+
+theorem physical_schauder_chart_euler_equation : Cartan.Spec.physical_schauder_chart_euler_equation :=
+  Cartan.Glue.physical_schauder_chart_euler_equation Cartan.Proof.short_signed_area_variation_calibration Cartan.Proof.short_graph_variation_signed_projection Cartan.Proof.schauder_patch_compact_test_lift Cartan.Proof.schauder_tube_density_regular Cartan.Proof.schauder_patch_area_variation_formula Cartan.Proof.schauder_patch_weak_to_chart_equation
+
+end Cartan.Proof

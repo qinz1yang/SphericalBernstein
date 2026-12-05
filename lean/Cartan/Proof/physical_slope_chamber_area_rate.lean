@@ -1,0 +1,11 @@
+import Cartan.Glue.physical_slope_chamber_area_rate
+import Cartan.Proof.positive_regular_meridian_area_formula
+import Cartan.Proof.physical_short_graph_reflection_doubling
+
+namespace Cartan.Proof
+
+theorem physical_slope_chamber_area_rate : Cartan.Spec.physical_slope_chamber_area_rate :=
+  Cartan.Glue.physical_slope_chamber_area_rate positive_regular_meridian_area_formula
+    physical_short_graph_reflection_doubling
+
+end Cartan.Proof

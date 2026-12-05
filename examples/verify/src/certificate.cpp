@@ -1,0 +1,139 @@
+#include "cert_geometry.hpp"
+#include "native_mass.hpp"
+#include "cert_cartesian.hpp"
+#include "residual.hpp"
+#include <iostream>
+
+Box unit_box(){return Box::hull(0,1);}
+Box midpoint(Box value){mpz_class point=(value.lo+value.hi)/2;return {point,point};}
+void demand(bool test){if(!test) throw std::runtime_error("Calibration failed");}
+void calibrate(){
+    Box::bits=384;
+    const auto grid=knots(96);
+    for(int span:{0,47,95}){
+        Box point=(grid[span+tensor_degree]+grid[span+(tensor_degree+1)])/Box(2);
+        std::array<Box,(tensor_degree+1)> control;
+        for(int slot=0;slot<(tensor_degree+1);++slot){control[slot]=1;for(int index=1;index<=tensor_degree;++index)control[slot]=control[slot]*grid[span+slot+index];}
+        for(int deriv=0;deriv<=tensor_degree;++deriv){
+            Box expected=1;
+            for(int index=0;index<tensor_degree-deriv;++index)expected=expected*point;
+            for(int index=0;index<deriv;++index)expected=(tensor_degree-index)*expected;
+            auto error=spline_line(grid,span,point,derivative_controls(grid,span,control,deriv),deriv)-expected;
+            demand(error.lo<=0 && error.hi>=0 && error.abs_upper()<Box(1).hi/(1L<<30));
+        }
+    }
+    std::cout<<"clamped basis reproduces its degree monomial through every derivative on three spans\n";
+    for(int index=0;index<4;++index){
+        order=input_order;Series s=Box(index)/Box(3),v=Box(3-index)/Box(3);
+        s.term[1][0]=v.term[0][1]=1;
+        Series height=2+s,shift=-sq(s)*s*(1+v)/9;
+        auto test=curvature(s,v,graph_chart(s,v,height,shift,0));
+        Jet h{};AngularJet g{};
+        for(int row=0;row<=3;++row){long fact[]={1,1,2,6};h[row]=fact[row]*height.term[row][0];for(int col=0;col<=3-row;++col)g[row][col]=fact[row]*fact[col]*shift.term[row][col];}
+        auto ref=derivative(s.val(),v.val(),h,g,1,AXIAL);
+        for(auto delta:{test.factor-ref.value,test.ds-ref.ds,test.dv-ref.dv}) demand(delta.lo<=0 && delta.hi>=0 && delta.abs_upper()<Box(1).hi/(1L<<30));
+    }
+    std::cout<<"base factor and two derivatives agree with independent dyadic formula at four exact sites\n";
+    order=input_order;Series s=1,v=1;s.term[1][0]=v.term[0][1]=1;Series correction=Series(1)/8;
+    auto warped=curvature(s,v,graph_chart(s,v,0,0,correction));
+    Series cosine=trig_even(sq(correction),0),sine=correction*trig_even(sq(correction),1);
+    auto error=warped.factor-(((AXIAL+4)*sine-3*(AXIAL+6)*correction/cosine)/cosine).val();
+    demand(error.lo<=0 && error.hi>=0 && error.abs_upper()<Box(1).hi/(1L<<30));
+    std::cout<<"nonzero cubic normal height passes the axial-focal Hessian test\n";
+    const Inputs input;
+    cartesian_check::check(input,Box(1)/Box(12),Box(1)/Box(6));
+    cartesian_check::check(input,Box(1)/Box(3),Box(1)/Box(8));
+    std::cout<<"full nested model agrees with independent Cartesian trace, both angular derivatives and normal stretch at two interior sites\n";
+}
+struct Run {
+    const Inputs& input;int row,col,depth; Box target,gradient_target; long leaves=0,attempts=0;
+    Box area,energy;
+    mpz_class trace=0,gradient=0,physical=0,margin=Box(1).hi,stretch=margin,radial=margin,jac=margin,metric=margin,axial=margin;
+    void cell(Box radial_box,Box angular_box,int level){
+        ++attempts;
+        try{
+            Box s,v,sm,vm;
+            centered.record();auto center=evaluate(input,row,col,midpoint(radial_box),midpoint(angular_box),sm,vm);
+            mpz_class trace_lower=(root(sm*vm)*center.factor).abs_lower();
+            if(trace_lower>target.hi || (!zero(gradient_target) && center.induced_gradient.lo>gradient_target.hi)){
+                std::cerr<<"Point exceeds target at span ("<<row<<','<<col<<"), local numerators "
+                         <<midpoint(radial_box).lo<<' '<<midpoint(angular_box).lo<<", trace and induced gradient lower numerators "
+                         <<trace_lower<<' '<<center.induced_gradient.lo<<", denominator "<<Box(1).hi<<'\n';
+                throw std::runtime_error("Certified point obstruction");
+            }
+            centered.enclose();auto full=evaluate(input,row,col,radial_box,angular_box,s,v);
+            if(full.metric.lo>0 && full.margin.lo>0 && full.stretch.lo>0 && full.radial.lo>0 && full.jacobian.lo>0){
+                Box bound=full.factor;
+                mpz_class upper=(root(s*v)*bound).abs_upper();
+                if(std::getenv("DIAG"))std::cerr<<"depth "<<level<<" upper numerator "<<upper<<'\n';
+                mpz_class induced_upper=std::min(full.induced_gradient.hi,(full.gradient/root(full.metric)).hi);
+                if(full.measure.lo>0 && full.axial.lo>0 && upper<=target.lo && (zero(gradient_target)||induced_upper<=gradient_target.lo)){
+                    trace=std::max(trace,upper);gradient=std::max(gradient,full.gradient.hi);
+                    physical=std::max(physical,induced_upper);
+                    margin=std::min(margin,full.margin.lo);stretch=std::min(stretch,full.stretch.lo);
+                    radial=std::min(radial,full.radial.lo);jac=std::min(jac,full.jacobian.lo);metric=std::min(metric,full.metric.lo);
+                    axial=std::min(axial,full.axial.lo);
+                    auto endpoint=[&](bool radial,const mpz_class& spot){
+                        const auto& knots=radial?input.rows:input.cols;
+                        int span=(radial?row:col)+tensor_degree;
+                        Box coordinate=Box::intersect(knots[span]+(knots[span+1]-knots[span])*Box(spot,spot),Box::hull(knots[span],knots[span+1]));
+                        return radial?Profiles::map_range(coordinate,Box(1)/input.tau):coordinate;
+                    };
+                    const Box sl=endpoint(true,radial_box.lo),sr=endpoint(true,radial_box.hi),vl=endpoint(false,angular_box.lo),vr=endpoint(false,angular_box.hi);
+                    Box mass=native_mass(sl,sr,vl,vr,true)*full.measure*square(full.factor);
+                    if(!mass_resolved(mass,sl,sr,vl,vr))throw Unresolved{};
+                    area=area+native_mass(sl,sr,vl,vr,false)*full.measure;
+                    energy=energy+mass;
+                    ++leaves;return;
+                }
+            }
+        }catch(Unresolved&){}
+        if(level>=depth){std::cerr<<"unresolved row "<<row<<" col "<<col<<" local (dyadic numerators) "<<radial_box.lo<<' '<<angular_box.lo<<" depth "<<level<<'\n';throw Unresolved{};}
+        const bool split_angle=radial_box.lo==radial_box.hi || (angular_box.lo!=angular_box.hi && level%2);
+        auto box=split_angle?angular_box:radial_box;auto mid=midpoint(box);
+        for(Box half:{Box(box.lo,mid.lo),Box(mid.hi,box.hi)}) cell(split_angle?radial_box:half,split_angle?half:angular_box,level+1);
+    }
+    void print(std::string_view label) const {
+        std::cout<<label<<' '<<row<<' '<<col<<' '<<leaves<<' '<<attempts<<' '<<Box::bits<<' '<<trace<<' '<<gradient<<' '<<physical<<' '<<margin<<' '<<stretch<<' '<<radial<<' '<<jac<<' '<<metric<<' '<<axial<<' '<<area.lo<<' '<<area.hi<<' '<<energy.lo<<' '<<energy.hi<<std::endl;
+    }
+};
+int main(int argc,char** argv){try{
+    if(argc==2 && std::string(argv[1])=="calibrate"){calibrate();return 0;}
+    if(argc==7 && std::string(argv[1])=="face"){
+        std::string face=argv[2];
+        if(face!="seam" && face!="focal" && face!="axial")throw std::runtime_error("Unknown face");
+        int first=std::stoi(argv[3]),last=std::stoi(argv[4]),depth=std::stoi(argv[6]);
+        Inputs input;
+        Box target=Box::rational(mpq_class(argv[5]));
+        if(first<0 || first>last || last>=(face=="axial"?input.nc:input.nr) || depth<0 || depth>40 || target.lo<=0)throw std::runtime_error("Invalid face range");
+        for(int index=first;index<=last;++index){
+            int row=face=="axial"?input.nr-1:index;
+            int col=face=="axial"?index:(face=="seam"?0:input.nc-1);
+            Run run{input,row,col,depth,target,0};
+            run.cell(face=="axial"?Box(1):unit_box(),face=="axial"?unit_box():Box(face=="seam"?0:1),0);
+            run.print(face);
+        }
+        return 0;
+    }
+    if(argc==6 && std::string(argv[1])=="point"){Box::bits=384;
+        Inputs input;int row=std::stoi(argv[2]),col=std::stoi(argv[3]);
+        if(row<0||row>=input.nr||col<0||col>=input.nc)throw std::runtime_error("Invalid span");
+        Box rr=Box::rational(mpq_class(argv[4])),cc=Box::rational(mpq_class(argv[5])),s,v;
+        if(rr.lo<0||rr.hi>Box(1).hi||cc.lo<0||cc.hi>Box(1).hi)throw std::runtime_error("Invalid point");
+        auto result=evaluate(input,row,col,rr,cc,s,v);
+        for(auto value:{s,v,root(s*v)*result.factor,result.gradient,result.margin,result.stretch,result.radial,result.jacobian,result.metric,result.axial,result.induced_gradient})std::cout<<value.lo<<' '<<value.hi<<'\n';
+        return 0;
+    }
+    if(argc!=8 && argc!=9)throw std::runtime_error("usage: verify first-row last-row first-col last-col target max-depth bits [induced-gradient-target]");
+    int first=std::stoi(argv[1]),last=std::stoi(argv[2]),start=std::stoi(argv[3]),end=std::stoi(argv[4]),depth=std::stoi(argv[6]),bits=std::stoi(argv[7]);
+    if(bits<128||bits>1024)throw std::runtime_error("Invalid precision");
+    Box::bits=bits;Inputs input;
+    if(first<0||first>last||last>=input.nr||start<0||start>end||end>=input.nc||depth<0||depth>80)throw std::runtime_error("Invalid box range");
+    Box target=Box::rational(mpq_class(argv[5]));if(target.lo<=0) throw std::runtime_error("Invalid target");
+    Box gradient_target;
+    if(argc==9){gradient_target=Box::rational(mpq_class(argv[8]));if(gradient_target.lo<=0)throw std::runtime_error("Invalid gradient target");}
+    for(int row=first;row<=last;++row)for(int col=start;col<=end;++col){
+        Run run{input,row,col,depth,target,gradient_target};run.cell(unit_box(),unit_box(),0);
+        run.print("PASS");
+    }
+}catch(Unresolved&){return 2;}catch(std::exception& err){std::cerr<<err.what()<<'\n';return 1;}}

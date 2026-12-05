@@ -1,0 +1,17 @@
+import Cartan.Glue.cartan_equator_graph_area_second_derivative
+import Cartan.Proof.round_patch_hausdorff_area_formula
+import Cartan.Proof.cartan_equator_latitude_area_germ
+import Cartan.Proof.cartan_equator_compact_integral_second_derivative
+import Cartan.Proof.cartan_equator_latitude_density_second_jet
+import Cartan.Proof.cartan_equator_jacobi_rotation_trace
+import Cartan.Proof.cartan_equator_rotation_green_pairing
+
+namespace Cartan.Proof
+
+theorem cartan_equator_graph_area_second_derivative : Cartan.Spec.cartan_equator_graph_area_second_derivative :=
+  Cartan.Glue.cartan_equator_graph_area_second_derivative
+    round_patch_hausdorff_area_formula cartan_equator_latitude_area_germ
+    cartan_equator_compact_integral_second_derivative cartan_equator_latitude_density_second_jet
+    cartan_equator_jacobi_rotation_trace cartan_equator_rotation_green_pairing
+
+end Cartan.Proof

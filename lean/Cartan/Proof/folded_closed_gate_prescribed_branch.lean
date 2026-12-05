@@ -1,0 +1,13 @@
+import Cartan.Glue.folded_closed_gate_prescribed_branch
+import Cartan.Proof.folded_gate_zero_graph_seed
+import Cartan.Proof.folded_gate_bounded_signed_jacobi
+import Cartan.Proof.folded_gate_smooth_image_compactness
+import Cartan.Proof.folded_gate_local_time_homeomorphism
+import Cartan.Proof.folded_gate_transport_sphere_parametrizations
+
+namespace Cartan.Proof
+
+theorem folded_closed_gate_prescribed_branch : Cartan.Spec.folded_closed_gate_prescribed_branch :=
+  Cartan.Glue.folded_closed_gate_prescribed_branch Cartan.Proof.folded_gate_zero_graph_seed Cartan.Proof.folded_gate_bounded_signed_jacobi Cartan.Proof.folded_gate_smooth_image_compactness Cartan.Proof.folded_gate_local_time_homeomorphism Cartan.Proof.folded_gate_transport_sphere_parametrizations
+
+end Cartan.Proof

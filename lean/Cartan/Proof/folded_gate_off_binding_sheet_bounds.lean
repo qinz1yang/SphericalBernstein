@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_gate_off_binding_sheet_bounds
+import Cartan.Proof.folded_gate_uniform_radius_label_lipschitz
+import Cartan.Proof.folded_gate_off_binding_graph_boxes
+import Cartan.Proof.folded_gate_meridian_coorientation
+import Cartan.Proof.round_box_prescribed_graph_control
+import Cartan.Proof.divergence_first_jet_interior_estimates
+import Cartan.Proof.round_box_sheet_composition_bounds
+
+namespace Cartan.Proof
+
+theorem folded_gate_off_binding_sheet_bounds : Cartan.Spec.folded_gate_off_binding_sheet_bounds :=
+  Cartan.Glue.folded_gate_off_binding_sheet_bounds Cartan.Proof.folded_gate_uniform_radius_label_lipschitz Cartan.Proof.folded_gate_off_binding_graph_boxes Cartan.Proof.folded_gate_meridian_coorientation Cartan.Proof.round_box_prescribed_graph_control Cartan.Proof.divergence_first_jet_interior_estimates Cartan.Proof.round_box_sheet_composition_bounds
+
+end Cartan.Proof

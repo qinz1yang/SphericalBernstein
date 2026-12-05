@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_sharp_intrinsic_from_height
+import Cartan.Proof.folded_sharp_doubled_level_presentation
+import Cartan.Proof.folded_sharp_level_preliminary_angle
+import Cartan.Proof.folded_sharp_level_binding_decay
+import Cartan.Proof.folded_sharp_parallel_trace_bounds
+import Cartan.Proof.folded_sharp_prescribed_trace_bounds
+import Cartan.Proof.folded_sharp_level_meridian_readout
+
+namespace Cartan.Proof
+
+theorem folded_sharp_intrinsic_from_height : Cartan.Spec.folded_sharp_intrinsic_from_height :=
+  Cartan.Glue.folded_sharp_intrinsic_from_height Cartan.Proof.folded_sharp_doubled_level_presentation Cartan.Proof.folded_sharp_level_preliminary_angle Cartan.Proof.folded_sharp_level_binding_decay Cartan.Proof.folded_sharp_parallel_trace_bounds Cartan.Proof.folded_sharp_prescribed_trace_bounds Cartan.Proof.folded_sharp_level_meridian_readout
+
+end Cartan.Proof

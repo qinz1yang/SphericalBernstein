@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_slope_chart_variation
+import Cartan.Proof.physical_slope_chamber_area_rate
+import Cartan.Proof.physical_slope_character_average_rate
+import Cartan.Proof.ball_chart_supported_test_extension
+import Cartan.Proof.regular_ray_gram_density_c2
+import Cartan.Proof.physical_slope_localized_area_rate
+import Cartan.Proof.slope_weak_euler_to_divergence
+
+namespace Cartan.Proof
+
+theorem physical_slope_chart_variation : Cartan.Spec.physical_slope_chart_variation :=
+  Cartan.Glue.physical_slope_chart_variation Cartan.Proof.physical_slope_chamber_area_rate Cartan.Proof.physical_slope_character_average_rate Cartan.Proof.ball_chart_supported_test_extension Cartan.Proof.regular_ray_gram_density_c2 Cartan.Proof.physical_slope_localized_area_rate Cartan.Proof.slope_weak_euler_to_divergence
+
+end Cartan.Proof

@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_square_radial_stability
+import Cartan.Proof.folded_square_reference_chart
+import Cartan.Proof.folded_square_parallel_chord
+import Cartan.Proof.folded_square_parallel_gaps
+import Cartan.Proof.folded_square_parallel_perturbation
+import Cartan.Proof.folded_square_buffer_transfer
+
+namespace Cartan.Proof
+
+theorem cartan_folded_smoothed_slice_buffer : Cartan.Spec.cartan_folded_smoothed_slice_buffer :=
+  Cartan.Glue.cartan_folded_smoothed_slice_buffer Cartan.Proof.folded_square_radial_stability Cartan.Proof.folded_square_reference_chart Cartan.Proof.folded_square_parallel_chord Cartan.Proof.folded_square_parallel_gaps Cartan.Proof.folded_square_parallel_perturbation Cartan.Proof.folded_square_buffer_transfer
+
+end Cartan.Proof

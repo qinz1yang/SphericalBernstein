@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_folded_smooth_centers_and_prescription
+import Cartan.Proof.cartan_folded_rows_smooth_relative
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.cartan_folded_buffered_orbit_embedding
+import Cartan.Proof.cartan_folded_orbit_signed_sides
+import Cartan.Proof.cartan_folded_binding_cutoff_error
+import Cartan.Proof.cartan_folded_angular_force_splice
+
+namespace Cartan.Proof
+
+theorem cartan_folded_smooth_centers_and_prescription : Cartan.Spec.cartan_folded_smooth_centers_and_prescription :=
+  Cartan.Glue.cartan_folded_smooth_centers_and_prescription Cartan.Proof.cartan_folded_rows_smooth_relative Cartan.Proof.cartan_folded_smoothed_slice_buffer Cartan.Proof.cartan_folded_buffered_orbit_embedding Cartan.Proof.cartan_folded_orbit_signed_sides Cartan.Proof.cartan_folded_binding_cutoff_error Cartan.Proof.cartan_folded_angular_force_splice
+
+end Cartan.Proof

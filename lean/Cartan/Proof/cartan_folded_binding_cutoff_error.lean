@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_folded_binding_cutoff_error
+import Cartan.Proof.cartan_folded_binding_disk_trace_extension
+import Cartan.Proof.cartan_folded_binding_polar_meridian
+import Cartan.Proof.cartan_binding_polar_curvature_extension
+import Cartan.Proof.cartan_binding_meridian_inverse_metric
+import Cartan.Proof.cartan_binding_volume_error_polar_jet
+import Cartan.Proof.cartan_binding_transition_density_bounds
+
+namespace Cartan.Proof
+
+theorem cartan_folded_binding_cutoff_error : Cartan.Spec.cartan_folded_binding_cutoff_error :=
+  Cartan.Glue.cartan_folded_binding_cutoff_error Cartan.Proof.cartan_folded_binding_disk_trace_extension Cartan.Proof.cartan_folded_binding_polar_meridian Cartan.Proof.cartan_binding_polar_curvature_extension Cartan.Proof.cartan_binding_meridian_inverse_metric Cartan.Proof.cartan_binding_volume_error_polar_jet Cartan.Proof.cartan_binding_transition_density_bounds
+
+end Cartan.Proof

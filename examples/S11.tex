@@ -1,0 +1,433 @@
+\documentclass[11pt]{amsart}
+\input{glyphtounicode}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{contintegraltext}{222E}
+\pdfglyphtounicode{contintegraldisplay}{222E}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{radicalbt}{221A}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbt}{005B}
+\pdfglyphtounicode{bracketrightbt}{005D}
+\pdfglyphtounicode{unionsqtext}{2294}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem*}{Theorem}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\title{A non-equatorial embedded minimal ten-sphere in the round eleven-sphere}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+
+\begin{theorem*}
+The round unit sphere $S^{11}$ contains a smooth embedded minimal hypersurface that is diffeomorphic to the standard sphere $S^{10}$ and is not a great sphere.
+\end{theorem*}
+
+Chern asked whether every embedded minimal hypersphere of $S^{n+1}$ is a great sphere \cite[p.~48, Problem VI]{C}. Hsiang and Tomter observed in 1987 that no non-equatorial embedded example was known in the odd ambient dimensions starting at nine \cite[p.~201]{HT}.
+
+The hypersurface is a normal graph over an explicit sphere $M\subset S^{11}$ that is invariant under an isometric action of cohomogeneity three on $S^{11}$. The sphere $M$ is defined by the integer files in \texttt{data/\allowbreak{}S11/\allowbreak{}}, and Lemma 1 derives the needed geometric and spectral inequalities from finite comparisons certified by the program in \texttt{verify/\allowbreak{}} with option \texttt{-{}-sphere 11}. Lemma 2 shows that these inequalities force a minimal graph over $M$.
+
+\section{The center}
+
+Let $E=\mathrm{Sym}_0(3,\mathbb R)\oplus\mathbb R^6\oplus\mathbb R$ with the Frobenius inner product on the first summand and the Euclidean inner product on the other two, and write its points as $(X,Z,T)$. The group $G=SO(3)\times SO(6)$ acts on $E$ by $(R_1,R_2)\cdot(X,Z,T)=(R_1XR_1^t,R_2Z,T)$, and the involution $I$ acts by $I(X,Z,T)=(-X,Z,-T)$. Principal orbits of $G$ in the unit sphere $S^{11}\subset E$ have dimension eight. No nonzero vector of $E$ outside the last line is fixed by $G$, and $G$ is connected, so the only $G$-invariant great sphere in $S^{11}$ is $\lbrace T=0\rbrace$.
+
+The center is built over the unit source sphere $S^{10}\subset\mathrm{Sym}_0(3,\mathbb R)\oplus\mathbb R^6$ with points $(U,Z_0)$. Put $r=|U|=\sin\beta$ and $z=|Z_0|=\cos\beta$ with $0\le\beta\le\pi/2$, $s=r^2=1-|Z_0|^2$, and $c_3=\sqrt6\,\mathrm{tr}(U^3)$. For $r>0$ put $w=c_3/r^3=\sin3\delta$ with $|\delta|\le\pi/6$, $c=\cos3\delta$, and $v=w^2=c_3^2/s^3$. Fix a unit vector $e_z\in\mathbb R^6$, write $e_T=(0,0,1)\in E$, and let $e(\theta)\in\mathrm{Sym}_0(3,\mathbb R)$ be the diagonal matrix with entries $\sqrt{2/3}\cos(\theta-\pi/6-2\pi k/3)$ for $k=0,1,2$, so that $|e(\theta)|=|e'(\theta)|=1$, $e(\theta)\cdot e'(\theta)=0$, and $\sqrt6\,\mathrm{tr}\,e(\theta)^3=\sin3\theta$. Every $G$-orbit in $S^{10}$ meets the ordered chamber $\lbrace(r\,e(\delta),z\,e_z):0\le\beta\le\pi/2,\,|\delta|\le\pi/6\rbrace$, whose positive half chamber is the subset $0\le\delta\le\pi/6$. For a positive scale $j$ put $d_j=j+(1-j)s$ and $x_j=s/d_j$. A row $(a_0,\dots,a_m)$ denotes the polynomial $\sum_{i=0}^m a_iT_i(2x-1)$, where $T_i(\cos\theta)=\cos i\theta$.
+
+The center is defined by three model files in \texttt{data/\allowbreak{}S11/\allowbreak{}}, accompanied by the coefficient table \texttt{data/\allowbreak{}S11/\allowbreak{}graph.table} described in Step 4 below and SHA-256 checksums in \texttt{data/\allowbreak{}S11/\allowbreak{}SHA256SUMS}. In the three model files, every stored scale, row entry, and spline control is a pair of integers $(m,e)$ representing $m\cdot2^e$. The file \texttt{data/\allowbreak{}S11/\allowbreak{}fine-6.model} (\texttt{CARTAN\_MODEL\_V2 36 28 15}) gives scales $b_1,b_2>0$, a row $a$ of length $37$, and rows $G_0,\dots,G_{15}$ of length $29$. The file \texttt{data/\allowbreak{}S11/\allowbreak{}refined.model} (\texttt{NORMAL1 34 12}) gives rows $E_0,\dots,E_{11}$ of length $35$. The file \texttt{data/\allowbreak{}S11/\allowbreak{}center-6.model} (\texttt{NORMAL\_SPLINE\_Q 256 192 13}) gives scales $t_1,t_2>0$ and the controls of a clamped tensor B-spline $A(x,v)$ of bidegree $(13,13)$ on $256\times192$ spans ($269\times205$ controls), whose first three radial rows are constant and stored as three scalars followed by the remaining $266\times205$ controls in row-major order. Its knots in a direction with $n$ spans are the algebraic numbers $y_i=(1-\cos(i\pi/n))/2$ for $0\le i\le n$, the endpoints repeated fourteen times and the interior knots simple, with $n=256$ in $x$ and $n=192$ in $v$.
+
+Put
+
+\[
+a_\ast=a(x_{b_1}),\qquad F=\sum_{j=0}^{15}x_{b_2}^{3j+3}G_j(x_{b_1})T_j(2v-1),\qquad \theta=\delta+\arctan(wcF).
+\]
+
+The base $Q_0$ is the normalization in $S^{11}$ of $(r\,e(\theta),Z_0,c_3a_\ast)$ on the ordered chamber, extended to $S^{10}$ by $G$. Its unit normal $N_0$ in $S^{11}$ is chosen continuously with $N_0=(0,0,1)$ at $r=0$. Let $y_1=(1-\cos(\pi/256))/2$ be the first positive radial knot. On $x\le y_1$ let $A_0(x)$ be the one-variable polynomial obtained by replacing each of the fourteen active radial rows of $A$ by its first entry. Let $b_0(y)=e^{-1/y}/(e^{-1/y}+e^{-1/(1-y)})$ for $0<y<1$, extended by $0$ for $y\le0$ and by $1$ for $y\ge1$. Replace $A$ on $x\le y_1$ by $\widetilde A=A_0+b_0\big((x-y_1/256)/(y_1/64-y_1/256)\big)(A-A_0)$, and put $\widetilde A=A$ on $x\ge y_1$. With $O_0=1$ and $O_j=2T_j(2v-1)-O_{j-1}$, so that $wO_j=T_{2j+1}(w)$, the displacement is
+
+\[
+f=c_3\Big(d_{b_2}^{-3/2}\sum_{j=0}^{11}x_{b_2}^{3j}E_j(x_{b_1})O_j+d_{t_2}^{-3/2}\widetilde A(x_{t_1},v)\Big),
+\]
+
+and the center is $M=\lbrace Q_0\cos f+N_0\sin f\rbrace$.
+
+The map $Q_0$ is real-analytic on $S^{10}$, and $M$ is $C^{12}$. Indeed, each $x_{b_2}^{3j}O_j$ and $F/s^3$ is real-analytic in $s=1-|Z_0|^2$ and $c_3^2$, since $v=c_3^2/s^3$ clears all powers of $s$ in its denominator. On $r>0$, differentiating $c_3=r^3\sin3\delta$ in the diagonal plane gives $\nabla c_3(U)=3r^2(w\,e(\delta)+c\,e'(\delta))$ for the trace-free gradient $\nabla c_3(U)=3\sqrt6(U^2-\tfrac13s\,\mathrm{Id})$, so before normalization the turned matrix equals
+
+\[
+\frac{(1-c_3^2F/s^3)\,U+(c_3F/(3s^2))\nabla c_3(U)}{\sqrt{1+c_3^2(s^3-c_3^2)F^2/s^6}},
+\]
+
+which extends real-analytically across the walls $|\delta|=\pi/6$, the binding $r=0$, and the axial face $z=0$ in Cartesian coordinates $(U,Z_0)$. Because $dx_j/ds=j/d_j^2>0$, the clamped bidegree $(13,13)$ spline $A(x_{t_1},v)$ is smooth on each closed knot span and globally $C^{12}$ across its simple interior knots, including where a knot meets a wall or $z=0$. For $x_{t_1}\le y_1/256$ near the binding, $b_0=0$ makes $\widetilde A=A_0(x_{t_1})$ independent of $v$, while $b_0=1$ restores $\widetilde A=A$ on $x_{t_1}\ge y_1/64$ inside the first radial span, so $f$ is smooth near $r=0$ and $C^{12}$ on $S^{10}$.
+
+For a $G$- and $I$-invariant two-sided hypersurface in $S^{11}$ of class $C^m$ ($m\ge2$) whose unit normal $\nu$ satisfies $I(\nu(p))=-\nu(Ip)$, call a function $u$ signed if $u\circ g=u$ for $g\in G$ and $u\circ I=-u$. For normalized Haar measure $dg$ on $G$, the projection
+
+\[
+P_{\mathrm{s}}v(p)=\tfrac12\int_G\big(v(gp)-v(Igp)\big)\,dg
+\]
+
+maps $L^2$, $H^1$, and each Hölder space $C^{k,c_0}$ ($0\le k<m$, $0<c_0<1$) onto its closed subspace of signed functions, written $L^2_{\mathrm{s}}$, $H^1_{\mathrm{s}}$, and $C^{k,c_0}_{\mathrm{s}}$. Normal speeds of $G$- and $I$-equivariant deformations are signed. Write $S=-d\nu$ for the shape operator, $|S|$ for its Hilbert--Schmidt norm, $H=\mathrm{tr}\,S$, and $V=10+|S|^2$. On $H^1_{\mathrm{s}}$ put
+
+\[
+D(u)=\int|du|^2,\qquad P(u)=\int Vu^2,\qquad m(u)=\int u^2 .
+\]
+
+The following lemma records the properties of $M$ used below.
+
+\begin{lemma}
+
+The center $M$ is a closed two-sided $C^{12}$ embedded sphere in $S^{11}$, $C^{12}$-diffeomorphic to the standard sphere $S^{10}$, invariant under $G$ and $I$, with $I$ reversing its unit normal. Its spherical normal exponential map is an embedding on $M\times[-1/1024,1/1024]$. It satisfies
+
+\[
+|M|\le42,\qquad V<1346,\qquad \Vert H\Vert_{L^2(M)}<3\cdot10^{-12},\qquad \sup_M|H|\le10^{-8},
+\]
+
+and $\sqrt{|X|^2+|Z|^2}>1/2+10^{-5}$ on $M$. On $H^1_{\mathrm{s}}(M)$ the forms $D-\tfrac{257}{255}P-2m$ and $D-\tfrac{65}{63}P$ have at most two negative directions, and $D-\tfrac{255}{257}P+2m$ and $D-\tfrac{63}{65}P$ have at least two. In particular, the operator on $H^1_{\mathrm{s}}(M)$ representing $D-P$ in the inner product $D+P$ has inverse of norm at most $64$.
+
+\end{lemma}
+
+\begin{proof}
+The script \texttt{verify/\allowbreak{}verify.sh}, run with \texttt{-{}-sphere 11}, invokes \texttt{verify/\allowbreak{}replay.py}, checks the SHA-256 digests and file coverage in \texttt{verify/\allowbreak{}MANIFEST.sha256} and \texttt{data/\allowbreak{}S11/\allowbreak{}SHA256SUMS}, compiles the C++17 evaluators in \texttt{verify/\allowbreak{}src/\allowbreak{}} (assuming a target with at least 64-bit signed \texttt{long}), runs the five stages \texttt{base}, \texttt{center}, \texttt{forcing}, \texttt{containment}, and \texttt{index}, compares the base and index records, the potential records and the reconstructed center summary with \texttt{verify/\allowbreak{}reference/\allowbreak{}S11/\allowbreak{}}, and checks the integer gates of the \texttt{forcing} and \texttt{containment} stages. In the \texttt{center} stage the cover requires $V_{\mathrm{base}}<1024$ on each accepted leaf, and the driver requires the upward-rounded integer bounds to be at most $1024$. Every numerical inequality below on a parameter domain is certified on a finite partition into closed boxes covering the closed domain, using outward-rounded interval arithmetic.
+
+The \texttt{forcing} stage and the base-potential check (\texttt{cover}) use exact dyadic integer and rational arithmetic in GMP, rounding endpoints by integer floor and ceiling and square roots by integer square roots, and enclosing interior cosine knots by repeated half-angle square-root identities from $\cos\pi$, $\cos(\pi/2)$, and $\cos(\pi/3)$ with angle reflection. The \texttt{base}, \texttt{center}, \texttt{containment}, and \texttt{index} stages use IEEE 754 \texttt{binary64} interval arithmetic with \texttt{FE\_DOWNWARD} rounding verified at startup in \texttt{verify/\allowbreak{}src/\allowbreak{}binary.hpp}, gradual underflow, \texttt{FLT\_EVAL\_METHOD == 0}, \texttt{volatile} operand loads, clear invalid, divide-by-zero, and overflow flags (\texttt{verify/\allowbreak{}src/\allowbreak{}finite.hpp}), and upper endpoints obtained by negating downward results on negated operands and advancing downward square roots by one unit in the last place.
+
+Across stages, for $P_n(x)=T_n(2x-1)$, expanding $T'_m(\cos\theta)=m\sin(m\theta)/\sin\theta$ gives nonnegative Chebyshev coefficients for every $T_n^{(k)}$, so $|P_n^{(k)}|$ attains its maximum on $[0,1]$ at $x=1$, where $(1-t^2)T''_n-tT'_n+n^2T_n=0$ gives $P_n(1)=1$ and $(2k-1)P_n^{(k)}(1)=2(n^2-(k-1)^2)P_n^{(k-1)}(1)$, bounding the order-eight midpoint Taylor remainders of Chebyshev rows (\texttt{verify/\allowbreak{}src/\allowbreak{}profiles.hpp}). In \texttt{verify/\allowbreak{}src/\allowbreak{}collar\_bounds.hpp}, $\max(y,1-y)\ge1/2$ gives $e^{-1/y}+e^{-1/(1-y)}\ge e^{-2}>1/9$, and for $0\le i\le18$ and $h\ge1024+4B$ ($B\in\lbrace160,384\rbrace$) monotonicity gives $0\le h^ie^{-h}\le2^{-B}$. For $a\in\lbrace0,1\rbrace$, the series $\sum_{n\ge0}(-1)^nx^n/(2n+a)!$ has alternating derivative tails ($0\le d\le2$) on $x\in[0,1]$ bounded in modulus by $\tfrac{9!}{(9-d)!}\tfrac{x^{9-d}}{(18+a)!}\le\tfrac{72}{(18+a)!}x^{9-d}\le\tfrac{256}{(18+a)!}x^{9-d}$ (\texttt{verify/\allowbreak{}src/\allowbreak{}change.hpp}) and, on $|x|\le1$, derivative tails of order $0\le d\le7$ divided by $d!$ bounded by $2\binom{21}{d}|x|^{21-d}/(42+a)!$; these normalized derivatives are the coefficients used in \texttt{compose\_series} (\texttt{verify/\allowbreak{}src/\allowbreak{}series.hpp}).
+
+\textit{Step~1.} On $64$ radial strips of the closed chamber $(s,v)\in[0,1]^2$ subdivided into $15374$ accepted leaves, the \texttt{base} stage verifies that the section metric $m_0$ and section second fundamental form $B_0$ of $Q_0$ in the frame $(\partial_\beta,r^{-1}\partial_\delta)$ satisfy $16m_0\pm B_0>0$ and $49\,\mathrm{Id}-m_0>0$, that $a_\ast>0$, that the turned gap factor $1-3vF+v(1-v)F^2(vF-3)$ is positive, that the three matrix orbit principal curvatures have squared sum less than $48^2$, and that the common axial orbit principal curvature has square less than $48^2$. Since $\cos(3\theta)/c$ equals the gap factor divided by $(1+v(1-v)F^2)^{3/2}$ and $\theta=0$ at $\delta=0$, positivity keeps $|\theta|<\pi/6$ for $|\delta|<\pi/6$ and $\theta=\delta$ on $|\delta|=\pi/6$, preserving the ordered eigenspaces and $SO(3)$-stabilizer of $U$.
+
+From $(X,Z,T)=Q_0(U,Z_0)$, the last coordinate determines $c_3a_\ast=T/\sqrt{1-T^2}$, then $Z_0=Z\sqrt{1+c_3^2a_\ast^2}$ determines $Z_0$ and $s=1-|Z_0|^2$, and for $r>0$ positivity of $a_\ast$ determines $w=c_3/r^3$, hence $\delta$, while the ordered eigenspaces of $X$ recover $U$ on singular as well as principal orbits. Thus $Q_0$ is injective on $S^{10}$. On principal orbits, $16m_0\pm B_0>0$ gives $m_0>0$ and the eight orthogonal orbit tangents have nonzero scales. At $|\delta|=\pi/6$ one has $\partial_\delta\theta=1-3F(s,1)>0$, and conjugation within the repeated eigenspace gives this same nonzero angular derivative on both trace-free splitting directions of the repeated block. At $z=0$ the axial differential is $(1+c_3^2a_\ast^2)^{-1/2}\,\mathrm{Id}$ on $\mathbb R^6$, and at $r=0$ the differential is the equatorial inclusion $(dU,dZ_0)\mapsto(dU,dZ_0,0)$. Hence $Q_0$ is a real-analytic embedding of $S^{10}$. It intertwines $G$ and $I$, and at $r=0$ one has $I(N_0(p))=-N_0(Ip)$, which holds everywhere on $S^{10}$ by connectedness.
+
+Let $S^2_{\mathrm{sec}}=(\mathrm{span}(e(0),e'(0))\oplus\mathbb R e_z)\cap S^{10}$ and $\Sigma_0=Q_0(S^2_{\mathrm{sec}})$. Reflections across $|\delta|=\pi/6$ and $z=0$ come from elements of $G$ and tile $S^2_{\mathrm{sec}}$ by twelve isometric copies of the ordered chamber, so $\Sigma_0$ is a closed smooth surface in a great three-sphere on which $16m_0\pm B_0>0$ and $49\,\mathrm{Id}-m_0>0$ hold everywhere. A unit-speed minimizing geodesic of $\Sigma_0$ connecting distinct points $q,q'$ of intrinsic length $0<l\le\pi/17$ has Euclidean acceleration in $\mathbb R^{12}$ of norm at most $\sqrt{1+16^2}<17$, so velocity inner products stay at least $\cos(17|s_1-s_2|)$, its squared chord is at least $2(1-\cos17l)/17^2\ge4l^2/\pi^2$, and $|N_0(q)\cdot(q'-q)|\le17l^2/2$. Since $0<\int_0^1x^4(1-x)^4/(1+x^2)\,dx=22/7-\pi$ gives $\pi<22/7$ and $17\pi^2/4<17(22/7)^2/4=2057/49<49$, such pairs satisfy $2|N_0(q)\cdot(q'-q)|<49|q'-q|^2$, while pairs with $|q'-q|>2/49$ satisfy it by $|N_0(q)|=1$.
+
+Let $R_0\in SO(3)$ swap the first two diagonal entries and negate the third eigenvector, so $(R_0,\mathrm{Id})\circ I$ sends $\delta\mapsto-\delta$ on the ordered chamber while preserving Euclidean chords and reversing $N_0$. To verify $2|N_0(q)\cdot(q'-q)|<49|q'-q|^2$ for all distinct $q=Q_0(q_0)$ and $q'=Q_0(q'_0)$ with $q_0,q'_0$ in the ordered chamber, it therefore suffices to restrict $q_0$ to the positive half chamber $(\tan(\beta/2),\tan(\delta/2)/(2-\sqrt3))\in[0,1]^2$ while $q'_0$ ranges over the full ordered chamber $[0,1]\times[-1,1]$, covering both signs of $\delta'$. On $16$ anchor strips subdivided jointly with the target to maximum combined depth $45$, every leaf pair passes one of four tests: (i) image chord $|q'-q|^2>(2/49)^2$ ($13558147$ leaves); (ii) source chord $|q'_0-q_0|^2<(2/119)^2$ in $S^2_{\mathrm{sec}}$, giving spherical arc at most $\tfrac\pi2|q'_0-q_0|<\pi/119$ and intrinsic distance $l<7(\pi/119)=\pi/17$ on $\Sigma_0$; (iii) direct positivity $|q'-q|^2>0$ and $49|q'-q|^2>2|N_0(q)\cdot(q'-q)|$ ($156493033$ leaves); or (iv) the joined parameter rectangle containing $q_0$ and $q'_0$, rounded outward to the $2^{-9}$ grid, maps into the open ball of Euclidean chord $2/17$ around the anchor box, along which a continuous connecting path cannot first reach intrinsic distance $\pi/17$ on $\Sigma_0$ without violating the chord bound $2/17$ ($14306139$ leaves from (ii) and (iv)).
+
+For $|t|\le\arctan(1/49)$, every principal curvature $k_0$ of $Q_0$ satisfies $|k_0|<48$, so $\cos t-S_0\sin t$ has positive eigenvalues $1-k_0\tan t$ up to $\cos t$, making the offset an immersion and preserving strict matrix gaps, repeated blocks, and nonnegative axial alignment along normal rays. Over the $G$-orbit of $q'$, the inner product with $q\cos t+N_0(q)\sin t$ is maximal when axial vectors are positively aligned in $\mathbb R^6$ and eigenbases are ordered together, since the squared entries of an orthogonal matrix are doubly stochastic; on the orbit of $q$, equality forces agreement across every strict eigenvalue gap and along any nonzero axial vector, hence fixes $q$. Comparing with $q'\ne q$ in the ordered chamber gives $\tfrac12\cos t\,|q'-q|^2-\sin t\,N_0(q)\cdot(q'-q)>0$. Thus $q$ is the unique closest point of $Q_0$ to $q\cos t+N_0(q)\sin t$, and the normal exponential map of $Q_0$ is an embedding on $Q_0\times[-\arctan(1/49),\arctan(1/49)]$.
+
+\textit{Step~2.} On $32\times8$ cells of $(x_{b_1},v)\in[0,1]^2$ subdivided into $51833$ leaves, the \texttt{center} stage verifies $f^2\le42857846534/2^{48}<(1/80)^2$ and $\langle\nu,\partial_t\rangle\ge12582930/2^{24}>3/4$, where $t$ is the signed distance to $Q_0$ on the base tube and $\partial_t=\bar\nabla t$ is its unit ray field. Since $\sin x\le x$ and $\cos x\ge1-x^2/2$ give $\tan x\le x/(1-x^2/2)$ for $0\le x\le1$, one has $\tan(9/500)\le9000/499919<1/55<1/49$, so $1/80<9/500<\arctan(1/49)$ and $M$ is a $C^{12}$ normal graph over $Q_0$ inside the base tube, hence embedded and $C^{12}$-diffeomorphic to $S^{10}$. Because $f$ is $G$-invariant and odd in $c_3$, $M$ is $G$- and $I$-invariant, and $\langle\nu,\partial_t\rangle>0$ transfers $I(\nu(p))=-\nu(Ip)$ from $N_0$ to $\nu$.
+
+For $|s_0|\le1/1024$ write $\mathcal G_{s_0}(p)=p\cos s_0+\nu(p)\sin s_0$ and $n_{s_0}(p)=\partial_{s_0}\mathcal G_{s_0}(p)$. Every point of $\mathcal G_{s_0}(M)$ lies at spherical distance at most $1/80+1/1024<9/500<\arctan(1/49)$ from $Q_0$, hence inside the base tube by compactness of $Q_0$. Since $\tan(9/500)<1/55$, with $S_0=-dN_0$ the ambient Hessian $\bar\nabla^2 t$ of signed base distance $t$ has normal eigenvalue $0$ and tangential eigenvalues $-(k_0+\tan t)/(1-k_0\tan t)$ with $|k_0|<48$, of operator norm below $(48+1/55)/(1-48/55)<400$. Along each center ray, $\langle n_{s_0},\partial_t\rangle$ therefore stays above $3/4-400/1024>0$. By the bound $V<1346$ proved in Step 4 directly from the parametrization of $M$, the shape operator of $M$ has operator norm at most $|S|<\sqrt{1336}<37$ while $\tan(1/1024)\le(1/1024)/(1-2^{-21})<1/37$, so $\cos s_0-S\sin s_0$ is invertible and $\mathcal G_{s_0}$ is an immersion with unit normal $n_{s_0}$.
+
+Let $\mathrm{pr}_0$ be the footpoint projection of the base tube onto $Q_0$. Positive pairing $\langle n_{s_0},\partial_t\rangle>0$ makes $\mathrm{pr}_0\circ\mathcal G_{s_0}:M\to Q_0$ a local diffeomorphism, hence a diffeomorphism since $M$ is compact and connected and $Q_0$ is connected and simply connected. Fix a base footpoint $q\in Q_0$, set $p_q(s_0)=(\mathrm{pr}_0\circ\mathcal G_{s_0})^{-1}(q)$, and write $t_q(s_0)=t(\mathcal G_{s_0}(p_q(s_0)))$. Differentiating $\mathcal G_{s_0}(p_q(s_0))=q\cos t_q(s_0)+N_0(q)\sin t_q(s_0)$ in $s_0$ at fixed $q$ gives $(\partial_{s_0}t_q(s_0))\partial_t=n_{s_0}(p_q(s_0))+d\mathcal G_{s_0}(p'_q(s_0))$, and pairing with $n_{s_0}(p_q(s_0))$ yields $(\partial_{s_0}t_q(s_0))\langle\partial_t,n_{s_0}(p_q(s_0))\rangle=1$, so $\partial_{s_0}t_q(s_0)>0$. The heights over every fixed $q\in Q_0$ are therefore strictly ordered across $[-1/1024,1/1024]$, so the normal exponential map of $M$ is an embedding on $M\times[-1/1024,1/1024]$. On $8192$ radial intervals in $x_{b_1}$, the \texttt{index} stage verifies $(1+s^3a_\ast^2)^{-1/2}\ge538/1024$, so $\sqrt{|X|^2+|Z|^2}\ge538/1024$ on $Q_0$ and $\sqrt{|X|^2+|Z|^2}\ge538/1024-1/80>1/2+10^{-5}$ on $M$.
+
+\textit{Step~3.} In the oriented four-space with orthonormal basis $(e(\delta),e'(\delta),e_z,e_T)$, consider any smooth ray $Y=rA_1e(\delta)+rwcA_2e'(\delta)+z\,e_z+r^3wA_3e_T$ whose coefficients $A_1,A_2,A_3$ are functions of $(s,v)$, with $L=|Y|^2=s\big(A_1^2+v(1-v)A_2^2\big)+1-s+s^3vA_3^2>0$. Using $\partial_\beta r=z$, $\partial_\beta z=-r$, $\partial_\beta s=2rz$, $\partial_\delta v=6wc$, $\partial_\delta(wc)=3(1-2v)$, $\partial_\delta e(\delta)=e'(\delta)$, and $\partial_\delta e'(\delta)=-e(\delta)$, define the first-derivative combinations
+
+\begin{gather*}
+a_r=A_1+2s\partial_sA_1,\qquad b_r=A_2+2s\partial_sA_2,\qquad e_r=3A_3+2s\partial_sA_3,\\
+l_v=6\partial_vA_1-A_2,\quad m_v=A_1+3(1-2v)A_2+6v(1-v)\partial_vA_2,\quad r_v=3A_3+6v\partial_vA_3.
+\end{gather*}
+
+Differentiating the moving basis along with its components gives, in the frame $(e(\delta),e'(\delta),e_z,e_T)$,
+\[
+Y_1=\partial_\beta Y=(za_r,zwcb_r,-r,zr^2we_r),\qquad Y_2=r^{-1}\partial_\delta Y=(wcl_v,m_v,0,r^2cr_v).
+\]
+Put
+\[
+(a_+,b_+,e_+)=\big(sA_1+(1-s)a_r,\,sA_2+(1-s)b_r,\,sA_3+(1-s)e_r\big).
+\]
+Expanding $\det(Y,Y_1,Y_2,\cdot)$ along the third column gives the Hodge star $N=\star(Y\wedge Y_1\wedge Y_2)=(sw\,u_r,sc\,u_l,zr^3w\,u_z,u_t)$ with cofactor components
+
+\begin{gather*}
+u_r=(1-v)b_+r_v-e_+m_v,\qquad u_l=-a_+r_v+ve_+l_v,\qquad u_t=a_+m_v-v(1-v)b_+l_v,\\
+u_z=-A_1\big((1-v)b_rr_v-e_rm_v\big)+(1-v)A_2(a_rr_v-ve_rl_v)-A_3\big(a_rm_v-v(1-v)b_rl_v\big),
+\end{gather*}
+
+so $|N|^2=s^2\big(vu_r^2+(1-v)u_l^2+s(1-s)vu_z^2\big)+u_t^2$. When $|N|>0$, the unit normal of $Q=Y/\sqrt L$ is $\nu=N/|N|$, the section metric in $(\partial_\beta,r^{-1}\partial_\delta)$ is $g_{\mathrm{sec}}=h/L$ with $h_{ij}=Y_i\cdot Y_j-(Y_i\cdot Y)(Y_j\cdot Y)/L$ and $\det h=|N|^2/L$, the section second fundamental form $B_{\mathrm{sec}}$ has entries $\langle\partial_{\beta\beta}Y,N\rangle/(|N|\sqrt L)$, $\langle r^{-1}\partial_{\beta\delta}Y,N\rangle/(|N|\sqrt L)$, and $\langle r^{-2}\partial_{\delta\delta}Y,N\rangle/(|N|\sqrt L)$, and the section shape operator is $S_{\mathrm{sec}}=g_{\mathrm{sec}}^{-1}B_{\mathrm{sec}}$.
+
+On principal orbits an infinitesimal rotation $D$ gives $S(DQ)=-D\nu$, so the three off-diagonal matrix principal curvatures in the physical eigenbasis are $-(\nu_i-\nu_j)/(Q_i-Q_j)=-\sqrt L(\nu_i-\nu_j)/(Y_i-Y_j)$ and the five axial principal curvatures are $-\nu_z/Q_z=-\sqrt L\,\nu_z/Y_z$. Stabilizer symmetries (diagonal sign-change characters in $SO(3)$ and the standard representation of $SO(5)$ on the five axial directions) make the section, the three matrix orbit lines, and the axial orbit space mutually orthogonal for both fundamental forms, so $H$ equals $\mathrm{tr}\,S_{\mathrm{sec}}$ plus the eight orbit curvatures and $V-10=\mathrm{tr}(S_{\mathrm{sec}}^2)$ plus the sum of their squares.
+
+For the base $Q_0$, writing $e(\theta)=t_0\big(e(\delta)+wcF\,e'(\delta)\big)$ with $t_0=\big(1+v(1-v)F^2\big)^{-1/2}$ gives $Q_0=Y_0/\sqrt{L_0}$, where $Y_0$ is the ray for $(A_1,A_2,A_3)=(t_0,t_0F,a_\ast)$ and $L_0=1+s^3va_\ast^2$. Evaluating $(u_r,u_l,u_z,u_t)$ at $(t_0,t_0F,a_\ast)$ yields $u_{0,t}=1+t_0^2\big(3(1-2v)F+6v(1-v)\partial_vF\big)$, $u_{0,z}=-a_\ast u_{0,t}-n_{0,b}$, $u_{0,r}=(n_{0,r}+3(1-v)a_\ast F)t_0$, and $u_{0,l}=(vn_{0,r}F-3a_\ast)t_0$, where $n_{0,b}=-(3a_\ast+2s\partial_sa_\ast)u_{0,t}+6s(1-v)a_\ast t_0^2\partial_sF$ and $n_{0,r}=-sa_\ast u_{0,t}+(1-s)n_{0,b}$, with $|N_{\mathrm{base}}|^2=L_0u_{0,t}^2+s^2\big((1-s)vn_{0,b}^2+9(1-v)a_\ast^2\big)>0$ (and $F=\partial_vF=0$, $N_0=e_T$ at $r=0$). Setting $(n_r,n_l,n_z,n_t)=|N_{\mathrm{base}}|^{-1}(u_{0,r},u_{0,l},u_{0,z},u_{0,t})$ gives $N_0=(sw\,n_r,sc\,n_l,zr^3w\,n_z,n_t)$, and the common axial principal curvature of $Q_0$ is $k_{0,\mathrm{ax}}=-N_{0,z}/Q_{0,z}=-\sqrt{L_0}\,r^3w\,n_z$.
+
+Write $f=r^3w\,\tilde f(s,v)$ with $\tilde f(s,v)=d_{b_2}^{-3/2}\sum_{j=0}^{11}x_{b_2}^{3j}E_j(x_{b_1})O_j+d_{t_2}^{-3/2}\widetilde A(x_{t_1},v)$, and put $c_{\mathrm{ev}}(x)=\sum_{n\ge0}(-1)^nx^n/(2n)!$ and $s_{\mathrm{ev}}(x)=\sum_{n\ge0}(-1)^nx^n/(2n+1)!$, so $\cos f=c_{\mathrm{ev}}(s^3v\tilde f^2)$ and $\sin f=r^3w\,s_f$ with $s_f=\tilde f\,s_{\mathrm{ev}}(s^3v\tilde f^2)$. On $M$, the unit position $Q=Q_0\cos f+N_0\sin f$ has axial scale
+
+\[
+q_z:=\frac{Q_z}{z}=L_0^{-1/2}(\cos f-k_{0,\mathrm{ax}}\sin f)=L_0^{-1/2}\cos f+s^3v\,s_f\,n_z,
+\]
+
+which extends spanwise smoothly in $(s,v)$ across $z=0$ and is strictly positive on $[0,1]^2$, since $|k_{0,\mathrm{ax}}|<48$ by Step 1 and $|f|<1/80$ by Step 2 (and $q_z>0$ is checked on every leaf). Dividing $Q$ by $q_z$ gives $Q=Y/\sqrt L$ with the spanwise smooth functions of $(s,v)$
+
+\begin{gather*}
+A_1=\frac{L_0^{-1/2}t_0\cos f+s^2v\,s_f\,n_r}{q_z},\qquad A_2=\frac{L_0^{-1/2}t_0F\cos f+s^2\,s_f\,n_l}{q_z},\\
+A_3=\frac{L_0^{-1/2}a_\ast\cos f+s_f\,n_t}{q_z},
+\end{gather*}
+
+whose partial derivatives $\partial_sA_i,\partial_vA_i$ and second partials follow on each closed span by the product, quotient, and chain rules from $\partial_sx_j=j/d_j^2$, $c'_{\mathrm{ev}}(x)=-\tfrac12s_{\mathrm{ev}}(x)$, and $s'_{\mathrm{ev}}(x)=\sum_{n\ge1}(-1)^nnx^{n-1}/(2n+1)!$.
+
+Put $R_m=A_1^2+v(1-v)A_2^2$, $W=A_1(A_1^2-3v(1-v)A_2^2)-vA_2(3A_1^2-v(1-v)A_2^2)$, and $W_1=W+A_2(3A_1^2-v(1-v)A_2^2)$. Since $\cos(\phi-\delta)=A_1/\sqrt{R_m}$ and $\sin(\phi-\delta)=wcA_2/\sqrt{R_m}$, the matrix part of $Y$ is $r\sqrt{R_m}\,e(\phi)$ at the physical angle $\phi$ with $\cos3\phi=cW/R_m^{3/2}$ and $\sin3\phi=wW_1/R_m^{3/2}$. Differentiating the logarithm of the absolute value of the product of the three angular gaps $g_{ij}(\phi)=e_i(\phi)-e_j(\phi)$ and using $g''_{ij}=-g_{ij}$ gives $\sum g'_{ij}/g_{ij}=-3\tan3\phi$ and $\sum(g'_{ij}/g_{ij})^2=9\sec^23\phi-3$. Rotating the matrix part of $\nu=N/|N|$ into $(e(\phi),e'(\phi))$ gives $n_\phi e(\phi)+n'_\phi e'(\phi)$ with $n_\phi=sw\,U_r/(|N|\sqrt{R_m})$, $n'_\phi=sc\,U_l/(|N|\sqrt{R_m})$, $U_r=A_1u_r+(1-v)A_2u_l$, and $U_l=A_1u_l-vA_2u_r$, so $(\nu_i-\nu_j)/(Y_i-Y_j)=(n_\phi+n'_\phi g'_{ij}(\phi)/g_{ij}(\phi))/(r\sqrt{R_m})$. With $Y_z=z$, the factors $c$, $c^2$, and $z$ cancel the poles at $c=0$ and $z=0$: the eight orbit curvatures and their squares sum respectively to
+
+\begin{gather*}
+-rw\frac{\sqrt L}{|N|}\Big(\frac{3(U_r-(W_1/W)U_l)}{R_m}+5su_z\Big),\\
+\frac{sL}{|N|^2}\Big(\frac{3vU_r^2-6vU_rU_lW_1/W+U_l^2(9R_m^3/W^2-3(1-v))}{R_m^2}+5s^2vu_z^2\Big).
+\end{gather*}
+
+Put $p_\beta=A_1a_r+v(1-v)A_2b_r-1+s^2vA_3e_r$ and $p_\delta=A_1l_v+A_2m_v+s^2A_3r_v$, so $Y_1\cdot Y=rz\,p_\beta$, $Y_2\cdot Y=rwc\,p_\delta$, $h_{11}=(1-s)\big(a_r^2+v(1-v)b_r^2+s^2ve_r^2\big)+s-s(1-s)p_\beta^2/L$, $h_{22}=v(1-v)l_v^2+m_v^2+s^2(1-v)r_v^2-sv(1-v)p_\delta^2/L$, and $h_{12}=zwc\,\tilde h_{12}$ with $\tilde h_{12}=a_rl_v+b_rm_v+s^2e_rr_v-sp_\beta p_\delta/L$. With $(a_{rr},b_{rr})=\big(2(1-s)\partial_sa_r-a_r,\,2(1-s)\partial_sb_r-b_r\big)$, differentiating $Y_1$ and $Y_2$ once more in $(e(\delta),e'(\delta),e_z,e_T)$ gives $N\cdot\partial_{\beta\beta}Y=rw\,s_{11}$, $N\cdot r^{-1}\partial_{\beta\delta}Y=rzc\,s_{12}$, and $N\cdot r^{-2}\partial_{\delta\delta}Y=rw\,s_{22}$, where
+
+\begin{gather*}
+s_{11}=s\big(u_ra_{rr}+(1-v)u_lb_{rr}-(1-s)u_z\big)+u_t\big((2-3s)e_r+2s(1-s)\partial_se_r\big),\\
+s_{12}=vu_r(6\partial_va_r-b_r)+u_l\big(a_r+3(1-2v)b_r+6v(1-v)\partial_vb_r\big)+u_t(3e_r+6v\partial_ve_r),\\
+s_{22}=u_r\big(3(1-2v)l_v+6v(1-v)\partial_vl_v-m_v\big)+(1-v)u_l(l_v+6\partial_vm_v)+u_t\big({-}3r_v+6(1-v)\partial_vr_v\big).
+\end{gather*}
+
+Setting $t_{\mathrm{sec}}=\big(h_{22}s_{11}-2(1-s)(1-v)\tilde h_{12}s_{12}+h_{11}s_{22}\big)/\det h$ gives $\mathrm{tr}\,S_{\mathrm{sec}}=rw(\sqrt L/|N|)t_{\mathrm{sec}}$ and $\mathrm{tr}(S_{\mathrm{sec}}^2)=(sL/|N|^2)\big(vt_{\mathrm{sec}}^2-2(vs_{11}s_{22}-(1-s)(1-v)s_{12}^2)/\det h\big)$, yielding $H=rwK(s,v)$ and $V$ as spanwise smooth expressions on $[0,1]^2$, continuous up to $r=0$, $z=0$, $w=0$, and $c=0$, wherever $Q_z/z>0$, $W>0$, $L>0$, and $|N|>0$ (with $W>0$ implying $R_m>0$).
+
+Relative to the positive half-chamber measure
+
+\[
+da_0=r^4z^5c\,d\beta\,d\delta=\frac{s^{3/2}(1-s)^2}{12\sqrt v}\,ds\,dv,
+\]
+
+the section factor $r|N|/L^{3/2}$, the matrix orbit factor $r^3cW/L^{3/2}$, and the five axial factors $z^5/L^{5/2}$ give the area density $M_1=W|N|/L^{11/2}$. Since $\int_{[0,1]^2}da_0=8/945$ and $|S^{10}|=64\pi^5/945$, any integrable $G$-invariant function $g$ on $M$ that is even in $\delta$ satisfies $\int_Mg\,d\mu_M=8\pi^5\int_{[0,1]^2}(g\circ Q)M_1\,da_0$. Because $H^2=svK^2$, one has $|M|=8\pi^5\int_{[0,1]^2}M_1\,da_0$ and $\Vert H\Vert_{L^2(M)}^2=8\pi^5\int_{[0,1]^2}M_1K^2\,sv\,da_0$. With $R_k(s)=2s^{k/2}/k-4s^{(k+2)/2}/(k+2)+2s^{(k+4)/2}/(k+4)$, the exact mass on a leaf $[s_0,s_1]\times[v_0,v_1]$ is $\tfrac1{12}[R_5(s)]_{s_0}^{s_1}[2\sqrt v]_{v_0}^{v_1}$ for $da_0$ and $\tfrac1{12}[R_7(s)]_{s_0}^{s_1}[2v^{3/2}/3]_{v_0}^{v_1}$ for $sv\,da_0$ (\texttt{verify/\allowbreak{}src/\allowbreak{}native\_mass.hpp}).
+
+In the \texttt{forcing} stage, all $256\times192=49152$ closed spline spans are subdivided into accepted leaves, each evaluated with its own polynomial piece of $A$ (shared knot faces have zero measure in integrals and are covered from both sides for pointwise bounds), verifying positivity of $Q_z/z$, $W$, $L$, $|N|$, and $\det g_{\mathrm{sec}}$. On radial row $0$ ($x_{t_1}\le y_1$), the checker propagates bivariate interval Taylor jets through total order $7$, bounding derivatives of $b_0$ via $e^{-h}h^i$ at interval endpoints and at $h=i$, and intersects midpoint Taylor remainder enclosures with direct interval evaluations. On rows $1$ through $255$, each leaf is enclosed on the centered bidisk of radii $R_1,R_2$ equal to twice the leaf half-widths by a total-degree $12$ polynomial plus an $\ell^1$ remainder bound $\sum|e_{mn}|R_1^mR_2^n$, charging omitted product convolutions to the remainder, bounding, for a polynomial approximant $q$ with defect $D=1-aq$ (reciprocal of $a$) or $D=1-aq^2$ (positive inverse square root, branch fixed at the midpoint) of norm $d<1$, the approximation error by $\Vert q\Vert d/(1-d)$, since the exact function is $q(1-D)^{-1}$ or $q(1-D)^{-1/2}$, bounding even trigonometric series on the unit bidisk with $(2N+a)!>4\cdot2^{384}$ by $2/(2N+a)!<2^{-384}$, and shrinking both radii by $7/8$ at each of the four differentiations (multiplying the remainder by $8/R_i$ since $m(7/8)^{m-1}\le8$, while $2(7/8)^4=2401/2048>1$ still covers the closed leaf).
+
+Summing the accepted-leaf upper bounds of $M_1$ times the $da_0$-mass to $A_{\mathrm{hi}}/2^{384}$ and of $M_1K^2$ times the $sv\,da_0$-mass to $E_{\mathrm{hi}}/2^{384}$, and recording conservative cover upper and lower bounds $p_{\max}/2^{384}$ for $\sup_M\sqrt{sv}\,|K|$ and $s_{\min}/2^{384}$ for $\inf_M\langle\nu,\partial_t\rangle$ (where $\langle\nu,\partial_t\rangle=\langle\nu,N_0\rangle/\cos f$), \texttt{verify/\allowbreak{}replay.py} checks coverage of all $49152$ spans and the integer gates $50\,s_{\min}>49\cdot2^{384}$, $10^8p_{\max}\le2^{384}$, $8\cdot22^5\,A_{\mathrm{hi}}\le42\cdot7^5\cdot2^{384}$, and $8\cdot22^5\cdot10^{24}\,E_{\mathrm{hi}}<9\cdot7^5\cdot2^{384}$. Since $\pi<22/7$ gives $8\pi^5<8(22/7)^5$, these certify $\langle\nu,\partial_t\rangle>49/50$, $\sup_M|H|\le10^{-8}$, $|M|\le42$, and $\Vert H\Vert_{L^2(M)}^2<9\cdot10^{-24}$.
+
+\textit{Step~4.} For $u\in H^1_{\mathrm{s}}(M)$, in the frame $(\partial_\beta,r^{-1}\partial_\delta)$ on the positive half chamber, up to the common factor $8\pi^5$,
+
+\[
+D(u)=\int\partial u^tK_0\,\partial u\,da_0,\qquad P(u)=\int VM_1u^2\,da_0,\qquad m(u)=\int M_1u^2\,da_0,
+\]
+
+with $K_0=M_1g_{\mathrm{sec}}^{-1}$ almost everywhere. On each of the $256\times64=16384$ closed uniform grid cells of $(x_{b_1},v)\in[0,1]^2$, \texttt{data/\allowbreak{}S11/\allowbreak{}graph.table} stores eight intervals with denominator $2^{20}$: the relative change $M_1/M_{1,\mathrm{base}}-1$, the additive increment $V-V_{\mathrm{base}}$, and the additive increments from the base of the $(11,12,22)$ entries of $K_0$ and of $K_0^{-1}$, with the mixed factor $zwc$ removed from both $(12)$ entries before differencing. In the \texttt{containment} stage (\texttt{verify/\allowbreak{}src/\allowbreak{}graph\_table.cpp}), each table cell is subdivided independently ($362911$ accepted leaves across all $16384$ cells), and a leaf $B\subset[0,1]^2$ in $(s,v)$ is accepted when its eight enclosures lie inside that cell's own target intervals, using either direct \texttt{binary64} interval evaluation or a second-order interval Taylor model (\texttt{verify/\allowbreak{}src/\allowbreak{}quadratic.hpp}, \texttt{graph\_quadratic.hpp}).
+
+Fix a point $(s_\ast,v_\ast)\in B$ enclosed in the midpoint intervals and step bounds $r_1\ge\sup_{(s,v)\in B}|s-s_\ast|$ and $r_2\ge\sup_{(s,v)\in B}|v-v_\ast|$, so $(s-s_\ast,v-v_\ast)=(r_1X,r_2Y)$ with $(X,Y)\in[-1,1]^2$; let $D_B\subseteq[-1,1]^2$ be the set of these $(X,Y)$. All range and remainder assertions below are for $(X,Y)\in D_B$. A model $(C,L_1,L_2,Q_{11},Q_{12},Q_{22},E,R)$ of closed \texttt{binary64} intervals encloses $g$ on $B$ if $g(X,Y)\in R$ on $D_B$ and there exist real scalars $c\in C$, $l_i\in L_i$, and $q_{ij}\in Q_{ij}$ such that, writing $p_1=l_1X+l_2Y$ and $p_2=q_{11}X^2+q_{12}XY+q_{22}Y^2$, the remainder $e(X,Y)=g(X,Y)-(c+p_1+p_2)$ lies in $E$ for all $(X,Y)\in D_B$. With $\mathrm{sym}([a,b])=[-m,m]$ for $m=\max(-a,b)$, put $I_{\mathrm{lin}}(L)=\mathrm{sym}(L_1)+\mathrm{sym}(L_2)$ and $I_{\mathrm{quad}}(Q)=[0,1]Q_{11}+[0,1]Q_{22}+\mathrm{sym}(Q_{12})$. Because $D_B\subseteq[-1,1]^2$, one has $X,Y,XY\in[-1,1]$ and $X^2,Y^2\in[0,1]$. Hence $p_1\in I_{\mathrm{lin}}(L)$ and $p_2\in I_{\mathrm{quad}}(Q)$, so $g$ lies in $R=N\cap(C+I_{\mathrm{lin}}(L)+I_{\mathrm{quad}}(Q)+E)$ for any direct enclosure $N$ of $g(B)$, and $g-c$ lies in $V=(R-C)\cap(I_{\mathrm{lin}}(L)+I_{\mathrm{quad}}(Q)+E)$.
+
+Because $Q_0$ is real-analytic and $\widetilde A$ is $C^{12}$, every input jet in \texttt{graph\_quadratic.hpp} is at least $C^{10}$; Taylor's theorem along the segment from $(s_\ast,v_\ast)$ to $(s,v)$ initializes a $C^2$ input $g$ with $C\ni g(s_\ast,v_\ast)$, $L_i\ni r_i\partial_ig(s_\ast,v_\ast)$, $Q_{ii}\ni\tfrac12r_i^2\partial_{ii}g(s_\ast,v_\ast)$, $Q_{12}\ni r_1r_2\partial_{12}g(s_\ast,v_\ast)$, and $E=I_{\mathrm{quad}}(H_2)$ where $H_2$ has entries $\tfrac12r_1^2(D_{11}-D_{11,\ast})$, $r_1r_2(D_{12}-D_{12,\ast})$, and $\tfrac12r_2^2(D_{22}-D_{22,\ast})$ from box and midpoint enclosures $D_{ij},D_{ij,\ast}$ of $\partial_{ij}g$, and initializes second partial derivatives at first order ($Q=0$) from third-derivative enclosures (or at second order from fourth derivatives for the analytic base profiles).
+
+For models of $g_1,g_2$ with witnesses $(c_k,p_{k,1},p_{k,2},e_k)$: negation and addition act componentwise; the product $g_1g_2$ takes $c=c_1c_2$, $p_1=c_1p_{2,1}+p_{1,1}c_2$, $p_2=p_{1,1}p_{2,1}+c_1p_{2,2}+p_{1,2}c_2$, and $N=R_1R_2$ (intersected with $R_1^2$ for $g_1^2$); when $C_2,R_2\subset(0,\infty)$, the quotient $g_1/g_2$ takes $c=c_1/c_2$, $p_1=(p_{1,1}-cp_{2,1})/c_2$, $p_2=(p_{1,2}-cp_{2,2}-p_{2,1}p_1)/c_2$, and $N=R_1/R_2$; and when $C_1\subset(0,\infty)$, $R_1\subset[0,\infty)$, $N=\sqrt{R_1}$, and $N+C+I_{\mathrm{lin}}(L)+I_{\mathrm{quad}}(Q)\subset(0,\infty)$, the root $\sqrt{g_1}$ takes $c=\sqrt{c_1}$, $p_1=p_{1,1}/(2c)$, and $p_2=(p_{1,2}-p_1^2)/(2c)$, with exact remainders
+
+\begin{gather*}
+g_1g_2-(c+p_1+p_2)=c_1e_2+e_1c_2+(p_{1,2}+e_1)(g_2-c_2)+p_{1,1}(p_{2,2}+e_2),\\
+\frac{g_1}{g_2}-(c+p_1+p_2)=\frac{e_1-e_2c-(p_{2,2}+e_2)p_1-(g_2-c_2)p_2}{g_2},\\
+\sqrt{g_1}-(c+p_1+p_2)=\frac{e_1-2p_1p_2-p_2^2}{\sqrt{g_1}+c+p_1+p_2},
+\end{gather*}
+
+each enclosed directly by replacing $c_k$, $e_k$, $p_{k,1}$, $p_{k,2}$, $g_2-c_2$, $g_2$, $\sqrt{g_1}$, $c$, $p_1$, $p_2$ with $C_k$, $E_k$, $I_{\mathrm{lin}}(L_k)$, $I_{\mathrm{quad}}(Q_k)$, $V_2$, $R_2$, $N$, $C$, $I_{\mathrm{lin}}(L)$, $I_{\mathrm{quad}}(Q)$. In \texttt{circular} on $x=f^2$ with $R_x\subset[0,1]$ and $c_x=f(s_\ast,v_\ast)^2\in[0,1]$, seeding the degree-$(8-d)$ Horner evaluation with $[-M_0,M_0]$ for $M_0\ge256/(18+a)!$ multiplies $[-M_0,M_0]$ by $x^{9-d}$; narrowing, for this domination argument only, the right factor's constant interval to $c_x$ and its variation to its intersection with $[-1,1]$ (which contains every actual difference, and the computed products contain the narrowed ones by inclusion monotonicity), the remainder recurrence $E_{r+1}=(c_x+d)E_r+S_r\le(2+r/(r-2))E_r\le4E_r$ for $r\ge7$, including when $E_r=0$, shows that the product-error bound for $x^{9-d+k}$ grows by at most $4^k$ while the tail coefficients $b_k=\frac{(k+9)!}{(k+9-d)!(2k+18+a)!}$ have ratio at most $1/304$ and satisfy $\sum_{k\ge0}b_k4^k<73/(18+a)!<M_0$, enclosing the tail's quadratic Taylor polynomial at $c_x$ and its remainder.
+
+For downstream queries $[a_1,b_1]\times[a_2,b_2]$ in $(x_{b_1},v)$, \texttt{Table::at} (\texttt{verify/\allowbreak{}src/\allowbreak{}graph\_table.hpp}) takes the componentwise hull over cell indices $\lfloor na_i\rfloor$ through $\max(\lfloor na_i\rfloor,\lceil nb_i\rceil-1)$ (clamped to $[0,n-1]$, $n=256,64$); because containment holds on every closed grid cell, the selected closed cells cover the intersection of the query box with $[0,1]^2$, which contains all physical parameter points in the query, even when a neighbor touching only at a grid line is omitted. In the \texttt{center} stage, exact GMP subdivision on $64$ radial strips ($3266$ leaves) verifies $V_{\mathrm{base}}<1024$ strictly on every leaf, and in the \texttt{containment} stage \texttt{verify/\allowbreak{}replay.py} checks coverage of all $16384$ cells and the integer gate $M_{\mathrm{pot}}=337362447<322\cdot2^{20}$ on the maximum upper potential-increment numerator in \texttt{data/\allowbreak{}S11/\allowbreak{}graph.table}, giving $V<1024+322=1346$.
+
+\textit{Step~5.} Let $x=\tan(\beta/2)$ and $y=\tan(3\delta/2)$, mapping the positive half chamber onto $[0,1]^2$ with $y=0$ the seam $w=0$. At $w=0$ one has $e(0)=-R_0e(0)R_0^t$, so $I$ preserves each $G$-orbit there and smooth signed functions vanish on $y=0$. Divide $[0,1]^2$ into $512\times128$ cells of widths $h_1=1/512$, $h_2=1/128$, with unit cell coordinates $(t_1,t_2)\in[0,1]^2$ and product weight $w_\ast(t_1,t_2)=w_1(t_1)w_2(t_2)$, where $w_1$ is $t_1^4$ on row $0$, $(1-t_1)^5$ on row $511$, and $1$ otherwise, and $w_2$ is $1-t_2$ on column $127$ and $1$ otherwise. Write $\langle\cdot\rangle$ for the $w_\ast$-average on $[0,1]^2$ and $m_c=h_1h_2\int_{[0,1]^2}w_\ast>0$. For $D-q_1P-q_2m$ with $(q_1,q_2)\in\lbrace(257/255,2),(65/63,0)\rbrace$ put
+
+\[
+b=r^4z^5c\,\beta_x\delta_y/w_\ast,\qquad J=\mathrm{diag}(h_1\beta_x,\,h_2r\delta_y),\qquad C=JK_0^{-1}J/b,\qquad p_\ast=bM_1(q_1V+q_2)>0,
+\]
+
+canceling $r/t_1=h_1\beta_x$, $z/(1-t_1)=h_1(1+x)/(1+x^2)$, and $c/(1-t_2)=h_2(1+y)/(1+y^2)$ algebraically on the collapsed edge cells. On a cell, up to $8\pi^5$, the form on smooth signed $u$ equals $m_c(\mathcal E-\langle p_\ast u^2\rangle)$ with $\mathcal E=\langle\partial u^tC^{-1}\partial u\rangle$. Let $a_c=\langle u\rangle$, $d\ge\sup\lambda_{\max}(C)$, and $0\le p_-\le p_\ast\le p_+$ on the cell. Anchoring a one-variable increasing weight $w_0$ at $1$ bounds the coefficient of $|u'(y)|^2$ in $\int_0^1w_0(u-\bar u)^2$ by $\int_0^yw_0(t)(1-t)\,dt\le w_0(y)/2$; reflection handles decreasing weights, and conditioning with Jensen's inequality gives $\langle(u-a_c)^2\rangle\le d\mathcal E/2$. Splitting $u=a_c+(u-a_c)$ and centering $p_\ast$ at $(p_++p_-)/2$ in the cross term bounds the cell form below by $m_c((1-l)\mathcal E-B_ca_c^2)$, either with $l=p_+d/2$, $B_c=p_+$, or with $l=(p_++(p_+-p_-)^2/(4\varepsilon))d/2$, $B_c=\langle p_\ast\rangle+\varepsilon$ for any $\varepsilon>0$.
+
+For each cell face not on $r=0$, $z=0$, or $c=0$, let $\mathcal M_i$ be the tangential weighted mean of $u$ on that face, with $\mathcal M_i=0$ on $y=0$, leaving $512\cdot127+511\cdot128=130432$ free shared faces across which tangential weights agree. Integration by parts gives $\mathcal M_i-a_c=\langle g_i\partial_{j(i)}u\rangle$, where $g_i(t)=(\int_0^tw_{j(i)})/w_{j(i)}(t)$ for a right face and $-(\int_t^1w_{j(i)})/w_{j(i)}(t)$ for a left face (namely $t$ or $t-1$ for unit weight, and $t/5$, $(t-1)/6$, $(t-1)/2$ opposite the collapsed faces). On $8\times8$ subcells per cell, the \texttt{index} stage (\texttt{verify/\allowbreak{}src/\allowbreak{}lower.cpp}) encloses $C$ and $p_\ast$ via \texttt{fine-6.model} and \texttt{graph.table} and, since each product $g_ig_k$ has fixed sign on every subcell, multiplies its exact subcell weight moments through degree two by the coefficient intervals to enclose the Gram matrix $G_{ik}=\langle g_ig_kC_{j(i)j(k)}\rangle$.
+
+Replacing each off-diagonal interval ($i>k$) by a chosen midpoint $m_{ik}$, enclosing the error radius $r_{ik}\ge\sup_{x\in G_{ik}}|x-m_{ik}|$, and adding $r_{ik}T_{ik}$ and $r_{ik}/T_{ik}$ to the $(i,i)$ and $(k,k)$ upper diagonals for any positive balancing factor $T_{ik}>0$ (the code chooses a rounded square root of the current upper diagonal ratio) produces a symmetric matrix $U\succeq G$. In each coordinate direction the retained one or two affine shapes $g_i$ are linearly independent, so the vector fields $v_i(t_1,t_2)=g_i(t_{j(i)})e_{j(i)}$ are linearly independent on $(0,1)^2$; since $C>0$ and $w_\ast>0$ on $(0,1)^2$, one has $U\succeq G>0$. Cauchy--Schwarz gives $\mathcal E\ge(\mathcal M-a_c\mathbf 1)^tU^{-1}(\mathcal M-a_c\mathbf 1)$. With $A_c=(1-l)U^{-1}$, the program verifies $l<1$ and $\mathbf 1^tA_c\mathbf 1-B_c>0$ on every cell; minimizing over $a_c$ bounds the cell form below by $m_c\big(A_c-(A_c\mathbf 1)(A_c\mathbf 1)^t/(\mathbf 1^tA_c\mathbf 1-B_c)\big)$ in its face means.
+
+In the global banded matrix (\texttt{verify/\allowbreak{}src/\allowbreak{}band.hpp}, coupling half-bandwidth $255$; allocated offsets $0$ through $257$, that is $258$ doubles per row), every off-diagonal interval addition stores its lower endpoint and subtracts its enclosure width downward from both diagonals, preserving a lower bound in quadratic-form order by $2|ab|\le a^2+b^2$. During LDL elimination, each step checks a nonzero finite pivot $d_i$; congruence splits off $d_i$ and the exact Schur complement, and applying the same downward off-diagonal width subtraction to every Schur update bounds the complement below in quadratic-form order, which cannot decrease its negative eigenvalue count for either sign of $d_i$. All $130432$ pivots resolve with \texttt{upper negative count 2} for both $(257/255,2)$ and $(65/63,0)$. Any negative subspace of smooth signed functions injects into the face-mean space, since the form is nonnegative when all free face means vanish, and smooth signed functions are dense in $H^1_{\mathrm{s}}(M)$ by mollifying on $S^{10}$ and applying $P_{\mathrm{s}}$. Thus both forms have at most two negative directions on $H^1_{\mathrm{s}}(M)$.
+
+\textit{Step~6.} Let $L_1,L_2$ be the piecewise linear functions of $x_{b_1}\in[0,1]$ on the sixteen uniform pieces with values at the seventeen nodes $j/16$, $0\le j\le16$,
+
+\begin{gather*}
+(0,2,6,13,22,35,54,85,112,124,128,125,118,105,86,59,22),\\
+(-1,2,7,15,25,38,59,91,118,128,127,119,103,78,42,-13,-105).
+\end{gather*}
+
+On $r>0$ the functions $u_i=wL_i(x_{b_1})$ are bounded and signed with $|du_i|=O(1/r)$; multiplying them by a smooth radial cutoff vanishing on $r\le\varepsilon$ and equal to $1$ on $r\ge2\varepsilon$ changes their $H^1(M)$ norm squared by $O(\varepsilon^3)$ against $r^4\,dr$, so $u_1,u_2\in H^1_{\mathrm{s}}(M)$. On $8192\times1024$ closed boxes in $(x_{b_1},w)\in[0,1]^2$ aligned with the sixteen pieces, \texttt{verify/\allowbreak{}src/\allowbreak{}trial.cpp} encloses $3/(8\pi^5)$ times the $2\times2$ Gram matrices of $D-\tfrac{255}{257}P+2m$ and $D-\tfrac{63}{65}P$ on $\mathrm{span}(u_1,u_2)$ against $r^2(1-r^2)^2\,dr\,dw$. Their $(11,21,22)$ entries lie in $[-985,-786],[-112,58],[-246,-37]$ and in $[-994,-797],[-95,72],[-264,-55]$. Both matrices are negative definite since $786\cdot37>112^2$ and $797\cdot55>95^2$, so both forms have at least two negative directions on $H^1_{\mathrm{s}}(M)$.
+
+\textit{Step~7.} Let $\mathcal T$ represent $D-P$ on $H^1_{\mathrm{s}}(M)$ in the inner product $D+P$. Compactness of $H^1_{\mathrm{s}}(M)\hookrightarrow L^2_{\mathrm{s}}(M)$ makes $\mathcal T$ equal to $\mathrm{Id}$ minus the compact operator representing $2P$. For $t\in(-1,1)$ the form $D-P-t(D+P)$ equals $(1-t)\big(D-\tfrac{1+t}{1-t}P\big)$. Steps 5 and 6 at $t=\pm1/64$ show that $\mathcal T$ has at least two eigenvalues below $-1/64$ and at most two below $1/64$, hence none in $[-1/64,1/64)$, and $\Vert\mathcal T^{-1}\Vert\le64$.
+\end{proof}
+
+\section{From the inequalities to a minimal graph}
+
+The next lemma turns the inequalities of Lemma 1 into a minimal hypersurface near $M$.
+
+\begin{lemma}
+
+Let $M\subset S^{11}$ be a closed embedded two-sided $C^4$ hypersurface, $C^4$-diffeomorphic to the standard sphere $S^{10}$, invariant under $G$ and $I$, with $I$ reversing its unit normal. Suppose its normal exponential map is an embedding on $M\times[-10^{-5},10^{-5}]$, $V\le2048$, $|M|\le42$, $\sqrt{|X|^2+|Z|^2}\ge1/2+10^{-5}$ on $M$, and that on $H^1_{\mathrm{s}}(M)$ the form $D-\tfrac{257}{255}P-2m$ has at most two negative directions, $D-\tfrac{255}{257}P+2m$ has at least two, and the operator representing $D-P$ in the inner product $D+P$ has inverse of norm at most $64$. If
+
+\[
+\Vert H\Vert_{L^2(M)}\le2\cdot10^{-11},\qquad\sup_M|H|\le10^{-7},
+\]
+
+then there is a signed function $u$ on $M$ with $|u|\le1/320000$ whose normal graph $\Sigma=\lbrace \exp_x(u(x)\nu(x)):x\in M\rbrace$ is a smooth embedded minimal hypersurface diffeomorphic to $S^{10}$.
+
+\end{lemma}
+
+\begin{proof}
+On the embedded tube $\lbrace\exp_x(t\nu(x)):x\in M,\,|t|\le10^{-5}\rbrace$, let $d$ be the signed distance to $M$, so $\bar\nabla d$ is the $C^3$ unit ray field. Write $C_t=\cos t-S\sin t$ and $J_t=\det C_t$. For a $C^2$ height $u$ on $M$ with $|u|<10^{-5}$, the graph $\Sigma$ has area density $J_u\,n_u^{-1}$ relative to the area measure $d\mu_M$ of $M$, where $n_u=(1+|C_u^{-1}du|^2)^{-1/2}=\langle\bar\nabla d,\nu_\Sigma\rangle$ and $p=\nabla_\Sigma d$ satisfies $|p|^2=1-n_u^2$ and $|C_u^{-1}du|=|p|/n_u$. A height variation $v$ gives normal speed $n_uv$, so the first variation of area $\mathcal A$ is $D\mathcal A(u)v=-\int_MH_\Sigma J_uv\,d\mu_M$. For $0\le s\le1$ consider signed heights $u\in C^{2,1/8}_{\mathrm{s}}(M)$ with $|u|<10^{-5}$ satisfying
+
+\[
+D\mathcal A(u)v=(1-s)D\mathcal A(0)v
+\]
+
+for all signed tests $v$. For signed $u$, $\Sigma$ is $G$- and $I$-invariant with $I(\nu_\Sigma(y))=-\nu_\Sigma(Iy)$ and $J_{u(Ix)}(Ix)=J_{u(x)}(x)$, so the scalar residual $-J_uH_\Sigma+(1-s)H$ on $M$ is signed and pairs equally with any test $v$ and with $P_{\mathrm{s}}v$ against the invariant measure $d\mu_M$. Signed stationarity therefore implies the pointwise equation $H_\Sigma=(1-s)H/J_u$ on $\Sigma$, with $H$ pulled back from $M$, and stationarity against all variations at $s=1$. Put $q_0=\sqrt{|p|^2+160^2d^2}$ on $\Sigma$, $w_0=1/2000$, $h=\sup_M|H|$, and $h_2=\Vert H\Vert_{L^2(M)}$. Throughout the proof, alternating partial sums of $\arctan x$ through degree $29$ in $\pi/4=4\arctan(1/5)-\arctan(1/239)$ give $p_-=314159265/10^8<\pi<314159266/10^8<22/7$, and for $0\le x<m+2$ the degree-$m$ Taylor sum $T_m(x)=\sum_{k=0}^mx^k/k!$ satisfies $T_m(x)\le e^x\le T_m(x)+\frac{x^{m+1}}{(m+1)!(1-x/(m+2))}$.
+
+\textit{Step~1.} Suppose $|u|<10^{-5}$ and $\max_\Sigma q_0\le w_0=1/2000$. Since $|S|^2=V-10\le2038<(903/20)^2$, $|S|$ and every principal curvature $k_i$ of $M$ have modulus at most $s_0=903/20$. Moreover $|u|\le w_0/160=1/320000<10^{-5}$ and $|p|\le w_0$, so the eigenvalues $c_i=\cos u-k_i\sin u$ of $C_u$ differ from $1$ by at most $u^2/2+s_0|u|<1/7000$. Using $n_u\ge\sqrt{1-w_0^2}$, $|du|\le(1+1/7000)|p|/n_u$, and $|p|\le|du|/(1-1/7000)$ gives
+
+\[
+j_0:=\sqrt{Vu^2+|du|^2}\le\max\Big(\frac{\sqrt{2048}}{160},\frac{1+1/7000}{\sqrt{1-w_0^2}}\Big)q_0\le\frac1{1999}.
+\]
+
+From $\log J_u\le\sum(c_i-1)=10(\cos u-1)-H\sin u\le h|u|$ and $e^{h|u|}\le(1-h|u|)^{-1}$ one gets $J_u\le e^{h|u|}$, $J_un_u^{-1}\le1+10^{-6}$, and $|\Sigma|\le42(1+10^{-6})$. Also $J_u\ge(1-1/7000)^{10}>1/2$, so $|H_\Sigma|\le2h\le1$, and $\sqrt{|X|^2+|Z|^2}\ge1/2+10^{-5}-1/320000>1/2$ on $\Sigma$.
+
+\textit{Step~2.} At each $x\in M$, write the area density in the scaled jet $(y,b_0)=(\sqrt V\,u,du)\in\mathbb R\oplus T^\ast_xM$ as $\tilde{\mathcal F}(y,b_0)=J_{ly}\sqrt{1+b_0^tC_{ly}^{-2}b_0}$ with $l=V^{-1/2}\le1/\sqrt{10}$. On $|(y,b_0)|\le R=1/32$, the identity $10l^2+\sum(lk_i)^2=1$ implies $c_i(y)=\cos(ly)-k_i\sin(ly)\in[15/16,17/16]$ and $\Vert(c'_i)\Vert_2\le1+R/\sqrt{10}<65/64$. With $l_i=c'_i/c_i$ and $g_J(y)=\log J_{ly}$, one has $\Vert(l_i)\Vert_2<11/10$, $l'_i=-l^2-l_i^2$, $|g'_J(0)|=l|H|<1/128$, $|g''_J|<9/4$, $|g'_J|<1/128+9R/4<1/12$, and $|g'''_J|\le2l^2|g'_J|+2\Vert(l_i)\Vert_2^3$, whence $(J,J',J'',J''')$ are bounded in modulus by $(65/64,1/10,5/2,7/2)$. Differentiating $c_i^{-2}$ multiplies it by $-2l_i$, $2l^2+6l_i^2$, and $-16l^2l_i-24l_i^3$, bounding the operator norms of $C_{ly}^{-2}$ through third order by $(8/7,3,9,40)$. On $|(y,b_0)|\le R$, the multilinear product rule bounds the first three derivatives of $Q_b=b_0^tC_{ly}^{-2}b_0\le8R^2/7$ by $a_1=16R/7+3R^2$, $a_2=16/7+12R+9R^2$, and $a_3=18+54R+40R^2$; the chain rule bounds $\sqrt{1+Q_b}$ through third order by $(65/64,1/24,7/5,41/4)$; and Leibniz's rule gives $\Vert D^3\tilde{\mathcal F}\Vert\le94063/6400<15$.
+
+Let $\mathcal L=\int_0^1D^2\mathcal A(t_0u)\,dt_0$ on $H^1_{\mathrm{s}}(M)$. At the zero jet, $J''_0=H^2-V$ in unscaled height gives $D^2\mathcal A(0)(v,v)=(D-P)(v)+\int_MH^2v^2\,d\mu_M$, with $H^2/V\le h^2/10\le10^{-15}$. By Step 1, $\sup_Mj_0\le1/1999<1/32$, and since $\tfrac{15}2/1999+10^{-15}<469/125000<1/256$ and $15/1999+10^{-15}<469/62500<1/64$, integrating $\Vert D^3\tilde{\mathcal F}\Vert<15$ gives, for every $v\in H^1_{\mathrm{s}}(M)$,
+
+\begin{gather*}
+|\mathcal L(v,v)-(D-P)(v)|\le\tfrac{469}{125000}(D+P)(v),\\
+|D^2\mathcal A(u)(v,v)-(D-P)(v)|\le\tfrac{469}{62500}(D+P)(v).
+\end{gather*}
+
+Multiplying the two comparison forms of the hypothesis by $255/256$ and $257/256$ shows that on $H^1_{\mathrm{s}}(M)$ the form $\mathcal L-\tfrac{255}{128}m$ has at most two negative directions and $\mathcal L+\tfrac{257}{128}m$ has at least two. Ellipticity after a mass shift and compact embedding $H^1_{\mathrm{s}}(M)\hookrightarrow L^2_{\mathrm{s}}(M)$ give the self-adjoint realization of $\mathcal L$ on $L^2_{\mathrm{s}}(M)$ compact resolvent, with two eigenvalues below $-257/128$ and the rest at least $255/128$, so its inverse on $L^2_{\mathrm{s}}(M)$ has norm at most $128/255$. Since $\mathcal L(u,v)=s\int_MHv\,d\mu_M$ for all $v\in H^1_{\mathrm{s}}(M)$ and $H\in L^2_{\mathrm{s}}(M)$,
+
+\[
+\Vert u\Vert_{L^2(M)}\le\tfrac{128}{255}h_2,\qquad\tfrac{255}{256}\Vert du\Vert_{L^2(M)}^2\le\tfrac{257}{256}\,2048\,\Vert u\Vert_{L^2(M)}^2+h_2\Vert u\Vert_{L^2(M)},
+\]
+
+so $\Vert du\Vert_{L^2(M)}^2\le\tfrac{2611}5h_2^2$. With $|p|\le|du|/(1-1/7000)$ and the area density bound $1+10^{-6}$ of Step 1,
+
+\[
+\Vert q_0\Vert_{L^2(\Sigma)}^2\le(1+10^{-6})\Big(\frac{2611/5}{(1-1/7000)^2}+160^2\Big(\frac{128}{255}\Big)^2\Big)h_2^2,\qquad \Vert q_0\Vert_{L^2(\Sigma)}\le84\,h_2 .
+\]
+
+\textit{Step~3.} Assume in addition that $\Sigma$ is $C^{3,1/8}$ in ambient coordinates, as verified in Step 6. For $|t|\le1/320000$, using $\tan|t|\le|t|/(1-t^2/2)$ and $\sqrt{10}<19/6$, the parallel hypersurface at signed distance $t$ has shape operator $S_t=(S+\tan t\,\mathrm{Id})(\mathrm{Id}-S\tan t)^{-1}$ of Hilbert--Schmidt norm $|S_t|\le(s_0+(19/6)\tan|t|)/(1-s_0\tan|t|)<1129/25$, and $\partial_t\mathrm{tr}\,S_t=10+|S_t|^2<4099/2$. The ambient Hessian $\bar\nabla^2d$ equals $-S_t$ tangentially to the parallel hypersurface and zero along $\bar\nabla d$. Tracing on $T\Sigma$ gives, for $B=\Delta_\Sigma d$,
+
+\[
+B=-\mathrm{tr}\,S_u+\langle S_up_t,p_t\rangle+(1-s)Hn_u/J_u,
+\]
+
+where $p_t$ is the component of $\nu_\Sigma$ tangent to the parallel hypersurface and $|p_t|=|p|$. Since $(1-s)n_u/J_u\in[0,2]$, one has $|(1-s)n_u/J_u-1|\le1$, and $\mathrm{tr}\,S_u=H+\int_0^u(10+|S_t|^2)\,dt$ gives $|B|\le\tfrac{4099}2|d|+\tfrac{1129}{25}|p|^2+h$. Put $q=q_0^2+h^2$. Cauchy--Schwarz on $(160d,p,h)$ and $(160d,h)$, with $|p|\le w_0$, $|p|\sqrt{(160d)^2+h^2}\le q/2$, and $|p|^3\le w_0|p|^2$, gives
+
+\begin{gather*}
+|B|\le b_1\sqrt q,\qquad b_1:=\tfrac{257}{20}>\Big(\big(\tfrac{4099}{320}\big)^2+\big(\tfrac{1129}{25}w_0\big)^2+1\Big)^{1/2},\\
+|B||p|\le b_2q,\qquad b_2:=\tfrac{129}{20}>\tfrac12\Big(\big(\tfrac{4099}{320}\big)^2+1\Big)^{1/2}+\tfrac{1129}{25}w_0 .
+\end{gather*}
+
+Let $U=\nabla^2_\Sigma d$. From $n_uS_\Sigma=U-\bar\nabla^2d|_{T\Sigma}$, Young's inequality with factor $2^{10}$ gives
+
+\[
+|S_\Sigma p|^2\le n_u^{-2}\big((1+2^{10})|p|^2|U|^2+(1+2^{-10})(1129/25)^2|p|^2\big).
+\]
+
+In the Gauss equation $\mathrm{Ric}_\Sigma(p,p)=9|p|^2+H_\Sigma\langle S_\Sigma p,p\rangle-|S_\Sigma p|^2$, Young's inequality with factor $2^{-10}$ gives $|H_\Sigma\langle S_\Sigma p,p\rangle|\le2^{-10}|S_\Sigma p|^2+2^8H_\Sigma^2|p|^2$. Since $(1+2^{-10})(1+2^{10})w_0^2/(1-w_0^2)<1$ and $(1+2^{-10})^2(1129/25)^2/(1-w_0^2)+2^8(2h)^2-9<160^2$, one obtains $|U|^2+\mathrm{Ric}_\Sigma(p,p)+160^2|p|^2\ge0$. Bochner's formula $\tfrac12\Delta_\Sigma|p|^2=|U|^2+\langle p,\nabla_\Sigma B\rangle+\mathrm{Ric}_\Sigma(p,p)$ and $\tfrac12\Delta_\Sigma(160^2d^2)=160^2|p|^2+160^2dB$ then give
+
+\[
+\tfrac12\Delta_\Sigma q\ge\langle p,\nabla_\Sigma B\rangle+160^2dB .
+\]
+
+\textit{Step~4.} For $y\in\Sigma$ and $0<r_0\le1/5$ let $k_{r_0}(x)=(4\pi r_0)^{-5}e^{-|x-y|^2/(4r_0)}$ for $x\in\Sigma\subset\mathbb R^{12}$, and put $\mathcal I(r_0)=\int_\Sigma qk_{r_0}$. The mean curvature vector $\mathbf H=H_\Sigma\nu_\Sigma-10x$ of $\Sigma\subset\mathbb R^{12}$ satisfies $|\mathbf H|^2=100+H_\Sigma^2\le101$, and $\Delta_\Sigma|x-y|^2=20+2\langle x-y,\mathbf H\rangle$ gives
+
+\[
+\partial_{r_0}k_{r_0}-\Delta_\Sigma k_{r_0}=k_{r_0}\Big(\frac{|(x-y)^\perp|^2}{4r_0^2}+\frac{\langle x-y,\mathbf H\rangle}{2r_0}\Big)\ge-\frac{101}4k_{r_0} .
+\]
+
+Integrating Step 3 against $k_{r_0}$, writing $\int_\Sigma k_{r_0}\langle p,\nabla_\Sigma B\rangle=-\int_\Sigma k_{r_0}B^2-\int_\Sigma B\langle\nabla_\Sigma k_{r_0},p\rangle$, and using $|\nabla_\Sigma k_{r_0}|\le k_{r_0}|x-y|/(2r_0)$, $|160^2dB|\le160b_1q$, and $\int_\Sigma qk_{r_0}|x-y|^2/(4r_0^2)=\mathcal I'+5\mathcal I/r_0\ge0$, Cauchy--Schwarz gives
+
+\[
+\mathcal I'\ge-c_1\mathcal I-2b_2\sqrt{\mathcal I(\mathcal I'+5\mathcal I/r_0)},\qquad c_1:=\tfrac{101}4+2b_1^2+320b_1<4468 .
+\]
+
+When $\mathcal I'<0$ the square root is at most $\sqrt{5/r_0}\,\mathcal I$, and when $\mathcal I'\ge0$ the bound $\mathcal I'\ge-(c_1+c_2r_0^{-1/2})\mathcal I$ holds directly with $c_2:=577/20>2\sqrt5\,b_2$. In a tangent graph chart at $y$, $\mathcal I(0+)=q(y)$, so
+
+\[
+q(y)\le e^{c_1r_0+2c_2\sqrt{r_0}}\int_\Sigma(q_0^2+h^2)k_{r_0} .
+\]
+
+Similarly $\partial_{r_0}\int_\Sigma k_{r_0}\ge-\tfrac{101}4\int_\Sigma k_{r_0}$. Comparing backward from $1/5$ and bounding $e^{101/20}$ at Taylor order $m=24$ gives $\int_\Sigma k_{r_0}\le e^{101/20}(4\pi/5)^{-5}|\Sigma|\le e^{101/20}(5/(4p_-))^5\,42(1+10^{-6})<66$ for $0<r_0\le1/5$. Take $r_0=1/1600$. Then $c_1r_0+2c_2\sqrt{r_0}<4468/1600+2(577/20)/40=847/200$, and Taylor order $m=24$ with $\pi>p_-$ gives $e^{c_1r_0+2c_2\sqrt{r_0}}<70$ and $(4\pi r_0)^{-5}<(400/p_-)^5<3347\cdot10^7$.
+
+\textit{Step~5.} Since $q_0^2$ is $G$-invariant, $k_{r_0}(\cdot,y)$ in $\int_\Sigma q_0^2k_{r_0}$ may be replaced by its Haar average $\bar k_{r_0}$ over $g\in G$ of $k_{r_0}(\cdot,gy)$. Fix $x$ and let $y^\ast\in Gy$ be closest to $x$, so $|x-gy|\ge|gy-y^\ast|/2$ for every $g\in G$. By Haar invariance, $\bar k_{r_0}(x,y)\le(4\pi r_0)^{-5}\mathcal E(y)$ with $\mathcal E(y)=\int_Ge^{-|gy-y|^2/(16r_0)}\,dg$, where $|gy-y|^2=|R_1XR_1^t-X|^2+|R_2Z-Z|^2$ for $y=(X,Z,T)$ and $g=(R_1,R_2)$. If $|Z|\ge3/16$, drop the matrix term: under Haar measure $R_2Z/|Z|$ is uniform on $S^5$, the angle $\theta$ to $Z/|Z|$ has density $\tfrac8{3\pi}\sin^4\theta$, and the unit chord $b=2\sin(\theta/2)$ has density $\tfrac8{3\pi}b^4(1-b^2/4)^{3/2}\le\tfrac8{3\pi}b^4$ on $[0,2]$. With $\int_0^\infty b^4e^{-c_0b^2}\,db=\tfrac{3\sqrt\pi}8c_0^{-5/2}$ and $\pi>p_-$,
+
+\[
+\mathcal E(y)\le\frac{1024}{\sqrt\pi}\Big(\frac{r_0}{|Z|^2}\Big)^{5/2}\le\frac{1024}{\sqrt{p_-}}\Big(\frac{256r_0}9\Big)^{5/2}<\frac{61}{2500}.
+\]
+
+If $|Z|<3/16$, then $|X|^2>1/4-9/256=55/256$ by Step 1. Write the ordered eigenvalues of $X$ as $l_1\ge l_2\ge l_3$, put $x_1=l_1-l_2$, $x_2=l_2-l_3$, and $g_X=\max(x_1,x_2)$, so $\sum l_i=0$ gives $|X|^2=\tfrac23(x_1^2+x_1x_2+x_2^2)\le2g_X^2$. Choosing $k=1$ if $x_1\ge x_2$ and $k=3$ otherwise isolates $|l_k-l_j|\ge g_X$ for $j\ne k$, so in an eigenbasis of $X$ the isolated row and column give $|R_1XR_1^t-X|^2=\sum_{i,j}(l_i-l_j)^2(R_1)_{ij}^2\ge2g_X^2(1-(R_1)_{kk}^2)$. Under Haar measure $|(R_1)_{kk}|$ is uniform on $[0,1]$. With $a_0=g_X^2/(8r_0)>55/(256\cdot16r_0)=1375/64$, $t=1-|(R_1)_{kk}|$, $t_1=1/8$, and $e^{20625/4096}\ge T_{24}(20625/4096)>153$, splitting $[0,1]$ at $t_1$ gives
+
+\[
+\mathcal E(y)\le\int_0^1e^{-a_0t(2-t)}\,dt\le\frac1{(2-t_1)a_0}+(1-t_1)e^{-a_0t_1(2-t_1)}<\frac{153}{5000}.
+\]
+
+Since $61/2500<153/5000$, one has $\sup_x\bar k_{r_0}(x,y)\le3347\cdot10^7\cdot153/5000$. Using $\int_\Sigma k_{r_0}<66$ on the $h^2$ term, taking square roots in Step 4, and substituting $\Vert q_0\Vert_{L^2(\Sigma)}\le84h_2$ from Step 2 gives, since $70\cdot3347\cdot10^7\cdot153/5000<268000^2$, $70\cdot66<68^2$, and $268000\cdot84=22512000$,
+
+\[
+q_0(y)\le268000\,\Vert q_0\Vert_{L^2(\Sigma)}+68h,\qquad\text{so}\qquad\max_\Sigma q_0\le22512000\,h_2+68h\le\frac{5713}{12500000}<\frac1{2000}.
+\]
+
+\textit{Step~6.} Consider the open gate $\mathcal U\subset C^{2,1/8}_{\mathrm{s}}(M)$ of signed heights with $|u|<10^{-5}$ and $\max_\Sigma q_0<1/2000$. In local coordinates on $M$ with metric density $v_M=\sqrt{\det g_M}\in C^3$, write $\mathcal F(x,t,b)=v_M(x)J_t(x)\sqrt{1+|C_t(x)^{-1}b|^2}$ and denote jet partial derivatives by $\mathcal F_t,\mathcal F_b,\mathcal F_{tt},\mathcal F_{tb},\mathcal F_{bt},\mathcal F_{bb},\mathcal F_{bx_k}$. Dividing the variational residual by $v_M$ defines a $C^1$ map $\mathcal U\times[0,1]\to C^{0,1/8}_{\mathrm{s}}(M)$, since $\mathcal F_t,\mathcal F_b$ and their fiber derivatives have at least two continuous base derivatives and the equation is affine in $D^2u$.
+
+For any solution $u\in\mathcal U$, $\Sigma$ is locally a $C^{2,1/8}$ graph $y_{11}=\tilde u(y_1,\dots,y_{10})$ in smooth ambient coordinates on $S^{11}$. Because the footpoint projection $q\mapsto x(q)$ on the tube of a $C^4$ hypersurface is $C^3$, the prescribed trace $(1-s)H(x(q))/J_{d(q)}(x(q))$ is $C^2$ on the tube, so substituting $\tilde u$ into the nondivergence mean-curvature equation $\sum A_{ij}(y,\tilde u,\nabla\tilde u)\partial_{ij}\tilde u=B_0(y,\tilde u,\nabla\tilde u)$ gives $C^{1,1/8}$ coefficients and right side. First difference quotients $D_h\tilde u$ therefore satisfy uniformly elliptic equations $\sum A_{ij}\partial_{ij}(D_h\tilde u)=\tilde f_h$ with uniformly $C^{0,1/8}$ coefficients and right sides on smaller balls; the interior Schauder estimate \cite[Theorem 2.20]{FR} and the difference-quotient characterization \cite[\S1.1, (H7)]{FR} make $\tilde u$ of class $C^{3,1/8}$, so Steps 3 through 5 apply. The set $S_\ast\subset[0,1]$ of parameters $s$ admitting a solution in $\mathcal U$ contains $0$, where $u=0$.
+
+The set $S_\ast$ is open in $[0,1]$. At a solution $u\in\mathcal U$, Step 2 and the hypothesis on $D-P$ give $\Vert(D-P)^{-1}(D^2\mathcal A(u)-(D-P))\Vert\le64\cdot\tfrac{469}{62500}<1$ on $H^1_{\mathrm{s}}(M)$, so $D^2\mathcal A(u)$ has trivial kernel on $H^1_{\mathrm{s}}(M)$ by the Neumann series. Integrating the mixed term $\sum_i\mathcal F_{tb_i}\partial_{x_i}(vv_1)$ by parts in charts writes $D^2\mathcal A(u)(v,v_1)=\int_M(\langle A_u\nabla_Mv,\nabla_Mv_1\rangle+c_uvv_1)\,d\mu_M$ on $H^1(M)$, where the strong linearization $L:C^{2,1/8}(M)\to C^{0,1/8}(M)$ has principal coefficient $\mathcal F_{bb}(x,u,du)\in C^{1,1/8}$ and potential density $v_Mc_u=\mathcal F_{tt}(x,u,du)-\sum_i\partial_{x_i}\big(\mathcal F_{tb_i}(x,u,du)\big)\in C^{0,1/8}$ in charts.
+
+Let $j:C^{2,1/8}(M)\hookrightarrow C^{0,1/8}(M)$ be the inclusion, compact since any $C^{2,1/8}$-bounded sequence has a $C^2$-convergent (hence $C^{0,1/8}$-convergent) subsequence \cite[Theorem 1.7 and \S1.1, (H8)]{FR}, and choose $m_0>0$ so that $L_{m_0}=L+m_0j$ has coercive bilinear form on $H^1(M)$ and $c_u+m_0\ge1$. Equip $M$ with a compatible smooth structure and smooth the metric, coefficients, and data $f\in C^{0,1/8}(M)$ with uniform $C^{1,1/8}$ and $C^{0,1/8}$ bounds and $c_\varepsilon+m_0\ge1$. Each smooth coercive problem has a unique weak solution $v_\varepsilon\in H^1(M)$, which is smooth \cite[\S6.3.1, Theorem 3]{E}: in each chart, testing the differenced weak equation $-\mathrm{div}(A_\varepsilon(\cdot+h)\nabla D_hv_\varepsilon)=D_hg_\varepsilon+\mathrm{div}((D_hA_\varepsilon)\nabla v_\varepsilon)$ for $g_\varepsilon=v_{M,\varepsilon}(f_\varepsilon-(c_\varepsilon+m_0)v_\varepsilon)$ against $g_0^2D_hv_\varepsilon$ bounds $D_h\nabla v_\varepsilon$ locally in $L^2$ uniformly in $h$, giving $v_\varepsilon\in H^2_{\mathrm{loc}}$ by \cite[\S1.1, (S8)]{FR}, and iterating on differentiated equations on nested balls yields every local Sobolev order and smoothness by Sobolev--Morrey embeddings \cite[Theorems 1.4, 1.5]{FR}.
+
+Evaluating at an extremum bounds $\Vert v_\varepsilon\Vert_{L^\infty(M)}$ by $\Vert f_\varepsilon\Vert_{L^\infty(M)}$. Across a finite atlas, moving the zero-order term to the right side and applying the divergence-form Schauder estimate \cite[Theorem 2.28]{FR} with $q=16>10/(1-1/8)$ bounds $\Vert v_\varepsilon\Vert_{C^{1,1/8}(M)}$ by $C\Vert f\Vert_{C^{0,1/8}(M)}$; expanding the divergence and moving lower-order terms to the right side then bounds $\Vert v_\varepsilon\Vert_{C^{2,1/8}(M)}$ by $C\Vert f\Vert_{C^{0,1/8}(M)}$ via \cite[Theorem 2.20]{FR}. Passing to a $C^2$ subsequential limit \cite[Theorem 1.7 and \S1.1, (H8)]{FR} yields a bounded inverse $L_{m_0}^{-1}:C^{0,1/8}(M)\to C^{2,1/8}(M)$, which commutes with $P_{\mathrm{s}}$ by uniqueness in $H^1(M)$. On $C^{0,1/8}_{\mathrm{s}}(M)$ one has $LL_{m_0}^{-1}=\mathrm{Id}-m_0jL_{m_0}^{-1}$, a compact perturbation of $\mathrm{Id}$ of Fredholm index zero with $\ker(L|_{C^{2,1/8}_{\mathrm{s}}})\subset\ker(D^2\mathcal A(u)|_{H^1_{\mathrm{s}}})=\lbrace0\rbrace$, so $L:C^{2,1/8}_{\mathrm{s}}(M)\to C^{0,1/8}_{\mathrm{s}}(M)$ is an isomorphism and the implicit function theorem gives openness.
+
+The set $S_\ast$ is closed in $[0,1]$. In chart coordinates write the equation as $\mathrm{div}\,\mathcal F_b(x,u,du)=f_0$ with $f_0=\mathcal F_t(x,u,du)+(1-s)Hv_M$. Weak differentiation in $x_k$ gives $\mathrm{div}(a\nabla w)=\mathrm{div}\,G_k$ for $w=\partial_{x_k}u$, where $a=\mathcal F_{bb}(x,u,du)$ and $G_k=f_0e_k-\mathcal F_{bx_k}(x,u,du)-\mathcal F_{bt}(x,u,du)w$ have uniform $L^\infty$ bounds on $\mathcal U$. At any chart point $x_0$, transform coordinates by the uniformly conditioned linear map that turns $\mathcal F_{bb}(x_0,u(x_0),0)$ into $\mathrm{Id}$. Relative to $\mathcal F_{bb}(x,u(x),0)$, the slope scales eigenvalues by factors in $[n_u^3,1]$ with $1-n_u^3\le\tfrac32|p|^2<10^{-6}$, so uniform continuity of $\mathcal F_{bb}(x,t,0)$ and the uniform Lipschitz bound on $u$ from Step 1 give a uniform radius $R_0>0$ with $\Vert a-\mathrm{Id}\Vert<10^{-5}$ on $B_{2R_0}$.
+
+Testing $\mathrm{div}(a\nabla w)=\mathrm{div}\,G_k$ with $g_0^2w$ for a cutoff $g_0\in C^\infty_c(B_{2R_0})$ equal to $1$ on $B_{R_0}$ bounds the initial energy $N(R_0)=\int_{B_{R_0}}|\nabla w|^2\le C(R_0^8\Vert w\Vert_{L^\infty}^2+R_0^{10}\Vert G_k\Vert_{L^\infty}^2)$ uniformly. For $0<r_1\le R_0$, let $v\in H^1(B_{r_1})$ be the weak harmonic function equal to $w$ on $\partial B_{r_1}$, which minimizes Dirichlet energy \cite[Theorem 1.10]{FR} and is smooth in $B_{r_1}$ \cite[Corollary 1.12]{FR}. Testing against $w-v$ gives $\int_{B_{r_1}}|\nabla(w-v)|^2\le2\cdot10^{-10}N(r_1)+Cr_1^{10}$, while energy minimality and subharmonicity $\Delta|\nabla v|^2=2|D^2v|^2\ge0$ give $\int_{B_{r_1/4}}|\nabla v|^2\le4^{-10}N(r_1)$. Hence $N(r_1/4)\le(2\cdot4^{-10}+4\cdot10^{-10})N(r_1)+Cr_1^{10}$, and since $2\cdot4^{-10}+4\cdot10^{-10}<4^{-17/2}$, geometric summation from $N(R_0)$ gives $N(r_1)\le Cr_1^{17/2}$ uniformly.
+
+Poincaré's inequality \cite[Theorem 1.6]{FR} and Campanato's characterization \cite[\S1.1, (H3)]{FR} yield a uniform $C^{0,1/4}$ bound on $du$. In the expanded equation $\sum_{ij}a^{ij}\partial_{ij}u=f_0-\sum_i(\mathcal F_{b_ix_i}(x,u,du)+\mathcal F_{b_it}(x,u,du)\partial_iu)$, the coefficients and right side now have uniform $C^{0,1/8}$ bounds across a finite atlas, so \cite[Theorem 2.20]{FR} gives a uniform $C^{2,1/8}(M)$ bound on $u$. For solutions $(u_m,s_m)$ with $s_m\to s$, a subsequence converges in $C^2(M)$ to $u\in C^{2,1/8}_{\mathrm{s}}(M)$ solving the equation at $s$ \cite[Theorem 1.7 and \S1.1, (H8)]{FR}, and Steps 1 and 5 give $|u|\le1/320000<10^{-5}$ and $\max_\Sigma q_0\le5713/12500000<1/2000$, strictly inside $\mathcal U$.
+
+Connectedness of $[0,1]$ gives a solution $u\in\mathcal U$ at $s=1$. Its graph $\Sigma$ is embedded and minimal, and iterating the ambient difference-quotient estimate with \cite[Theorem 2.20]{FR} and \cite[\S1.1, (H7)]{FR} makes $\Sigma$ smooth. Composing the $C^4$ diffeomorphism $S^{10}\to M$ with the $C^1$ graph map $M\to\Sigma\subset\mathbb R^{12}$, approximating in $C^1(S^{10},\mathbb R^{12})$ by a smooth map, and projecting onto $\Sigma$ yields a smooth local diffeomorphism $S^{10}\to\Sigma$, hence a covering map by compactness, and therefore a diffeomorphism since $\Sigma$ is homeomorphic to $S^{10}$.
+\end{proof}
+
+\section{Proof of the theorem}
+
+By Lemma 1 the center $M$ satisfies every hypothesis of Lemma 2, since $1/1024>10^{-5}$, $1346<2048$, $3\cdot10^{-12}<2\cdot10^{-11}$, and $10^{-8}<10^{-7}$. Lemma 2 gives a smooth embedded minimal hypersurface $\Sigma\subset S^{11}$, diffeomorphic to the standard sphere $S^{10}$ and invariant under $G$ because $u$ is signed.
+
+The hypersurface $\Sigma$ is not a great sphere. Any $G$-invariant great sphere in $S^{11}$ is $\lbrace T=0\rbrace$. At $s=w=1$ the base point is the normalization of $(e(\pi/6),0,a_\ast)$, and summing the $37$ entries of row $a$ in \texttt{data/\allowbreak{}S11/\allowbreak{}fine-6.model} gives $a(1)=14831656977819076533/2^{63}>3/2$, so its last coordinate exceeds $3/\sqrt{13}$. The spherical displacements from $Q_0$ to $M$ and from $M$ to $\Sigma$ have lengths at most $1/80$ and $1/320000$, and $(3/4+1/80+1/320000)^2<9/13$, so $\Sigma$ contains a point with $T>3/4$. \qed
+
+\begin{thebibliography}{HT}
+
+\bibitem[C]{C} S.-S. Chern, Differential geometry; its past and its future, \emph{Actes du Congrès International des Mathématiciens} (Nice, 1970), Tome 1, Gauthier-Villars, Paris, 1971, 41--53.
+
+\bibitem[E]{E} L. C. Evans, \emph{Partial Differential Equations}, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem[FR]{FR} X. Fernández-Real and X. Ros-Oton, \emph{Regularity Theory for Elliptic PDE}, Zurich Lectures in Advanced Mathematics 28, EMS Press, Berlin, 2022, arXiv:2301.01564.
+
+\bibitem[HT]{HT} W.-Y. Hsiang and P. Tomter, On minimal immersions of $S^{n-1}$ into $S^n(1)$, $n\ge4$, \emph{Ann. Sci. École Norm. Sup.} (4) 20 (1987), 201--214.
+
+\end{thebibliography}
+
+\end{document}

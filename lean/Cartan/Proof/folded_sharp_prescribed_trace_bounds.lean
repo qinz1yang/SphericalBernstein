@@ -1,0 +1,25 @@
+import Cartan.Glue.folded_sharp_prescribed_trace_bounds
+import Cartan.Glue.folded_prescribed_volume_tube_jet_correction
+import Cartan.Proof.folded_prescribed_fitted_tube_jet_margin
+import Cartan.Proof.folded_prescribed_frozen_tube_jet_stability
+import Cartan.Proof.folded_prescribed_unit_tube_readout
+import Cartan.Proof.folded_prescribed_regular_oriented_trace
+import Cartan.Proof.folded_prescribed_signed_trace_extension
+import Cartan.Proof.folded_volume_ratio_inner_lower
+import Cartan.Proof.folded_volume_ratio_axial_derivative
+import Cartan.Proof.folded_volume_ratio_binding_derivative
+import Cartan.Proof.folded_volume_force_jet_balance
+import Cartan.Proof.folded_tube_quotient_estimate
+import Cartan.Lib.FoldedSharpUniformRatioSlope
+
+namespace Cartan.Proof
+
+theorem folded_sharp_prescribed_trace_bounds : Cartan.Spec.folded_sharp_prescribed_trace_bounds :=
+  Glue.folded_sharp_prescribed_trace_bounds folded_prescribed_fitted_tube_jet_margin
+    folded_prescribed_frozen_tube_jet_stability
+    (Glue.folded_prescribed_volume_tube_jet_correction folded_volume_ratio_inner_lower
+      folded_volume_ratio_axial_derivative folded_volume_ratio_binding_derivative
+      FoldedSharpUniformRatioSlope.compact_derivative folded_volume_force_jet_balance folded_tube_quotient_estimate)
+    folded_prescribed_unit_tube_readout folded_prescribed_regular_oriented_trace folded_prescribed_signed_trace_extension
+
+end Cartan.Proof

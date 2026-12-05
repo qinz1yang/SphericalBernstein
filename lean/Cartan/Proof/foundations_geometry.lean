@@ -1,0 +1,16 @@
+import Cartan.Glue.foundations_geometry
+import Cartan.Proof.round_hypersurface_stationarity_and_jacobi
+import Cartan.Proof.round_normal_graph_tube_and_operator
+import Cartan.Proof.cartan_polar_section_and_reflection
+import Cartan.Proof.cartan_axial_dilation_and_gaussian_lift
+import Cartan.Proof.cartan_cylinder_level_equation
+import Cartan.Proof.cartan_angular_forcing_weight
+import Cartan.Proof.cartan_moving_angular_area_hessian
+import Cartan.Proof.cartan_signed_variation_excludes_equator
+
+namespace Cartan.Proof
+
+theorem foundations_geometry : Cartan.Spec.foundations_geometry :=
+  Cartan.Glue.foundations_geometry Cartan.Proof.round_hypersurface_stationarity_and_jacobi Cartan.Proof.round_normal_graph_tube_and_operator Cartan.Proof.cartan_polar_section_and_reflection Cartan.Proof.cartan_axial_dilation_and_gaussian_lift Cartan.Proof.cartan_cylinder_level_equation Cartan.Proof.cartan_angular_forcing_weight Cartan.Proof.cartan_moving_angular_area_hessian Cartan.Proof.cartan_signed_variation_excludes_equator
+
+end Cartan.Proof

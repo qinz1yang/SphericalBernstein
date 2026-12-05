@@ -1,0 +1,17 @@
+import Cartan.Glue.folded_binding_solution_contact_residual
+import Cartan.Proof.folded_fitted_source_trace_density_margin
+import Cartan.Proof.folded_source_trace_density_row_stability
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Lib.FoldedHessianPreparedCoefficients
+import Cartan.Proof.folded_prescribed_contact_density_identity
+import Cartan.Proof.folded_volume_error_height_segment
+
+namespace Cartan.Proof
+
+theorem folded_binding_solution_contact_residual : Cartan.Spec.folded_binding_solution_contact_residual :=
+  Cartan.Glue.folded_binding_solution_contact_residual folded_fitted_source_trace_density_margin
+    folded_source_trace_density_row_stability cartan_folded_smoothed_slice_buffer
+    Cartan.FoldedHessianPreparedCoefficients.prepared_coefficients folded_prescribed_contact_density_identity
+    folded_volume_error_height_segment
+
+end Cartan.Proof

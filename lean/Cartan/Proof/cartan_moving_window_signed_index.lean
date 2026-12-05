@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_moving_window_signed_index
+import Cartan.Proof.cartan_cylinder_shifted_coefficient_control
+import Cartan.Proof.cartan_cylinder_minus_tail_trace
+import Cartan.Proof.cartan_cylinder_minus_flux_balance
+import Cartan.Proof.cartan_cylinder_schur_face_index
+import Cartan.Proof.cartan_cylinder_nodal_lipschitz_plane
+import Cartan.Proof.cartan_cylinder_chamber_plane_density
+
+namespace Cartan.Proof
+
+theorem cartan_moving_window_signed_index : Cartan.Spec.cartan_moving_window_signed_index :=
+  Cartan.Glue.cartan_moving_window_signed_index Cartan.Proof.cartan_cylinder_shifted_coefficient_control Cartan.Proof.cartan_cylinder_minus_tail_trace Cartan.Proof.cartan_cylinder_minus_flux_balance Cartan.Proof.cartan_cylinder_schur_face_index Cartan.Proof.cartan_cylinder_nodal_lipschitz_plane Cartan.Proof.cartan_cylinder_chamber_plane_density
+
+end Cartan.Proof

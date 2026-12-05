@@ -1,0 +1,14 @@
+import Cartan.Glue.folded_binding_signed_contact_order
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Proof.folded_binding_divided_density_regular
+import Cartan.Proof.folded_binding_slope_symbol_nonnegative
+import Cartan.Proof.folded_binding_reflected_height_c2
+import Cartan.Proof.folded_binding_open_euler_order
+import Cartan.Proof.folded_binding_focal_euler_limit
+
+namespace Cartan.Proof
+
+theorem folded_binding_signed_contact_order : Cartan.Spec.folded_binding_signed_contact_order :=
+  Cartan.Glue.folded_binding_signed_contact_order Cartan.Proof.cartan_folded_smoothed_slice_buffer Cartan.Proof.folded_binding_divided_density_regular Cartan.Proof.folded_binding_slope_symbol_nonnegative Cartan.Proof.folded_binding_reflected_height_c2 Cartan.Proof.folded_binding_open_euler_order Cartan.Proof.folded_binding_focal_euler_limit
+
+end Cartan.Proof

@@ -1,0 +1,16 @@
+import Cartan.Glue.folded_axial_support_trace_test
+import Cartan.Proof.cartan_folded_smoothed_slice_buffer
+import Cartan.Lib.AxialFaceReflectedSolutionJet
+import Cartan.Proof.folded_axial_focal_area_factorization
+import Cartan.Proof.axial_focal_regular_euler_change_of_variables
+import Cartan.Proof.polar_face_euler_continuity
+import Cartan.Proof.polar_face_euler_signed_contact_order
+
+namespace Cartan.Proof
+
+theorem folded_axial_support_trace_test : Cartan.Spec.folded_axial_support_trace_test :=
+  Cartan.Glue.folded_axial_support_trace_test cartan_folded_smoothed_slice_buffer
+    AxialFaceReflectedSolutionJet.reflected_height_jet folded_axial_focal_area_factorization
+    axial_focal_regular_euler_change_of_variables polar_face_euler_continuity polar_face_euler_signed_contact_order
+
+end Cartan.Proof

@@ -1,0 +1,14 @@
+import Cartan.Glue.cartan_folded_binding_disk_trace_extension
+import Cartan.Proof.cartan_binding_angle_cartesian_germ
+import Cartan.Proof.cartan_binding_signed_disk_parametrization
+import Cartan.Proof.cartan_binding_disk_inverse_graph
+import Cartan.Proof.cartan_binding_weyl_graph_trace
+import Cartan.Proof.cartan_binding_oriented_graph_trace_change
+import Cartan.Proof.cartan_binding_signed_weyl_cutoff
+
+namespace Cartan.Proof
+
+theorem cartan_folded_binding_disk_trace_extension : Cartan.Spec.cartan_folded_binding_disk_trace_extension :=
+  Cartan.Glue.cartan_folded_binding_disk_trace_extension Cartan.Proof.cartan_binding_angle_cartesian_germ Cartan.Proof.cartan_binding_signed_disk_parametrization Cartan.Proof.cartan_binding_disk_inverse_graph Cartan.Proof.cartan_binding_weyl_graph_trace Cartan.Proof.cartan_binding_oriented_graph_trace_change Cartan.Proof.cartan_binding_signed_weyl_cutoff
+
+end Cartan.Proof

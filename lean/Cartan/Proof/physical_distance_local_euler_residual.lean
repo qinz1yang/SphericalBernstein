@@ -1,0 +1,14 @@
+import Cartan.Glue.physical_distance_local_euler_residual
+import Cartan.Proof.physical_schauder_finite_graph_atlas
+import Cartan.Proof.physical_euler_atlas_signed_character
+import Cartan.Proof.physical_euler_atlas_first_variation
+import Cartan.Proof.physical_euler_atlas_holder_lift
+import Cartan.Proof.physical_euler_mass_detects_solutions
+import Cartan.Proof.physical_euler_tested_height_derivative
+
+namespace Cartan.Proof
+
+theorem physical_distance_local_euler_residual : Cartan.Spec.physical_distance_local_euler_residual :=
+  Cartan.Glue.physical_distance_local_euler_residual Cartan.Proof.physical_schauder_finite_graph_atlas Cartan.Proof.physical_euler_atlas_signed_character Cartan.Proof.physical_euler_atlas_first_variation Cartan.Proof.physical_euler_atlas_holder_lift Cartan.Proof.physical_euler_mass_detects_solutions Cartan.Proof.physical_euler_tested_height_derivative
+
+end Cartan.Proof
