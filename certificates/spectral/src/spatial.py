@@ -33,7 +33,7 @@ def check_spectral_tail(mode, fields, upper, cut, exponent):
     if len(fields) != 12 or fields[::2] != labels or fields[1] != mode:
         raise ValueError(f'Malformed {mode} tail record at d_+={upper}')
     visits, positive, separated = map(int, fields[3:8:2])
-    if positive <= 0 or separated < 0 or visits != 2*(positive+separated)-128:
+    if positive <= 0 or separated < 0 or positive + separated < 128 or visits != 2*(positive+separated)-128:
         raise ValueError(f'Incomplete {mode} tail cover at d_+={upper}')
     maximum, allowed_lower = map(dyadic, fields[9:12:2])
     for name, value in (('maximum', maximum), ('allowed_lower', allowed_lower)):

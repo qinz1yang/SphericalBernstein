@@ -101,15 +101,11 @@ private:
     void load(std::istream& input, const std::string& path) {
         std::string version;
         if (!(input >> version >> height_degree >> radial_degree >> angular_degree) ||
-            (version != "CARTAN_MODEL_V1" && version != "CARTAN_MODEL_V2") ||
-            std::min({height_degree, radial_degree, angular_degree}) < 0 ||
-            std::max({height_degree, radial_degree, angular_degree}) > 64)
+            version != "CARTAN_MODEL_V2" || height_degree != 36 || radial_degree != 28 || angular_degree != 15)
             throw std::runtime_error("Invalid model header: " + path);
         tau = read_dyadic(input);
-        gate = version == "CARTAN_MODEL_V2" ? read_dyadic(input) : tau;
-        if (tau.lo <= 0 || gate.lo < 0) throw std::runtime_error("Invalid or unresolved model scale");
-        if (gate.hi == 0) gate = tau;
-        if (gate.lo <= 0) throw std::runtime_error("Unresolved gate scale");
+        gate = read_dyadic(input);
+        if (tau.lo <= 0 || gate.lo <= 0) throw std::runtime_error("Invalid or unresolved model scale");
         height.resize(height_degree + 1);
         harmonic.assign(angular_degree + 1, std::vector<Interval>(radial_degree + 1));
         for (auto& coefficient : height) coefficient = read_dyadic(input);

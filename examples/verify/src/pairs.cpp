@@ -225,6 +225,7 @@ int main(int argc,char** argv){
         compare(binding.normal,{0,0,0,1});
         Interval height;
         for(const Interval& coefficient:model.height) height=height+coefficient;
+        if(!(2*height.lo>(mpz_class(3)<<Interval::bits))) throw std::runtime_error("Endpoint height is not above 3/2");
         const Binary scale=1/root(1+square(Binary(height)));
         const Binary cosine=root(Binary(3))/2;
         for(int sign:{-1,1}){

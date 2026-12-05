@@ -57,9 +57,14 @@ def check_hash(name, path=None):
     require(digest(path if path is not None else RECORDS/name) == EXPECTED[name], 'SHA-256 '+name)
 
 
+INPUT_MANIFEST_SHA256 = '5d12f5eb0e03f0d1c755a0f761c5341af5b6b02ca97457e6aad0efab78c7ccb0'
+
+
 def load_inputs():
     source = PACKAGE.parent/'inputs'
+    require(digest(source/'INPUTS.sha256') == INPUT_MANIFEST_SHA256, 'input manifest is not the released INPUTS.sha256')
     entries = manifest(source/'INPUTS.sha256')
+    require(len(entries) == 37, 'input manifest must list 37 files')
     if not INPUTS.exists():
         INPUTS.symlink_to(source, target_is_directory=True)
     require(INPUTS.resolve() == source, 'unexpected input directory')

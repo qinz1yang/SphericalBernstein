@@ -30,8 +30,13 @@ def workspace():
     return work
 
 
+INPUT_MANIFEST_SHA256 = '5d12f5eb0e03f0d1c755a0f761c5341af5b6b02ca97457e6aad0efab78c7ccb0'
+
+
 def install_inputs(source):
+    require(sha(source/'INPUTS.sha256') == INPUT_MANIFEST_SHA256, 'input manifest is not the released INPUTS.sha256')
     manifest = digest_list(source/'INPUTS.sha256')
+    require(len(manifest) == 37, 'input manifest must list 37 files')
     expected = {'tables/'+name: digest for name, digest in manifest.items()}
     for name, digest in manifest.items():
         require(sha(source/name) == digest, 'input SHA-256: '+name)

@@ -9,6 +9,8 @@ mkdir -p "$base"
 work=$(mktemp -d "$base/spectral.XXXXXXXX")
 cd "$work"
 export TMPDIR=$work LC_ALL=C PYTHONDONTWRITEBYTECODE=1
+[[ $(sha256sum < "$pkg/../inputs/INPUTS.sha256" | cut -d' ' -f1) == 5d12f5eb0e03f0d1c755a0f761c5341af5b6b02ca97457e6aad0efab78c7ccb0 ]] || { echo 'FAIL input manifest is not the released INPUTS.sha256' >&2; exit 1; }
+[[ $(wc -l < "$pkg/../inputs/INPUTS.sha256") == 37 ]] || { echo 'FAIL input manifest must list 37 files' >&2; exit 1; }
 (cd "$pkg/../inputs" && sha256sum -c --status INPUTS.sha256)
 mkdir -p inputs/results/root-parameter30
 ln -s "$pkg/../inputs/spline.model" inputs/d-0.model
