@@ -25,7 +25,7 @@ struct Interval {
         const mpz_class numerator = value.get_num() << bits;
         return {floor_div(numerator, value.get_den()), -floor_div(-numerator, value.get_den())};
     }
-    static Interval hull(const Interval& left, const Interval& right) { return {left.lo, right.hi}; }
+    static Interval hull(const Interval& left, const Interval& right) { return {std::min(left.lo, right.lo), std::max(left.hi, right.hi)}; }
     static Interval intersect(const Interval& left, const Interval& right) {
         Interval result{std::max(left.lo, right.lo), std::min(left.hi, right.hi)};
         if (result.lo > result.hi) throw std::logic_error("Disjoint enclosures");

@@ -18,8 +18,8 @@ def check_record(root, sign, ref):
     size = SIZES[sign]
     label = 'lower' if sign == 'minus' else 'negative trial'
     log = (root / f'{sign}.log').read_text()
-    pattern = (rf'reference (\d+)/2\^160\n{label} size {size} negative (\d+) positive (\d+)\n'
-               r'certified tables patches ([1-9]\d*) steps 16 rows 256 columns 56\n')
+    pattern = (rf'reference ([0-9]+)/2\^160\n{label} size {size} negative ([0-9]+) positive ([0-9]+)\n'
+               r'certified tables patches ([1-9][0-9]*) steps 16 rows 256 columns 56\n')
     match = re.fullmatch(pattern, log)
     if match is None or int(match[1]) != ref:
         raise ValueError(f'{sign} summary or reference mismatch')

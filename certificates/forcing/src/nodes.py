@@ -129,7 +129,9 @@ def read_batch(path, family, span, first):
                 rectangles = []
                 energies.append(0)
                 continue
-            fields = tuple(map(int,row.split()))
+            tokens = row.split()
+            require(all(token.isascii() and token.isdigit() for token in tokens), 'bad nodal leaf')
+            fields = tuple(map(int,tokens))
             require(energies and len(fields) == 13 and min(fields) >= 0, 'bad nodal leaf')
             rd,ri,ad,ai,degree,energy,grad,norm2,_,_,_,sample,tail = fields
             require(rd <= 40 and ad <= 40 and ri < 1 << rd and ai < 1 << ad, 'cell bounds')

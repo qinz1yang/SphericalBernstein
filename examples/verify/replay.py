@@ -182,9 +182,9 @@ class Replay:
             commands = [('center', row, row + 1, col, col + 1)]
         leaves, visits, depth, displacement, tilt = 0, 0, 0, 0, 1 << 24
         for lines in self.shards(commands):
-            cover = re.fullmatch(r'cover (\d+) (\d+) (\d+)', lines[0])
-            shift = re.fullmatch(r'displacement squared <= (\d+) / 281474976710656', lines[1])
-            cosine = re.fullmatch(r'tilt cosine >= (\d+) / 16777216', lines[2])
+            cover = re.fullmatch(r'cover ([0-9]+) ([0-9]+) ([0-9]+)', lines[0])
+            shift = re.fullmatch(r'displacement squared <= ([0-9]+) / 281474976710656', lines[1])
+            cosine = re.fullmatch(r'tilt cosine >= ([0-9]+) / 16777216', lines[2])
             require(len(lines) == 3 and cover and shift and cosine, 'Invalid center record')
             count, attempts, deepest = map(int, cover.groups())
             require(count > 0 and attempts >= count, 'Empty center cover')

@@ -35,10 +35,13 @@ static double endpoint(std::string_view text) {
     }
     require(!text.empty() && text.front() == 'p', "missing binary exponent");
     text.remove_prefix(1);
-    if (!text.empty() && text.front() == '+') text.remove_prefix(1);
+    bool below = false;
+    if (!text.empty() && (text.front() == '+' || text.front() == '-')) { below = text.front() == '-'; text.remove_prefix(1); }
+    require(!text.empty() && text.front() >= '0' && text.front() <= '9', "invalid binary exponent");
     int exponent = 0;
     auto parsed = std::from_chars(text.data(), text.data()+text.size(), exponent);
-    require(parsed.ec == std::errc{} && parsed.ptr == text.data()+text.size() && exponent >= -2048 && exponent <= 2048, "invalid binary exponent");
+    require(parsed.ec == std::errc{} && parsed.ptr == text.data()+text.size() && exponent <= 2048, "invalid binary exponent");
+    if (below) exponent = -exponent;
     if (!mantissa) return 0;
     exponent -= 4 * digits;
     require(exponent + __builtin_ctzll(mantissa) >= -1074 && exponent + 63 - __builtin_clzll(mantissa) <= 1023, "unrepresentable dyadic");

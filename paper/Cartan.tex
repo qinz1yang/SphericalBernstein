@@ -109,7 +109,7 @@ Write $S^6_+\subset\mathbb R^6_x\oplus\mathbb R_y$ for the unit hemisphere with 
 \[
 (x,y\omega/\sqrt d)/\sqrt{1+(d^{-1}-1)y^2},\qquad \omega\in S^{k-1}.
 \]
-The lift is stationary precisely when
+The lift has zero mean curvature, that is, it is stationary for compactly supported variations, precisely when
 \[
 F_d=H-\frac{1-d}{1-(1-d)b^2} B(E,E)-3\frac{b}{y}=0.
 \]
@@ -119,7 +119,7 @@ The same expression at $d=0$ gives Gaussian stationarity of the hypersurface $\s
 \begin{proof}
 \textit{Step~1.} Take the cone on $M$. Its Euclidean unit normal on a ray is $N$. At a point of its unit link the tangent projection of $e$ is $E+y(x,y)$. Its squared length is $1-b^2$. The second fundamental form of the cone vanishes on the radial direction and agrees with $B$ on link directions. Under $(x,y)\mapsto(x,y/\sqrt d)$ the cone tangent metric becomes the identity plus $(d^{-1}-1)$ times the tensor square of this projection. Its inverse subtracts the tensor square times $(1-d)/(1-(1-d)b^2)$. Multiplication of these two rank-one perturbations verifies the inverse formula.
 
-\textit{Step~2.} Rotate the new axial coordinate over $S^{k-1}$. The image cone has unit normal $(N_x,\sqrt d\,b\omega)/\lambda$, where $\lambda^2=1-(1-d)b^2$. Pairing second derivatives in the original cone directions with this normal divides the original second form by $\lambda$. Each of the $k-1$ unit angular directions has normal curvature $-db/(\lambda y)$. The two groups of tangent directions are orthogonal. Their total curvature trace at the unnormalized image of the unit link is $F_d/\lambda$. Dilation along a ray scales this trace inversely with radius. The radial curvature vanishes, so vanishing of the trace is equivalent to stationarity of the spherical link.
+\textit{Step~2.} Rotate the new axial coordinate over $S^{k-1}$. The image cone has unit normal $(N_x,\sqrt d\,b\omega)/\lambda$, where $\lambda^2=1-(1-d)b^2$. Pairing second derivatives in the original cone directions with this normal divides the original second form by $\lambda$. Each of the $k-1$ unit angular directions has normal curvature $-db/(\lambda y)$. The two groups of tangent directions are orthogonal. Their total curvature trace at the unnormalized image of the unit link is $F_d/\lambda$. Dilation along a ray scales this trace inversely with radius. The radial curvature vanishes, so vanishing of the trace is equivalent to vanishing of the mean curvature of the spherical link.
 
 \textit{Step~3.} For $y>0$ write $v=\sqrt3\,x/y$ and use $v$ as coordinates in the affine section of the cone. The area density of this section relative to $dA_M$ is $3^{5/2}y^{-6}\sqrt{1-b^2}$. Indeed, in coordinates $(v/\sqrt3,1)$ the horizontal section at height one has area element $dA_{v/\sqrt3}$. The component of the cone generator $(v/\sqrt3,1)$ perpendicular to this section in the cone has length $1/\sqrt{1-b^2}$. Integrating along the rays up to height $y$ gives cone volume $y^6 dA_{v/\sqrt3}/(6\sqrt{1-b^2})$ per section element. Integrating instead to unit radius gives $dA_M/6$.
 
@@ -533,7 +533,7 @@ Let $P$ be a polynomial of degree at most $m$ with values in a real Hilbert spac
 The parameter sampling proposition also controls an integral with a varying density.
 
 \begin{corollary}
-Let a squared forcing integral be $I(x)=\int |U(x,y)|^2 J(x,y)\,d\nu(y)$ on a fixed measure space, for $-1\le x\le1$. Suppose every point of $[0,\pi]$ lies within $h$ of a sample angle $\theta_j\in[0,\pi]$. Suppose $0\le J(x,y)\le B(y)^2$ throughout, and $B(y)^2\le b^2J(x_j,y)$ at each sample $x_j=\cos\theta_j$. Suppose $B U$ has a polynomial approximation of degree $m$ in $x$ with $mh<\pi/2$ and uniform $L^2(\nu)$ error at most $e$. Then
+Let a squared forcing integral be $I(x)=\int |U(x,y)|^2 J(x,y)\,d\nu(y)$ on a fixed measure space, for $-1\le x\le1$. Suppose every point of $[0,\pi]$ lies within $h$ of a sample angle $\theta_j\in[0,\pi]$. Suppose $0\le J(x,y)\le B(y)^2$ throughout, and $B(y)^2\le b^2J(x_j,y)$ at each sample $x_j=\cos\theta_j$, for some $b>0$. Suppose $B U$ has a polynomial approximation of degree $m$ in $x$ with $mh<\pi/2$ and uniform $L^2(\nu)$ error at most $e$. Then
 \[
 \sup_x\sqrt{I(x)}\le b\sec(mh)\max_j\sqrt{I(x_j)}+[1+\sec(mh)]e.
 \]

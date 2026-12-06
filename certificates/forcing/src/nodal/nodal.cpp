@@ -83,7 +83,11 @@ int main(int argc,char** argv) try {
     int node;
     mpq_class low,high;
     std::string profile;
-    while(std::cin>>node>>low>>high>>profile){
+    std::string input;
+    while(std::getline(std::cin,input)){
+        std::istringstream record(input);
+        std::string surplus;
+        if(!(record>>node>>low>>high>>profile) || record>>surplus) throw std::runtime_error("Malformed node input");
         disk::Source source(profile.c_str());
         if(source.restricted_span!=span || low<0 || high>1 || high<low) throw std::runtime_error("Invalid input domain");
         disk::Span patch(source,span);
@@ -91,7 +95,7 @@ int main(int argc,char** argv) try {
         Cache radial;
         std::ifstream partition(argv[3]);
         std::string line;
-        if(!std::getline(partition,line)) throw std::runtime_error("Missing partition");
+        if(!std::getline(partition,line) || line!="dyadic start cells") throw std::runtime_error("Missing partition");
         std::cout<<"node "<<node<<'\n';
         while(std::getline(partition,line)){
             std::istringstream fields(line);
@@ -102,6 +106,5 @@ int main(int argc,char** argv) try {
         }
         std::cout<<std::flush;
     }
-    if(!std::cin.eof()) throw std::runtime_error("Malformed node input");
 } catch(const Unresolved&){std::cerr<<"Spatial refinement exhausted\n";return 2;}
 catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

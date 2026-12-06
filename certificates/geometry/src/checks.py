@@ -14,6 +14,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def natural(token):
+    require(re.fullmatch(r'[0-9]+', token) is not None, f'expected a decimal natural number, got {token!r}')
+    return int(token)
+
+
 def dyadic(token):
     match = re.fullmatch(r'(-?)0x([0-9a-f]+)(?:\.([0-9a-f]+))?p([+-]?[0-9]+)', token)
     require(match, f'not a hexadecimal dyadic: {token}')
@@ -102,7 +107,7 @@ def check_case(case, directory, manifest):
     elif case.startswith('speed-'):
         fields = (directory/'conversion.cert').read_text().split()
         bounds = geometry_bounds(case)
-        require(len(fields) == 15 and tuple(map(int,fields[:3])) == bounds and int(fields[3]) > 0, 'conversion record identity/cover')
+        require(len(fields) == 15 and tuple(map(natural,fields[:3])) == bounds and natural(fields[3]) > 0, 'conversion record identity/cover')
         limits = (2,16,8,2,16,8,25,Q(161 if bounds == (3,3,7) else 164,256),4,10,64)
         labels = ('A','gradA','A-foot','C0','gradC0','C0-foot','shapeSquared','speedSquared','slopeSquared','lengthMass','lengthSquared')
         for index, (name, value, limit) in enumerate(zip(labels,map(dyadic,fields[4:]),limits)):
@@ -112,12 +117,12 @@ def check_case(case, directory, manifest):
         bounds = geometry_bounds(case)
         require(len(lines) == 33, '32 radial rows required')
         witness = lines[0].split()
-        require(len(witness) == 6 and witness[0] == 'witness' and tuple(map(int,witness[1:4])) == bounds, 'witness identity')
+        require(len(witness) == 6 and witness[0] == 'witness' and tuple(map(natural,witness[1:4])) == bounds, 'witness identity')
         gate('heightWitness', Q(3,4) < dyadic(witness[4]) <= dyadic(witness[5]) < 1)
         maxima = [Q(0)]*6
         for number, line in enumerate(lines[1:]):
             fields = line.split()
-            require(len(fields) == 12 and fields[0] == 'row' and tuple(map(int,fields[1:5])) == (*bounds,number) and int(fields[5]) > 0, 'tube row identity/cover')
+            require(len(fields) == 12 and fields[0] == 'row' and tuple(map(natural,fields[1:5])) == (*bounds,number) and natural(fields[5]) > 0, 'tube row identity/cover')
             values = list(map(dyadic,fields[6:]))
             require(min(values) >= 0, 'negative norm upper bound')
             maxima = list(map(max,maxima,values))

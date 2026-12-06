@@ -69,7 +69,7 @@ define the data of the theorem, and that each program checks the condition state
 | 9 | `endBarriers moving` | for `d ∈ [0,1/4] ∪ {3/7,1/3,3/11}`, `0 < z < π/6`, and amplitude `\|a\| ≤ 2⁻²⁰`: minus the amplitude derivative of the contact trace exceeds 1, for `φ = 1 − 4q²` when `q ≤ 3/8` and `φ = 1 + 5 sin 3z − sin² 3z` when `q ≥ 11` | the margins on a cover | [`geometry`](../certificates/geometry) |
 | 10 | `inverseBranch ∧ branchNorm`, at every parameter of every spectral case | `inverseBranch`, for `z ∈ [0,π/6]`: `(1 − r)·axialScale²` equals 1 at `r = 0` and 0 at `r = 1`, with radial derivative at most `−1/1024` on `[0,1]`; `branchNorm`, for real `log q` and `0 < z < π/6`: length², `jac·√(1+speed²)` in `[1/256, 256]`, `1+speed²` and drift² at most 256, absolute row sums of the amplified minus form (shift `−1/256`) below 4096 | the descent bound; the bounds | [`spectral`](../certificates/spectral) |
 | 11 | `tailTests`, at every parameter of every spectral case | for `q ≤ cut` and for `q ≥ 16`: positive definite reduced block of the minus form and completed-square cost at most the stated bound | the tests | [`spectral`](../certificates/spectral) |
-| 12 | `movingMatrices`, at every parameter of every spectral case | for some nonnegative reference and some flux: valid face lower bounds with positive local Schur pivots and a lower inertia comparison with at most 2 negative directions for the minus form (shift `−1/256`); a lower inertia comparison with at most 14278 negative directions for the negated nodal trial matrix of the plus field (shift `+1/256`) | the pivot signs of two direct comparisons, which witness the existential comparisons | [`spectral`](../certificates/spectral) |
+| 12 | `movingMatrices`, at every parameter of every spectral case | for some nonnegative reference and some flux: valid face lower bounds with positive local Schur pivots and a nonsingular congruence `Pᵀ A P ⪰ diag(−I, I)` with 2 entries `−1` for the minus form (shift `−1/256`); the same with 14278 entries `−1` for the negated nodal trial matrix of the plus field (shift `+1/256`), which therefore has two strictly positive directions | the pivot signs of two direct comparisons, which witness the existential comparisons | [`spectral`](../certificates/spectral) |
 | 13 | `SmallChecks 4 four` | the seven predicates `baseBounds`, `baseChord`, `physicalBounds`, `physicalMass`, `physicalTable`, `physicalLower`, `physicalTrials` for the center of `k = 4` | the stages `base`, `center`, `forcing`, `containment`, `index` | [`examples/verify`](../examples/verify) |
 | 14 | `SmallChecks 6 six` | the same for the center of `k = 6` | the same | [`examples/verify`](../examples/verify) |
 
@@ -93,7 +93,8 @@ The files in `Cartan/Lib/ScalarElliptic/Moser/` are adapted from DeGiorgi (Scott
 https://github.com/scottnarmstrong/DeGiorgi, commit `4c1b307`, Apache-2.0); in `Cartan/Lib/InteriorSobolev/`,
 `External/DeGiorgi/WeakFormulation/WeakDivergence.lean` is also adapted from DeGiorgi, and seven other
 files are partly adapted from it. Files adapted from code by Zhengyang Zhang (Apache-2.0) and
-from DeGiorgi say so in their first lines.
+from DeGiorgi say so in their first lines, which also record the changes; the change log `MODIFICATIONS.md`
+mentioned in `Cartan/Lib/ScalarElliptic/Moser/BallExtension.lean` is not part of this repository.
 
 ## Build
 

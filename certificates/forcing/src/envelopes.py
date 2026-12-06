@@ -6,7 +6,7 @@ from model import require
 
 
 def dyadic(token):
-    match = re.fullmatch(r'(-?)0x([0-9a-f]+)(?:\.([0-9a-f]+))?p([+-]?\d+)', token)
+    match = re.fullmatch(r'(-?)0x([0-9a-f]+)(?:\.([0-9a-f]+))?p([+-]?[0-9]+)', token)
     require(match is not None, 'expected finite hexadecimal dyadic')
     sign, whole, digits, exponent = match.groups()
     digits = digits or ''
@@ -58,6 +58,7 @@ def reduce_cover(kind, leaf_path, summary_path):
             low, high = map(dyadic, terms[:2])
             require(0 < low <= high, 'integralEnvelope.multiplierPositive')
             maxima[0] = max(maxima[0],high/low)
+            require(re.fullmatch(r'[0-9]+', terms[2]) is not None, 'numerator exponent')
             power = int(terms[2])
             require(0 <= power <= 300, 'numerator exponent')
             root = Fraction(1+isqrt(int(right*vhi*(1 << 192))), 1 << 96)
@@ -74,7 +75,8 @@ def reduce_cover(kind, leaf_path, summary_path):
     words = summary_path.read_text().split()
     require(words[:7] == ['0','1','4','visits',str(2*count-256),'leaves',str(count)], 'real domain or visit count')
     if kind == 'integral':
-        require(words[7::2] == ['upper','lower','ratio','divider_ratio','fiber_exp','squared_mass'], 'integral summary')
+        require(len(words) == 19 and words[7::2] == ['upper','lower','ratio','divider_ratio','fiber_exp','squared_mass'], 'integral summary')
+        require(all(re.fullmatch(r'-?(0x[0-9a-f]+(\.[0-9a-f]+)?p[+-]?[0-9]+|[0-9]+)', value) for value in words[8::2]), 'integral summary values')
         require(maxima[0] <= dyadic(words[12]) <= 12, 'integralEnvelope.multiplierRatio')
         require(mass < Fraction(2**453,20), 'integralEnvelope.squaredIntegral')
         return ['integralEnvelope.positiveChart', 'integralEnvelope.multiplierPositive', 'integralEnvelope.multiplierRatio', 'integralEnvelope.squaredIntegral']
