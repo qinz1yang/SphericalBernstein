@@ -96,10 +96,12 @@ int main(int argc,char** argv) try {
         while(std::getline(partition,line)){
             std::istringstream fields(line);
             int rd,ad; long ri,ai;
-            if(!(fields>>rd>>ri>>ad>>ai)) throw std::runtime_error("Invalid cell");
+            std::string extra;
+            if(!(fields>>rd>>ri>>ad>>ai) || fields>>extra) throw std::runtime_error("Invalid cell");
             cell(patch,parameter,rd,ri,ad,ai,exponent,angular,radial);
         }
         std::cout<<std::flush;
     }
+    if(!std::cin.eof()) throw std::runtime_error("Malformed node input");
 } catch(const Unresolved&){std::cerr<<"Spatial refinement exhausted\n";return 2;}
 catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

@@ -97,7 +97,12 @@ inline Box sine_range(Box angle) {
         const Box point(endpoint, endpoint);
         return point * sinc(point);
     };
-    return hull(scalar(angle.lo), scalar(angle.hi));
+    // sinc bounds the angle by sqrt(3) < pi, so the only interior extrema are at +-pi/2.
+    Box result = hull(scalar(angle.lo), scalar(angle.hi));
+    const Box half_pi = pi_bound() / Box(2);
+    if (angle.hi >= half_pi.lo) result.hi = Box(1).hi;
+    if (angle.lo <= (-half_pi).hi) result.lo = Box(-1).lo;
+    return result;
 }
 
 inline Box log_weight_ratio(Box d, Box inverse_q_sq) {

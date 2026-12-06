@@ -20,7 +20,7 @@ bash verify/verify.sh --sphere 11 --jobs 16              # all five stages for S
 bash verify/verify.sh --jobs 16 --stage forcing          # one stage
 bash verify/verify.sh --stage containment --cell 255 63  # one cell of a spatial stage
 bash verify/verify.sh --stage base --pair-strip 0        # one of the sixteen pair strips
-bash verify/verify.sh --jobs 4 --smoke                   # one base and one center cell, two forcing and two containment cells; compiles the index evaluators
+bash verify/verify.sh --jobs 4 --smoke                   # one base and one center cell, two forcing and two containment cells; compiles the index evaluators but runs no index test
 ```
 
 The driver first checks the SHA-256 sums in `MANIFEST.sha256` (sources, reference certificates and `../data/SN/SHA256SUMS`) and in `../data/SN/SHA256SUMS` (the data). In a full run it compares the chamber and pair records, the aggregate center summary, the potential cover and the index records with the certificates in `reference/SN/` line by line, and checks the gates of the forcing and containment stages. Any failure stops it with a nonzero exit status; a successful run ends with `All selected checks passed`.

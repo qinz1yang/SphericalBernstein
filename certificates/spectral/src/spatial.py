@@ -1,9 +1,12 @@
+import re
 from fractions import Fraction as Q
 def dyadic(text):
-    assert '0x' in text and 'p' in text
-    mantissa, exponent = text.split('p')
-    integer, _, fraction = mantissa.partition('.')
-    return Q(int(integer + fraction, 16)) * Q(2)**(int(exponent) - 4*len(fraction))
+    match = re.fullmatch(r'(-?)0x([0-9a-f]+)(?:\.([0-9a-f]+))?p([+-]?\d+)', text)
+    if match is None:
+        raise ValueError(f'expected a finite hexadecimal dyadic, got {text!r}')
+    sign, whole, digits, exponent = match.groups()
+    digits = digits or ''
+    return (-1 if sign else 1) * Q(int(whole + digits, 16)) * Q(2)**(int(exponent) - 4*len(digits))
 
 
 def check_spectral_branch(fields, bounds):

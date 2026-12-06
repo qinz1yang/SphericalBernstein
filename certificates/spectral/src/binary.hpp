@@ -16,6 +16,11 @@ struct Binary {
     explicit Binary(const Interval& value) :
         lo(std::nextafter(std::ldexp(value.lo.get_d(),-int(Interval::bits)),-INFINITY)),
         hi(std::nextafter(std::ldexp(value.hi.get_d(),-int(Interval::bits)),INFINITY)) {
+        // get_d truncates toward zero and is finite only below 2^1024; one outward step then encloses each
+        // endpoint, since a nonzero endpoint scaled by 2^-bits is a normal double.
+        if (Interval::bits>1000) throw std::logic_error("Binary conversion needs Interval::bits <= 1000");
+        if (mpz_sizeinbase(value.lo.get_mpz_t(),2)>1024 || mpz_sizeinbase(value.hi.get_mpz_t(),2)>1024 ||
+            !std::isfinite(lo) || !std::isfinite(hi)) throw Unresolved{};
         if (value.lo==0) lo=0;
         if (value.hi==0) hi=0;
     }

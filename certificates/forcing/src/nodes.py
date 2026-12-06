@@ -132,7 +132,9 @@ def read_batch(path, family, span, first):
             fields = tuple(map(int,row.split()))
             require(energies and len(fields) == 13 and min(fields) >= 0, 'bad nodal leaf')
             rd,ri,ad,ai,degree,energy,grad,norm2,_,_,_,sample,tail = fields
-            require(rd <= 40 and ad <= 40 and ri < 1 << rd and ai < 1 << ad and degree <= 192, 'cell bounds')
+            require(rd <= 40 and ad <= 40 and ri < 1 << rd and ai < 1 << ad, 'cell bounds')
+            require(degree == 0 or (7 < degree <= 192 and (degree & (degree-1) == 0 or (degree % 3 == 0 and (degree//3) & (degree//3-1) == 0))),
+                    'quadrature order must be 0 or a supported order 7<n<=192')
             rectangles.append((rd,ri,ad,ai))
             energies[-1] += energy
             count += 1
