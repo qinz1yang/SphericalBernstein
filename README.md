@@ -32,7 +32,7 @@ The programs in `certificates/` recompute every record from the input data and c
 
 ## Acknowledgements
 
-We thank the [humanfia](https://humanfia.ai) team at NVIDIA for their support of this work and for generously providing the computing cluster on which the computations were carried out.
+We thank the [humanfia](https://humanfia.ai) team at NVIDIA for their support of this work, for generously providing the computing cluster on which the computations were carried out, and for the Lean option tree method of their Humanize Prover, which the formalization follows.
 
 ## References
 
