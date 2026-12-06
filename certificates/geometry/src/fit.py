@@ -2,9 +2,17 @@ import csv
 import math
 import multiprocessing
 import os
+import re
 import sys
 from fractions import Fraction as Q
 from pathlib import Path
+
+
+def integer(token):
+    pattern = rb'-?[0-9]+' if isinstance(token, bytes) else r'-?[0-9]+'
+    if re.fullmatch(pattern, token) is None:
+        raise ValueError(f'expected a decimal integer, got {token!r}')
+    return int(token)
 
 
 def inverse(sites):
@@ -29,10 +37,17 @@ def inverse(sites):
     return rows
 
 
+def pair(line):
+    fields = line.split()
+    if len(fields) != 2:
+        raise ValueError('expected mantissa and exponent')
+    return tuple(map(integer, fields))
+
+
 def maxima(band):
     count = 525 - min(3*band, 14)
     start = sum(525 - min(3*j, 14) for j in range(band))
-    values = [[tuple(map(int, line.split())) for line in lines[start:start+count]] for lines in profiles]
+    values = [[pair(line) for line in lines[start:start+count]] for lines in profiles]
     exponent = min(e for row in values for _, e in row)
     columns = list(zip(*[[m << (e-exponent) for m,e in row] for row in values]))
     return [Q(max(abs(sum(a*b for a,b in zip(weights, column))) for column in columns), den) * Q(2)**exponent for weights,den in modes]
@@ -40,8 +55,8 @@ def maxima(band):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1]); records = list(csv.DictReader((root/'ordinates.tsv').open(), delimiter='\t'))
-    sites = [int(row['mantissa'])*Q(2)**int(row['exponent']) for row in records]
-    if [int(row['index']) for row in records] != list(range(31)) or sorted(set(sites)) != sites or (sites[0], sites[-1]) != (0,1):
+    sites = [integer(row['mantissa'])*Q(2)**integer(row['exponent']) for row in records]
+    if [row['index'] for row in records] != [str(pos) for pos in range(31)] or sorted(set(sites)) != sites or (sites[0], sites[-1]) != (0,1):
         sys.exit('hSites FAIL')
     print('hSites PASS', flush=True)
     modes = inverse(sites); profiles = []

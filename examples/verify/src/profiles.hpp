@@ -105,7 +105,8 @@ private:
             throw std::runtime_error("Invalid model header: " + path);
         tau = read_dyadic(input);
         gate = read_dyadic(input);
-        if (tau.lo <= 0 || gate.lo <= 0) throw std::runtime_error("Invalid or unresolved model scale");
+        if (tau.hi <= 0 || gate.hi <= 0) throw std::runtime_error("Model scales must be positive: " + path);
+        if (tau.lo <= 0 || gate.lo <= 0) throw NotEstablished("Model scale below the working precision");
         height.resize(height_degree + 1);
         harmonic.assign(angular_degree + 1, std::vector<Interval>(radial_degree + 1));
         for (auto& coefficient : height) coefficient = read_dyadic(input);

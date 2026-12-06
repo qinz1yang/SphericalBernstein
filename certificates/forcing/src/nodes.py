@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from model import COUNTS, RECORDS, STRETCH, UNIT, cosine, grid, grid_hash, require
+from model import COUNTS, RECORDS, STRETCH, UNIT, cosine, grid, grid_hash, natural, require
 
 
 SCALE = 1 << 512
@@ -36,7 +36,9 @@ def rectangles_complete(rectangles):
 def prepare_partition():
     boxes = [[] for _ in range(512)]
     for row in Path('inputs/partition.tsv').read_text().splitlines():
-        span, rd, ri, ad, ai = map(int, row.split())
+        fields = row.split()
+        require(len(fields) == 5, 'partition row')
+        span, rd, ri, ad, ai = map(natural, fields)
         require(0 <= span < 512, 'bad native span')
         boxes[span].append((rd, ri, ad, ai))
     folder = Path('tmp/partition')

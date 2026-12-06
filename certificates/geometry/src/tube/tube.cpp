@@ -3,6 +3,7 @@
 #include <chrono>
 #include "interval-elementary.hpp"
 #include "binary.hpp"
+#include "decimal.hpp"
 bool witness_mode=false;
 Binary witness_height;
 #include "moving-chart.hpp"
@@ -44,7 +45,7 @@ struct Cover {
 int main(int argc,char** argv) try {
     using namespace energy_interval;
     if(argc!=6)return 2;
-    int low=std::stoi(argv[1]),high=std::stoi(argv[2]),den=std::stoi(argv[3]),start=std::stoi(argv[4]),end=std::stoi(argv[5]);
+    int low=decimal_natural(argv[1]),high=decimal_natural(argv[2]),den=decimal_natural(argv[3]),start=decimal_natural(argv[4]),end=decimal_natural(argv[5]);
     if(!((den==192 && low>=0 && low<64 && high==low+1) || (den==7 && low==3 && high==3)) || start<0 || start>end || end>32)return 2;
     rounding();
     fast_geometry::slab=hull(ratio(low,den),ratio(high,den));

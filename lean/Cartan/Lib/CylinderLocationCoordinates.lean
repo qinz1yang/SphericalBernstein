@@ -3,7 +3,7 @@ import Cartan.Lib.LevelCylinderGeometry
 /-!
 The cylinder coordinates `(time, angle, direction) ↦ location` on the round sphere:
 uniqueness of coordinates, the conformal metric along curves, and the lifted area density
-(Proposition 2 of the paper, coordinate part).
+(Proposition 2 of `exposition/Cartan.pdf`, coordinate part).
 -/
 
 noncomputable section

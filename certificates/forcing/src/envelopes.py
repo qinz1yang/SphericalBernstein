@@ -2,7 +2,7 @@ from fractions import Fraction
 from math import isqrt
 import re
 
-from model import require
+from model import natural, require
 
 
 def dyadic(token):
@@ -22,7 +22,7 @@ def leaves(path):
         def visit(left, right, low, high, depth):
             nonlocal current
             require(current and depth <= 32, 'incomplete envelope cover')
-            if tuple(map(int, current[:4])) == (left,right,low,high):
+            if tuple(map(natural, current[:4])) == (left,right,low,high):
                 yield tuple(Fraction(edge,unit) for edge in (left,right,low,high)), current[4:]
                 current = next(rows, '').split()
             elif depth % 2:
@@ -48,6 +48,7 @@ def reduce_cover(kind, leaf_path, summary_path):
     count = 0
     mass = Fraction(0)
     maxima = [Fraction(0)] * 4
+    highest, lowest, top_power = None, None, 0
     for edges, terms in leaves(leaf_path):
         left,right,bottom,top = edges
         vlo,vhi = angle(top),angle(bottom)
@@ -58,9 +59,11 @@ def reduce_cover(kind, leaf_path, summary_path):
             low, high = map(dyadic, terms[:2])
             require(0 < low <= high, 'integralEnvelope.multiplierPositive')
             maxima[0] = max(maxima[0],high/low)
-            require(re.fullmatch(r'[0-9]+', terms[2]) is not None, 'numerator exponent')
-            power = int(terms[2])
+            highest = high if highest is None else max(highest,high)
+            lowest = low if lowest is None else min(lowest,low)
+            power = natural(terms[2])
             require(0 <= power <= 300, 'numerator exponent')
+            top_power = max(top_power,power)
             root = Fraction(1+isqrt(int(right*vhi*(1 << 192))), 1 << 96)
             mass += 2*(right-left)*(vhi-vlo)*right**3*root*(1-left)*high**2*4**power
         else:
@@ -77,6 +80,8 @@ def reduce_cover(kind, leaf_path, summary_path):
     if kind == 'integral':
         require(len(words) == 19 and words[7::2] == ['upper','lower','ratio','divider_ratio','fiber_exp','squared_mass'], 'integral summary')
         require(all(re.fullmatch(r'-?(0x[0-9a-f]+(\.[0-9a-f]+)?p[+-]?[0-9]+|[0-9]+)', value) for value in words[8::2]), 'integral summary values')
+        require(dyadic(words[8]) == highest and dyadic(words[10]) == lowest, 'integral summary extrema')
+        require(top_power <= natural(words[16]) <= 300, 'integral summary exponent')
         require(maxima[0] <= dyadic(words[12]) <= 12, 'integralEnvelope.multiplierRatio')
         require(mass < Fraction(2**453,20), 'integralEnvelope.squaredIntegral')
         return ['integralEnvelope.positiveChart', 'integralEnvelope.multiplierPositive', 'integralEnvelope.multiplierRatio', 'integralEnvelope.squaredIntegral']

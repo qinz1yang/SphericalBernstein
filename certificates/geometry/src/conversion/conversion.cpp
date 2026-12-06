@@ -1,5 +1,6 @@
 #include <iostream>
 #include "moving-chart.hpp"
+#include "decimal.hpp"
 
 struct Cover {
     fast_geometry::Source& source;
@@ -34,7 +35,7 @@ struct Cover {
 int main(int argc, char** argv) try {
     using namespace energy_interval;
     if (argc != 4) return 2;
-    const long low = std::stol(argv[1]), high = std::stol(argv[2]), denominator = std::stol(argv[3]);
+    const long low = decimal_natural(argv[1]), high = decimal_natural(argv[2]), denominator = decimal_natural(argv[3]);
     if (low < 0 || low > high || high > denominator || denominator <= 0) return 2;
     rounding();
     fast_geometry::slab = hull(ratio(low, denominator), ratio(high, denominator));

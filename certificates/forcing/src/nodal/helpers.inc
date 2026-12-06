@@ -2,22 +2,10 @@ inline Box middle(Box value){mpz_class point=(value.lo+value.hi)>>1;return {poin
 inline Poly variable(Box box,int axis){
     Box center=middle(box);
     mpz_class half=(box-center).abs_upper();
-#ifdef MOMENT_DISK
-    mpz_class size=half;
-#elif defined(GRADED_DISK)
-    mpz_class size=(4*half+2)/3;
-#else
     mpz_class size=2*half;
-#endif
     if(size==0) throw Unresolved{};
     radii[0][axis]=Box(size,size);
-#ifdef MOMENT_DISK
-    for(int level=1;level<=4;++level)radii[level][axis]=radii[0][axis];
-#elif defined(GRADED_DISK)
-    for(int level=1;level<=4;++level)radii[level][axis]=15*radii[level-1][axis]/Box(16);
-#else
     for(int level=1;level<=4;++level)radii[level][axis]=7*radii[level-1][axis]/Box(8);
-#endif
     if(radii[4][axis].lo<half) throw Unresolved{};
     Poly out=center;
     set_linear(out,axis,size);

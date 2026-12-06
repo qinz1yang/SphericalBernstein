@@ -1,6 +1,6 @@
 # Lean formalization of the proof for every even k ≥ 4
 
-A Lean 4 formalization of [`paper/Cartan.pdf`](../paper/Cartan.pdf). For every even `k ≥ 4` the
+A Lean 4 formalization of the proof sketched in the exposition [`exposition/Cartan.pdf`](../exposition/Cartan.pdf). For every even `k ≥ 4` the
 round sphere `S^{k+5}` contains a smooth embedded minimal hypersphere, invariant under
 `SO(3) × O(k)`, that is not a great sphere. The theorem is conditional: it
 assumes fourteen statements about explicit data. Programs in this repository check the numerical
@@ -39,7 +39,7 @@ theorem Cartan.cartan_minimal_hyperspheres_final :
 `Sphere n` is the unit sphere of `EuclideanSpace ℝ (Fin (n+1))`. The predicates and data types of the
 statement are defined in [`Cartan/Defs.lean`](Cartan/Defs.lean).
 
-The proof has the three parts of the paper. The cases `k = 4, 6` use the centers `four` and `six`.
+The proof has the three parts of the exposition. The cases `k = 4, 6` use the centers `four` and `six`.
 The cases `k = 8, 10, 12` use the family `moving` at `d = 3/7, 1/3, 3/11`. Every even `k ≥ 14` has
 `d = 3/(k−1) ≤ 3/13 < 1/4` and uses the family on `[0, 1/4]`.
 
@@ -93,8 +93,9 @@ The files in `Cartan/Lib/ScalarElliptic/Moser/` are adapted from DeGiorgi (Scott
 https://github.com/scottnarmstrong/DeGiorgi, commit `4c1b307`, Apache-2.0); in `Cartan/Lib/InteriorSobolev/`,
 `External/DeGiorgi/WeakFormulation/WeakDivergence.lean` is also adapted from DeGiorgi, and seven other
 files are partly adapted from it. Files adapted from code by Zhengyang Zhang (Apache-2.0) and
-from DeGiorgi say so in their first lines, which also record the changes; the change log `MODIFICATIONS.md`
-mentioned in `Cartan/Lib/ScalarElliptic/Moser/BallExtension.lean` is not part of this repository.
+from DeGiorgi carry adaptation notices in their first lines; some of these notices also describe the
+changes. The change log `MODIFICATIONS.md` mentioned in `Cartan/Lib/ScalarElliptic/Moser/BallExtension.lean`
+is not part of this repository.
 
 ## Build
 

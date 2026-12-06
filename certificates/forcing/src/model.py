@@ -5,6 +5,7 @@ from hashlib import sha256
 import csv
 import json
 from math import isqrt
+import re
 from pathlib import Path
 from struct import pack
 
@@ -19,6 +20,17 @@ COUNTS = {'quarter': 129, 'physical': 4}
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def natural(token):
+    require(isinstance(token, str) and re.fullmatch(r'[0-9]+', token) is not None, f'expected a decimal natural number, got {token!r}')
+    return int(token)
+
+
+def integer(token):
+    pattern = rb'-?[0-9]+' if isinstance(token, bytes) else r'-?[0-9]+'
+    require(re.fullmatch(pattern, token) is not None, f'expected a decimal integer, got {token!r}')
+    return int(token)
 
 
 @cache
@@ -84,7 +96,7 @@ def transform(output):
     with (INPUTS / 'ordinates.tsv').open() as index:
         records = list(csv.DictReader(index, delimiter='\t'))
     require(len(records) == 31, 'requires 31 ordinate files')
-    nodes = [int(row['mantissa']) * Fraction(2) ** int(row['exponent']) for row in records]
+    nodes = [integer(row['mantissa']) * Fraction(2) ** integer(row['exponent']) for row in records]
     require(sorted(set(nodes)) == nodes and nodes[0] == 0 and nodes[-1] == 1, 'fit sites')
     weights = [[round(unit * weight) for weight in row] for row in inverse(nodes)]
     norms = [sum(map(abs, row)) for row in weights]
@@ -97,14 +109,18 @@ def transform(output):
             require(sha256(path.read_bytes()).hexdigest() == record['sha256'], 'ordinate digest')
             stream = stack.enter_context(path.open('rb'))
             require(next(stream).strip() == b'CARTAN_BAND_FULL_Q1 512 13 96', 'ordinate header')
-            mantissa, exponent = map(int, next(stream).split())
+            fields = next(stream).split()
+            require(len(fields) == 2, 'spline stretch')
+            mantissa, exponent = map(integer, fields)
             require(mantissa * Fraction(2) ** exponent == STRETCH, 'spline stretch')
             files.append(stream)
         for band in range(96):
             for _ in range(min(3 * band, 14), 525):
                 values = []
                 for stream in files:
-                    mantissa, exponent = map(int, next(stream).split())
+                    fields = next(stream).split()
+                    require(len(fields) == 2, 'ordinate row')
+                    mantissa, exponent = map(integer, fields)
                     shift = exponent + 192
                     values.append(mantissa << shift if shift >= 0 else mantissa >> -shift)
                 total = sum(map(abs, values))

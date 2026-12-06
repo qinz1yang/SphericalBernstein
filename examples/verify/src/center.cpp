@@ -1,4 +1,5 @@
 #include "correction.hpp"
+#include "decimal.hpp"
 
 #include <iostream>
 
@@ -91,21 +92,27 @@ struct Certificate {
     }
 };
 
-int main(int argc, char** argv) {
-    if (argc != 1 && argc != 5) return 2;
-    const int first = argc == 5 ? std::stoi(argv[1]) : 0;
-    const int stop = argc == 5 ? std::stoi(argv[2]) : 32;
-    const int left = argc == 5 ? std::stoi(argv[3]) : 0;
-    const int right = argc == 5 ? std::stoi(argv[4]) : 8;
-    if (first < 0 || first >= stop || stop > 32 || left < 0 || left >= right || right > 8) return 2;
+static int checked_main(int argc,char** argv) {
+    if (argc != 1 && argc != 5) throw std::runtime_error("Invalid arguments");
+    const int first = argc == 5 ? decimal_natural(argv[1]) : 0;
+    const int stop = argc == 5 ? decimal_natural(argv[2]) : 32;
+    const int left = argc == 5 ? decimal_natural(argv[3]) : 0;
+    const int right = argc == 5 ? decimal_natural(argv[4]) : 8;
+    if (first < 0 || first >= stop || stop > 32 || left < 0 || left >= right || right > 8) throw std::runtime_error("Invalid arguments");
     rounding();
     Certificate certificate;
-    if(!certificate.graph.spline.collar || certificate.graph.spline.tau.lo<=0 ||
-       certificate.graph.spline.gate.lo<=0) return 2;
     for(int row=first;row<stop;++row) for(int col=left;col<right;++col) certificate.visit(5,row,3,col);
     const auto displacement=static_cast<long>(std::ceil(std::ldexp(certificate.displacement_square,48)));
     const auto tilt=static_cast<long>(std::floor(std::ldexp(certificate.tilt_minimum,24)));
     std::cout<<"cover "<<certificate.leaves<<' '<<certificate.attempts<<' '<<certificate.deepest<<'\n'
              <<"displacement squared <= "<<displacement<<" / "<<(1L<<48)<<'\n'
              <<"tilt cosine >= "<<tilt<<" / "<<(1L<<24)<<'\n';
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

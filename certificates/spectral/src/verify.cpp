@@ -1,8 +1,12 @@
 #include "band.hpp"
 #include <charconv>
+#include "decimal.hpp"
 #include <cstdint>
 #include <cstring>
 #include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 namespace energy_verify {
 using Box = std::array<Binary, 6>;
@@ -243,9 +247,15 @@ Block negative_trial(std::istream& input, int steps, bool focal) {
 }
 
 int run(std::istream& input) {
-    std::string mode;
-    int rows, columns, steps;
-    if (!(input >> mode >> rows >> columns >> steps) || (mode != "lower" && mode != "trial")
+    std::string header, word;
+    if (!std::getline(input, header)) throw std::runtime_error("Invalid table header");
+    std::istringstream header_words(header);
+    std::vector<std::string> fields;
+    while (header_words >> word) fields.push_back(word);
+    if (fields.size() != 4) throw std::runtime_error("Invalid table header");
+    const std::string mode = fields[0];
+    const int rows = decimal_natural(fields[1]), columns = decimal_natural(fields[2]), steps = decimal_natural(fields[3]);
+    if ((mode != "lower" && mode != "trial")
         || rows < 2 || rows > 4096 || columns < 2 || columns > 256 || steps < 1 || steps > 128 || (steps & (steps - 1)))
         throw std::runtime_error("Invalid table header");
     const bool is_lower = mode == "lower";
@@ -285,16 +295,18 @@ int main(int argc, char** argv) {
         if (std::feclearexcept(FE_ALL_EXCEPT) != 0) throw std::runtime_error("Cannot clear floating point exceptions");
         if (argc == 1) {
             const int count = energy_verify::run(std::cin);
+            if (auto* record = case_record::output()) record->close();
             std::cout << "certified matrix index bound " << count << '\n';
         } else if (argc == 3 && std::string(argv[1]) == "--check-cell") {
-            const int steps = std::stoi(argv[2]);
+            const int steps = decimal_natural(argv[2]);
             if (steps < 1 || steps > 128 || (steps & (steps - 1))) throw std::runtime_error("Invalid subdivision count");
             energy_verify::lower(std::cin, steps, std::getenv("ENERGY_FOCAL_CELL") != nullptr);
             if (std::fetestexcept(FE_INVALID | FE_DIVBYZERO | FE_OVERFLOW)) throw std::runtime_error("Nonfinite cell arithmetic");
             std::string trailing;
             if (std::cin >> trailing) throw std::runtime_error("Trailing cell entries");
+            if (auto* record = case_record::output()) record->close();
             std::cout << "certified local mean pivot\n";
-        } else throw std::runtime_error("Usage: energy-verify [--check-cell SUBDIVISIONS]");
+        } else throw std::runtime_error("Usage: energy-verify [--check-cell SUBDIVISIONS] (pivots are recorded to RECORD_PATH when it is set)");
         return 0;
     } catch (const Unresolved&) {
         std::cerr << "Unresolved interval arithmetic\n";

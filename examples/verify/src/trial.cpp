@@ -1,4 +1,6 @@
 #include "axial.hpp"
+#include "decimal.hpp"
+#include <iomanip>
 #include "binary.hpp"
 #ifdef GRAPH_BOUNDS
 #include "graph_table.hpp"
@@ -19,17 +21,17 @@ struct AngleData {
     std::vector<BinaryJet> rows;
 };
 
-int main(int argc,char** argv) {
+static int checked_main(int argc,char** argv) {
     const bool energy=argc==5 && std::string(argv[3])=="energy";
-    if(argc!=3 && argc!=4 && !energy) return 2;
-    const int modes=energy || argc==3 ? 2 : 3, shift=energy ? std::stoi(std::getenv("CARTAN_MASS_SHIFT")) : (argc==3 ? -1 : std::stoi(argv[3]));
-    const int radial_depth=std::stoi(argv[1]), angular_depth=std::stoi(argv[2]);
-    if (radial_depth<4 || radial_depth>16 || angular_depth<1 || angular_depth>14) return 2;
+    if(argc!=3 && argc!=4 && !energy) throw std::runtime_error("Invalid arguments");
+    const int modes=energy || argc==3 ? 2 : 3, shift=energy ? decimal_int(environment_word("CARTAN_MASS_SHIFT"),-4096,4096) : (argc==3 ? -1 : decimal_int(argv[3],-4096,4096));
+    const int radial_depth=decimal_natural(argv[1]), angular_depth=decimal_natural(argv[2]);
+    if (radial_depth<4 || radial_depth>16 || angular_depth<1 || angular_depth>14) throw std::runtime_error("Invalid arguments");
     rounding();
     Binary potential_multiplier=1;
     if(energy) {
-        const int denominator=std::stoi(argv[4]);
-        if(denominator<2 || denominator>4096) return 2;
+        const int denominator=decimal_natural(argv[4]);
+        if(denominator<2 || denominator>4096) throw std::runtime_error("Invalid arguments");
         potential_multiplier=Binary(denominator-1)/(denominator+1);
     }
 #ifdef GRAPH_BOUNDS
@@ -101,6 +103,7 @@ int main(int argc,char** argv) {
             }
         }
     }
+    std::cout<<std::fixed<<std::setprecision(0);
     for(int index=0;index<modes*(modes+1)/2;++index) std::cout<<std::floor(result[index].lo)<<' '<<std::ceil(result[index].hi)<<'\n';
 #if AXIAL == 4
     std::cout<<"area upper "<<std::ceil((unnormalized_area*16/3*square(square(Binary(22)/7))).hi)<<" base horizontal lower in units of 1/1024 "<<std::floor(1024*minimum_horizontal)<<"\n";
@@ -108,10 +111,17 @@ int main(int argc,char** argv) {
     std::cout<<"area upper "<<std::ceil((unnormalized_area*8/3*square(square(Binary(22)/7))*(Binary(22)/7)).hi)<<" base horizontal lower in units of 1/1024 "<<std::floor(1024*minimum_horizontal)<<"\n";
 #endif
     const Binary determinant=result[0]*result[2]-square(result[1]);
-    if(!(result[0].hi<0 && determinant.lo>0)) return 1;
+    if(!(result[0].hi<0 && determinant.lo>0)) throw NotEstablished("Negative definiteness not established");
     if(modes==3) {
         auto last=determinant*result[5]+2*result[1]*result[3]*result[4]-result[0]*square(result[4])-result[2]*square(result[3]);
-        if(!(last.hi<0)) return 1;
+        if(!(last.hi<0)) throw NotEstablished("Negative definiteness not established");
     }
     return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

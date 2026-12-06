@@ -1,6 +1,7 @@
 import csv
 import math
 import os
+import re
 import subprocess
 import sys
 from fractions import Fraction
@@ -9,9 +10,16 @@ from pathlib import Path
 from cases import barrier_bounds, cases, geometry_bounds, records
 
 
+def integer(token):
+    pattern = rb'-?[0-9]+' if isinstance(token, bytes) else r'-?[0-9]+'
+    if re.fullmatch(pattern, token) is None:
+        raise ValueError(f'expected a decimal integer, got {token!r}')
+    return int(token)
+
+
 def write_weights(case, path):
     index = list(csv.DictReader(Path('tables/ordinates.tsv').read_text().splitlines(), delimiter='\t'))
-    sites = [int(row['mantissa'])*Fraction(2)**int(row['exponent']) for row in index]
+    sites = [integer(row['mantissa'])*Fraction(2)**integer(row['exponent']) for row in index]
     if len(sites) != 31 or sorted(set(sites)) != sites or (sites[0], sites[-1]) != (0, 1):
         raise ValueError('invalid interpolation sites')
     left, right = barrier_bounds(case)

@@ -1,4 +1,5 @@
 #include "axial.hpp"
+#include "decimal.hpp"
 #include "centered.hpp"
 #include <iostream>
 #include <map>
@@ -103,7 +104,7 @@ void calibrate(){
     const auto result=forms(Binary(1),Binary(1),height,shift);
     auto check=[](Binary value,Binary expected){
         const auto error=value-expected;
-        if(error.lo>0||error.hi<0||error.hi-error.lo>0x1p-35) throw std::runtime_error("Axial focal calibration failed");
+        if(error.lo>0||error.hi<0||(Binary(error.hi)-Binary(error.lo)).hi>0x1p-35) throw NotEstablished("Axial focal calibration failed");
     };
     check(result.metric_meridian,Binary(1)/2);
     check(result.metric_angle,Binary(1)/2);
@@ -114,13 +115,13 @@ void calibrate(){
     std::cout<<"chamber axial focal calibration passed\n";
 }
 
-int main(int argc,char** argv){
+static int checked_main(int argc,char** argv) {
     rounding();
     if(argc==2 && std::string(argv[1])=="calibrate"){calibrate();return 0;}
-    if(argc!=7) return 2;
-    const int section=std::stoi(argv[1]),speed=std::stoi(argv[2]),orbit=std::stoi(argv[3]);
-    const int begin=std::stoi(argv[4]),end=std::stoi(argv[5]),maxdepth=std::stoi(argv[6]);
-    if(section<=0||speed<=0||orbit<=0||begin<0||end>64||begin>=end||maxdepth>30||maxdepth<6) return 2;
+    if(argc!=7) throw std::runtime_error("Invalid arguments");
+    const int section=decimal_natural(argv[1]),speed=decimal_natural(argv[2]),orbit=decimal_natural(argv[3]);
+    const int begin=decimal_natural(argv[4]),end=decimal_natural(argv[5]),maxdepth=decimal_natural(argv[6]);
+    if(section<=0||speed<=0||orbit<=0||section>4096||speed>4096||orbit>4096||begin<0||end>64||begin>=end||maxdepth>30||maxdepth<6) throw std::runtime_error("Invalid arguments");
     const Model model(BASE_MODEL);
     Enclosures enclosures(model);
     long leaves=0,attempts=0;
@@ -144,4 +145,12 @@ int main(int argc,char** argv){
         cover(cover,6,index,0,0);
         std::cout << index << ' ' << leaves << ' ' << attempts << ' ' << deepest << std::endl;
     }
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

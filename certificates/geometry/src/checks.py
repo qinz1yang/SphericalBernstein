@@ -19,6 +19,16 @@ def natural(token):
     return int(token)
 
 
+def integer(token):
+    require(re.fullmatch(r'-?[0-9]+', token) is not None, f'expected a decimal integer, got {token!r}')
+    return int(token)
+
+
+def rational(token):
+    require(re.fullmatch(r'-?[0-9]+(/[0-9]*[1-9][0-9]*)?', token) is not None, f'expected a decimal rational, got {token!r}')
+    return Q(token)
+
+
 def dyadic(token):
     match = re.fullmatch(r'(-?)0x([0-9a-f]+)(?:\.([0-9a-f]+))?p([+-]?[0-9]+)', token)
     require(match, f'not a hexadecimal dyadic: {token}')
@@ -49,10 +59,10 @@ def output_manifest(path):
 
 def read_sites():
     rows = list(csv.DictReader(Path('tables/ordinates.tsv').read_text().splitlines(), delimiter='\t'))
-    require([int(row['index']) for row in rows] == list(range(31)), 'site indices')
+    require([natural(row['index']) for row in rows] == list(range(31)), 'site indices')
     names = ['tables/'+row['file'] for row in rows]
     require(names == [f'tables/ordinate-{pos:02d}.profile' for pos in range(31)], 'site profile order')
-    return [int(row['mantissa'])*Q(2)**int(row['exponent']) for row in rows], names
+    return [integer(row['mantissa'])*Q(2)**integer(row['exponent']) for row in rows], names
 
 
 def check_partition():
@@ -70,7 +80,9 @@ def check_partition():
 
 def check_weights(path, case):
     rows = path.read_text().splitlines()
-    left, right = map(Q, rows[0].split())
+    window = rows[0].split()
+    require(len(window) == 2, 'barrier window')
+    left, right = map(rational, window)
     require((left,right) == tuple(barrier_bounds(case)) and 0 <= left < right <= 1, 'barrier window')
     sites, names = read_sites()
     require(len(rows) == 32, 'weight matrix size')
@@ -82,7 +94,7 @@ def check_weights(path, case):
     for index, (row, name) in enumerate(zip(rows[1:], names)):
         label, *fields = row.split()
         require(label == name and len(fields) == 31, 'weight row identity')
-        weights = list(map(Q, fields))
+        weights = list(map(rational, fields))
         scale = math.lcm(*(value.denominator for value in weights))
         integers = [value.numerator*(scale//value.denominator) for value in weights]
         for pos, (vector, den) in enumerate(evaluations):
@@ -103,7 +115,7 @@ def check_case(case, directory, manifest):
         gate('hSites.endpoints', (sites[0],sites[-1]) == (0,1))
         rows = (directory/'fit.cert').read_text().splitlines()
         require(len(rows) == 3 and rows[0] == 'hSites PASS' and rows[1].startswith('angle sum ') and rows[2] == 'angleCeiling PASS', 'fit record schema')
-        gate('angleCeiling', 0 <= Q(rows[1][10:]) <= Q(501,1024))
+        gate('angleCeiling', 0 <= rational(rows[1][10:]) <= Q(501,1024))
     elif case.startswith('speed-'):
         fields = (directory/'conversion.cert').read_text().split()
         bounds = geometry_bounds(case)

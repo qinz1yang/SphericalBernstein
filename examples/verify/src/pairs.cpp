@@ -1,4 +1,5 @@
 #include "axial.hpp"
+#include "decimal.hpp"
 #include "centered.hpp"
 #include <iostream>
 #include <map>
@@ -151,7 +152,7 @@ struct Patch {
         const bool radial=depth%2==0;
         const Range axis=radial?radius:angle;
         const long middle=(axis.low+axis.high)/2;
-        if(middle==axis.low || middle==axis.high) throw std::runtime_error("Pair coordinate exhausted");
+        if(middle==axis.low || middle==axis.high) {std::cerr<<"Pair coordinate exhausted\n";throw Unresolved{};}
         const std::array<Range,2> halves={Range{axis.low,middle},Range{middle,axis.high}};
         for(int side=0;side<2;++side)children[side]=std::make_unique<Patch>(evaluator,radial?halves[side]:radius,radial?angle:halves[side],depth+1,&values);
     }
@@ -206,17 +207,21 @@ struct Cover {
     }
 };
 
-int main(int argc,char** argv){
+static int checked_main(int argc,char** argv) {
+    const bool calibration=argc==2 && std::string(argv[1])=="calibrate";
+    if(!calibration && argc!=3) throw std::runtime_error("Invalid arguments");
+    const int begin=calibration?0:decimal_natural(argv[1]),end=calibration?1:decimal_natural(argv[2]);
+    if(begin<0||end>16||begin>=end) throw std::runtime_error("Invalid arguments");
     rounding();
     const Model model(BASE_MODEL);
     Evaluator evaluator(model);
-    if(argc==2 && std::string(argv[1])=="calibrate"){
+    if(calibration){
         auto compare=[](const Vector& computed,const Vector& expected){
             for(size_t slot=0;slot<4;++slot){
                 const Binary error=computed[slot]-expected[slot];
-                if(error.lo>0||error.hi<0||error.hi-error.lo>0x1p-20){
+                if(error.lo>0||error.hi<0||(Binary(error.hi)-Binary(error.lo)).hi>0x1p-20){
                     std::cerr<<"Failing endpoint component "<<slot<<' '<<std::hexfloat<<error.lo<<' '<<error.hi<<'\n';
-                    throw std::runtime_error("Section endpoint calibration failed");
+                    throw NotEstablished("Section endpoint calibration failed");
                 }
             }
         };
@@ -225,7 +230,7 @@ int main(int argc,char** argv){
         compare(binding.normal,{0,0,0,1});
         Interval height;
         for(const Interval& coefficient:model.height) height=height+coefficient;
-        if(!(2*height.lo>(mpz_class(3)<<Interval::bits))) throw std::runtime_error("Endpoint height is not above 3/2");
+        if(!(2*height.lo>(mpz_class(3)<<Interval::bits))) throw NotEstablished("Endpoint height is not above 3/2");
         const Binary scale=1/root(1+square(Binary(height)));
         const Binary cosine=root(Binary(3))/2;
         for(int sign:{-1,1}){
@@ -237,9 +242,6 @@ int main(int argc,char** argv){
         std::cout<<"pair binding and signed focal calibrations passed\n";
         return 0;
     }
-    if(argc!=3) return 2;
-    const int begin=std::stoi(argv[1]),end=std::stoi(argv[2]);
-    if(begin<0||end>16||begin>=end) return 2;
     Patch target(evaluator,{0,unit},{-unit,unit},0);
     for(int strip=begin;strip<end;++strip){
         Patch anchor(evaluator,{strip*unit/16,(strip+1)*unit/16},{0,unit},4);
@@ -247,4 +249,12 @@ int main(int argc,char** argv){
         cover.visit(anchor,target);
         std::cout<<strip<<' '<<cover.far_count<<' '<<cover.near_count<<' '<<cover.endpoint_count<<' '<<cover.deepest<<std::endl;
     }
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

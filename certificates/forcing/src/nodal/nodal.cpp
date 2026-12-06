@@ -1,8 +1,12 @@
 #include "engine.inc"
 #include "fixed-interval.hpp"
+#include <algorithm>
+#include <cstdio>
 #include <map>
 #include <sstream>
+#include <string>
 #include <tuple>
+#include <vector>
 
 using Data = fixed_interval::Data;
 using Fixed = fixed_interval::Fixed;
@@ -77,17 +81,16 @@ int main(int argc,char** argv) try {
     Box::bits=512;
     setenv("FORCING_ENERGY","1",1);
     setenv("FAST_NODES","1",1);
-    int span=std::stoi(argv[1]),exponent=std::stoi(argv[2]);
-    if(span<0 || span>=512 || exponent<1 || exponent>350) throw std::runtime_error("Bad span or exponent");
+    int span=whole(argv[1],0,511),exponent=whole(argv[2],1,350);
     Cache angular;
-    int node;
-    mpq_class low,high;
-    std::string profile;
     std::string input;
     while(std::getline(std::cin,input)){
-        std::istringstream record(input);
-        std::string surplus;
-        if(!(record>>node>>low>>high>>profile) || record>>surplus) throw std::runtime_error("Malformed node input");
+        if(input.find('\0')!=std::string::npos) throw std::runtime_error("NUL byte in node input");
+        auto fields=words(input);
+        if(fields.size()!=4) throw std::runtime_error("Malformed node input");
+        long node=whole(fields[0],0,1L<<30);
+        mpq_class low=fraction(fields[1]),high=fraction(fields[2]);
+        const std::string& profile=fields[3];
         disk::Source source(profile.c_str());
         if(source.restricted_span!=span || low<0 || high>1 || high<low) throw std::runtime_error("Invalid input domain");
         disk::Span patch(source,span);
@@ -97,14 +100,19 @@ int main(int argc,char** argv) try {
         std::string line;
         if(!std::getline(partition,line) || line!="dyadic start cells") throw std::runtime_error("Missing partition");
         std::cout<<"node "<<node<<'\n';
+        long cells=0;
         while(std::getline(partition,line)){
-            std::istringstream fields(line);
-            int rd,ad; long ri,ai;
-            std::string extra;
-            if(!(fields>>rd>>ri>>ad>>ai) || fields>>extra) throw std::runtime_error("Invalid cell");
+            auto box=words(line);
+            if(box.size()!=4) throw std::runtime_error("Invalid cell");
+            int rd=whole(box[0],0,40),ad=whole(box[2],0,40);
+            long ri=whole(box[1],0,(1L<<rd)-1),ai=whole(box[3],0,(1L<<ad)-1);
             cell(patch,parameter,rd,ri,ad,ai,exponent,angular,radial);
+            ++cells;
         }
-        std::cout<<std::flush;
+        if(partition.bad()) throw std::runtime_error("Read error in partition");
+        if(cells==0) throw std::runtime_error("Empty partition");
+        if(!(std::cout<<std::flush)) throw std::runtime_error("Write error on standard output");
     }
+    if(std::cin.bad() || std::ferror(stdin)) throw std::runtime_error("Read error in node input");
 } catch(const Unresolved&){std::cerr<<"Spatial refinement exhausted\n";return 2;}
 catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

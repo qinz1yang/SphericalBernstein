@@ -23,10 +23,12 @@ The proof has three parts. For $k=4,6$ the centers are two separate spheres. For
 
 | | |
 |---|---|
-| [`paper/Cartan.pdf`](paper/Cartan.pdf) | the proof |
+| [`exposition/Cartan.pdf`](exposition/Cartan.pdf) | an exposition: a natural-language sketch of the proof for every even $k\ge4$ |
 | [`certificates/`](certificates) | the family's tables and the programs that check its finite inequalities, $k\ge8$ |
-| [`examples/`](examples) | the cases $k=4,6$: proofs for $S^9$ and $S^{11}$, their data and the program that checks them |
+| [`examples/`](examples) | the cases $k=4,6$: expositions for $S^9$ and $S^{11}$, their data and the program that checks them |
 | [`lean/`](lean) | a Lean 4 proof of the theorem, conditional on fourteen statements about the explicit data; the programs check the numerical bounds behind these statements, Lean does not ([`lean/README.md`](lean/README.md) lists them) |
+
+The three PDF files are expositions, natural-language sketches of the proof. Lean derives the theorem from fourteen statements about the explicit data, and the programs check the numerical bounds behind these statements; [`lean/README.md`](lean/README.md) says what each part covers.
 
 The programs in `certificates/` recompute every record from the input data and compare it with an expected SHA-256; the checker in `examples/verify/` compares its records with reference files line by line and checks the forcing and containment bounds. [`certificates/README.md`](certificates/README.md) and [`examples/verify/README.md`](examples/verify/README.md) give the commands and resources.
 

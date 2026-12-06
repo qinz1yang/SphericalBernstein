@@ -1,4 +1,6 @@
 #include "correction.hpp"
+#include "decimal.hpp"
+#include <iostream>
 #include "graph_table.hpp"
 #include "graph_quadratic.hpp"
 
@@ -51,7 +53,7 @@ struct Generator {
     }
     long certify(int rd,int ri,int ad,int ai,const Changes& target,int bias) {
         if(leaf(rd,ri,ad,ai,target)) return 1;
-        if(rd>=24 || ad>=22) throw std::runtime_error("cover depth exhausted");
+        if(rd>=24 || ad>=22) {std::cerr<<"Cover depth exhausted at "<<rd<<' '<<ri<<' '<<ad<<' '<<ai<<'\n';throw Unresolved{};}
         if(rd-8-bias<=ad-6) {
             auto left=certify(rd+1,2*ri,ad,ai,target,bias);
             return left+certify(rd+1,2*ri+1,ad,ai,target,bias);
@@ -60,14 +62,13 @@ struct Generator {
         return left+certify(rd,ri,ad+1,2*ai+1,target,bias);
     }
 };
-int main(int argc,char**argv) {
-    if(argc!=6) return 2;
-    rounding();Generator program;
-    int first=std::stoi(argv[2]),last=std::stoi(argv[3]);
-    if(first<0 || first>=last || last>Table::radial) return 2;
+static int checked_main(int argc,char** argv) {
+    if(argc!=6) throw std::runtime_error("Invalid arguments");
+    const int first=decimal_natural(argv[2]),last=decimal_natural(argv[3]),start=decimal_natural(argv[4]),end=decimal_natural(argv[5]);
+    if(first>=last || last>Table::radial || start>=end || end>Table::angular) throw std::runtime_error("Invalid arguments");
+    rounding();
     Table table(argv[1]);
-    int start=std::stoi(argv[4]),end=std::stoi(argv[5]);
-    if(start<0 || start>=end || end>Table::angular) return 2;
+    Generator program;
     for(int row=first;row<last;++row) {
         program.cached_rows.clear();
         for(int col=start;col<end;++col) {
@@ -81,4 +82,12 @@ int main(int argc,char**argv) {
             std::cout<<row<<' '<<col<<' '<<leaves<<std::endl;
         }
     }
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

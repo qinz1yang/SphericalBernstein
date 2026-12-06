@@ -68,13 +68,13 @@ inline int locate(const std::vector<Box>& knots, Box coordinate) {
     for (int slot = tensor_degree; slot + (tensor_degree+1) < int(knots.size()); ++slot) {
         if (knots[slot].hi < coordinate.lo && coordinate.hi < knots[slot + 1].lo) return slot - tensor_degree;
     }
-    throw std::runtime_error("Calibration site must be interior to an exact span");
+    throw NotEstablished("Calibration site must be interior to an exact span");
 }
 
 inline void compare(Box first, Box second) {
     Box difference = first - second;
     if (difference.lo > 0 || difference.hi < 0 || difference.abs_upper() >= Box(1).hi / (1L << 26))
-        throw std::runtime_error("Cartesian trace, derivative or stretch disagrees with the factored checker");
+        throw NotEstablished("Cartesian trace, derivative or stretch disagrees with the factored checker");
 }
 
 inline void check(const Inputs& input, Box half_beta, Box half_wall_gap) {

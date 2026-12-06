@@ -1,10 +1,9 @@
 #include "cert_disk.hpp"
 #include "native_mass.hpp"
+#include "decimal.hpp"
 #include <iostream>
+#include <string>
 #include <map>
-#ifdef MOMENT_DISK
-#include "real_range.hpp"
-#endif
 
 namespace disk {
 using Series=Poly;
@@ -15,22 +14,10 @@ inline Box middle(Box value){mpz_class point=(value.lo+value.hi)>>1;return {poin
 inline Poly variable(Box box,int axis){
     Box center=middle(box);
     mpz_class half=(box-center).abs_upper();
-#ifdef MOMENT_DISK
-    mpz_class size=half;
-#elif defined(GRADED_DISK)
-    mpz_class size=(4*half+2)/3;
-#else
     mpz_class size=2*half;
-#endif
     if(size==0) throw Unresolved{};
     radii[0][axis]=Box(size,size);
-#ifdef MOMENT_DISK
-    for(int level=1;level<=4;++level)radii[level][axis]=radii[0][axis];
-#elif defined(GRADED_DISK)
-    for(int level=1;level<=4;++level)radii[level][axis]=15*radii[level-1][axis]/Box(16);
-#else
     for(int level=1;level<=4;++level)radii[level][axis]=7*radii[level-1][axis]/Box(8);
-#endif
     if(radii[4][axis].lo<half) throw Unresolved{};
     Poly out=center;
     set_linear(out,axis,size);
@@ -84,47 +71,7 @@ inline Table direct_spline_coeff(const Inputs& input,int row,int col){
     }
     return result;
 }
-#ifdef GRADED_DISK
-inline Table transform(const std::vector<Box>& knots,int span){
-    Box center=(knots[span+tensor_degree]+knots[span+(tensor_degree+1)])/Box(2);
-    Table result{};
-    for(int slot=0;slot<=tensor_degree;++slot){
-        std::array<Box,(tensor_degree+1)> impulse{};
-        impulse[slot]=1;
-        long factorial=1;
-        for(int deriv=0;deriv<=tensor_degree;++deriv){
-            if(deriv)factorial*=deriv;
-            result[deriv][slot]=spline_line(knots,span,center,derivative_controls(knots,span,impulse,deriv),deriv)/Box(factorial);
-        }
-    }
-    return result;
-}
-inline Table spline_coeff(const Inputs& input,int row,int col){
-    static std::map<int,Table> column_transforms;
-    static std::array<std::vector<Box>,(tensor_degree+1)> radial_coeff;
-    static int cached_row=-1;
-    if(cached_row!=row){
-        Table radial=transform(input.rows,row);
-        for(auto& line:radial_coeff)line.assign(input.nc+tensor_degree,Box());
-        for(int dr=0;dr<=tensor_degree;++dr)for(int slot=0;slot<=tensor_degree;++slot){
-            int index=row+slot;
-            for(int column=0;column<input.nc+tensor_degree;++column){
-                const auto& control=input.spline[index<3?index:3+(index-3)*(input.nc+tensor_degree)+column];
-                radial_coeff[dr][column]=radial_coeff[dr][column]+radial[dr][slot]*control;
-            }
-        }
-        cached_row=row;
-    }
-    if(!column_transforms.count(col))column_transforms.emplace(col,transform(input.cols,col));
-    const Table& angle=column_transforms.at(col);
-    Table coeff{};
-    for(int dr=0;dr<=tensor_degree;++dr)for(int dc=0;dc<=tensor_degree;++dc)for(int slot=0;slot<=tensor_degree;++slot)
-        coeff[dr][dc]=coeff[dr][dc]+radial_coeff[dr][col+slot]*angle[dc][slot];
-    return coeff;
-}
-#else
 inline Table spline_coeff(const Inputs& input,int row,int col){return direct_spline_coeff(input,row,col);}
-#endif
 inline Box interp(Box left,Box right,Box local){return Box::intersect(left+(right-left)*local,Box::hull(left,right));}
 struct Cell {
     const Inputs& input;
@@ -140,16 +87,7 @@ struct Cell {
         Poly s=variable(sb,0),v=variable(vb,1);
         auto denom=[&](Box scale){return Poly(scale)+Poly(1-scale)*s;};
         const auto scaled_base=s/denom(input.base.tau);
-#ifdef GRADED_DISK
-        static std::map<std::pair<mpz_class,mpz_class>,std::vector<Poly>> row_cache;
-        static int saved_row=-1;
-        if(saved_row!=row){row_cache.clear();saved_row=row;}
-        auto key=std::make_pair(rr.lo,rr.hi);
-        if(!row_cache.count(key))row_cache.emplace(key,profiles(input,scaled_base));
-        const auto& polys=row_cache.at(key);
-#else
         auto polys=profiles(input,scaled_base);
-#endif
         Poly gate=s/denom(input.base.gate),cube=gate*sq(gate),gate_power=cube;
         Poly shift,seed,odd=1,gate_root=power(denom(input.base.gate),-1),seed_power=gate_root*sq(gate_root);
         Poly last=1,angle=1,angular=2*v-1;
@@ -195,31 +133,40 @@ struct Cell {
 };
 }
 int main(int argc,char** argv){try{
-#ifdef GRADED_DISK
-    disk::activate();
-#endif
     if(argc!=8 && argc!=9)throw std::runtime_error("Expected inclusive first/last row and column, rational trace target, depth, bits, optional gradient target");
-    int first=std::stoi(argv[1]),last=std::stoi(argv[2]),start=std::stoi(argv[3]),end=std::stoi(argv[4]),depth=std::stoi(argv[6]),bits=std::stoi(argv[7]);
+    mass_tolerance();
+    int first=decimal_natural(argv[1]),last=decimal_natural(argv[2]),start=decimal_natural(argv[3]),end=decimal_natural(argv[4]),depth=decimal_natural(argv[6]),bits=decimal_natural(argv[7]);
     if(bits<128||bits>4096||depth<0||depth>80)throw std::runtime_error("Invalid arithmetic parameters");
-    Box::bits=bits; Inputs input; Box target=Box::rational(mpq_class(argv[5]));
-    if(first<1||last<first||last>=input.nr||start<0||end<start||end>=input.nc||target.lo<=0)throw std::runtime_error("Invalid range");
+    const mpq_class exact_target=decimal_rational(argv[5]),exact_gradient=argc==9?decimal_rational(argv[8]):mpq_class(1);
+    if(first<1||last<first||end<start||last>=Inputs::max_spans||end>=Inputs::max_spans||exact_target<=0||exact_gradient<=0)throw std::runtime_error("Invalid range");
+    Box::bits=bits; Box target=Box::rational(exact_target), gradient_target;
+    if(argc==9)gradient_target=Box::rational(exact_gradient);
+    if(target.lo<=0||(argc==9&&gradient_target.lo<=0)) throw NotEstablished("Target below the working precision");
+    Inputs input;
+    if(last>=input.nr||end>=input.nc)throw std::runtime_error("Invalid range");
     std::vector<bool> selected(input.nr*input.nc,true);
     if(const char* path=std::getenv("SELECT_SPANS")){
         std::ifstream sites(path);
         if(!sites)throw std::runtime_error("Missing span selection");
         selected.assign(input.nr*input.nc,false);
-        int row,col;
-        while(sites>>row>>col){
+        std::string left,right;
+        while(sites>>left){
+            if(!(sites>>right))throw std::runtime_error("Malformed span selection");
+            int row=decimal_natural(left),col=decimal_natural(right);
             if(row<first||row>last||col<start||col>end||selected[row*input.nc+col])throw std::runtime_error("Invalid selected span");
             selected[row*input.nc+col]=true;
         }
-        if(!sites.eof())throw std::runtime_error("Malformed span selection");
+        if(sites.bad()||!sites.eof())throw std::runtime_error("Malformed span selection");
     }
+    int missed=0;
     for(int row=first;row<=last;++row)for(int col=start;col<=end;++col){
         if(!selected[row*input.nc+col])continue;
         disk::Cell cell{input,row,col};
-        if(argc==9){cell.gradient_target=Box::rational(mpq_class(argv[8]));if(cell.gradient_target.lo<=0)throw std::runtime_error("Invalid gradient target");}
-        try{cell.cover(Box::hull(0,1),Box::hull(0,1),target,0,depth);}catch(Unresolved&){std::cerr<<"Unresolved span "<<row<<' '<<col<<'\n';if(std::getenv("COLLECT_MISSES"))continue;return 2;}
+        if(argc==9)cell.gradient_target=gradient_target;
+        try{cell.cover(Box::hull(0,1),Box::hull(0,1),target,0,depth);}catch(Unresolved&){std::cerr<<"Unresolved span "<<row<<' '<<col<<'\n';++missed;if(std::getenv("COLLECT_MISSES"))continue;return 2;}
         std::cout<<"DISK "<<std::getenv("SPLINE_PATH")<<' '<<row<<' '<<col<<' '<<cell.leaves<<' '<<bits<<' '<<cell.upper<<' '<<cell.gradient<<' '<<cell.margin<<' '<<cell.stretch<<' '<<cell.radial<<' '<<cell.jacobian<<' '<<cell.metric<<' '<<cell.axial<<' '<<cell.speed_error<<' '<<cell.speed_gradient<<' '<<cell.area.lo<<' '<<cell.area.hi<<' '<<cell.energy.lo<<' '<<cell.energy.hi<<std::endl;
     }
-}catch(std::exception& error){std::cerr<<error.what()<<'\n';return 1;}}
+    std::cout.flush();
+    if(!std::cout)throw std::runtime_error("Write error on standard output");
+    return missed?2:0;
+}catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}catch(...){std::cerr<<"Unexpected exception\n";return 1;}}

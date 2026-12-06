@@ -1,4 +1,5 @@
 #include "axial.hpp"
+#include "decimal.hpp"
 #include "coefficients.hpp"
 #include <iostream>
 #include <map>
@@ -48,16 +49,16 @@ struct Cover {
             total.add(local);
             return;
         }
-        if (depth == 16) throw std::runtime_error("unresolved radial strip " + std::to_string(index));
+        if (depth == 16) {std::cerr << "Unresolved radial strip " << index << '\n'; throw Unresolved{};}
         strip(depth+1,2*index,total);
         strip(depth+1,2*index+1,total);
     }
 };
 
-int main(int argc, char** argv) {
-    if (argc != 3) return 2;
-    int first = std::stoi(argv[1]), last = std::stoi(argv[2]);
-    if (first < 0 || last > 64 || first >= last) return 2;
+static int checked_main(int argc,char** argv) {
+    if (argc != 3) throw std::runtime_error("Invalid arguments");
+    int first = decimal_natural(argv[1]), last = decimal_natural(argv[2]);
+    if (first < 0 || last > 64 || first >= last) throw std::runtime_error("Invalid arguments");
     Model model(BASE_MODEL);
     Cover cover{Profiles(model),{}};
     for (int index=first; index<last; ++index) {
@@ -67,4 +68,12 @@ int main(int argc, char** argv) {
         const Integer loss = Interval::floor_div(result.end*result.weighted+unit*result.stiffness-1,unit*result.stiffness);
         std::cout << index << ' ' << result.leaves << ' ' << loss << ' ' << Interval::floor_div(result.potential+unit-1,unit) << std::endl;
     }
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

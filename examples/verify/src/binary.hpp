@@ -69,7 +69,7 @@ struct Binary {
 
 [[noreturn]] inline void rounding_failure(const char* check) {
     std::fprintf(stderr,"binary64 downward rounding self-test failed: %s\n",check);
-    std::abort();
+    std::_Exit(3);
 }
 // Sets FE_DOWNWARD and tests it on the operations above. Each signed case has an exact
 // result strictly between two binary64 numbers where the downward and nearest results
@@ -109,7 +109,7 @@ inline bool positive(Binary value) {return value.lo>0;}
 inline void floor_potential(Binary& value) {value.lo=std::max(value.lo,double(AXIAL+4));}
 inline Binary intersect(Binary first,Binary second) {
     Binary result(std::max(first.lo,second.lo),std::min(first.hi,second.hi));
-    if(!(result.lo<=result.hi)) throw std::runtime_error("disjoint enclosures");
+    if(!(result.lo<=result.hi)) throw NotEstablished("Disjoint enclosures");
     return result;
 }
 inline BinaryJet convert(const Jet& input) {return {Binary(input[0]),Binary(input[1]),Binary(input[2])};}

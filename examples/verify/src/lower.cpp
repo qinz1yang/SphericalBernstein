@@ -1,4 +1,5 @@
 #include "axial.hpp"
+#include "decimal.hpp"
 #include "band.hpp"
 #include "centered.hpp"
 #ifdef GRAPH_BOUNDS
@@ -157,7 +158,7 @@ struct Assembly {
             center_cost=potential_mean.hi+Binary(epsilon);
             loss=loss+square(spread)*dual_max/(2*Binary(epsilon));
         }
-        if(loss.hi>=1) throw std::runtime_error("variance loss at "+std::to_string(row)+","+std::to_string(col));
+        if(loss.hi>=1) {std::cerr<<"Variance loss not below 1 at "<<row<<","<<col<<'\n';throw Unresolved{};}
         Small inverse{};
         for(int i=0;i<count;++i) {
             for(int j=0;j<i;++j) {
@@ -192,7 +193,7 @@ struct Assembly {
             sums[i]=sums[i]+inverse[i][j];
             center=center+inverse[i][j];
         }
-        if(center.lo<=0) throw std::runtime_error("cell center unresolved");
+        if(center.lo<=0) {std::cerr<<"Cell center not positive at "<<row<<","<<col<<'\n';throw Unresolved{};}
         const Binary volume=Binary(1)/(nx*ny)/(row==0 ? 5 : (row==nx-1 ? AXIAL : 1))/(col==ny-1 ? 2 : 1);
         for(int i=0;i<count;++i) for(int j=0;j<=i;++j)
             band.add(shapes[i].edge,shapes[j].edge,volume*(inverse[i][j]-sums[i]*sums[j]/center));
@@ -205,25 +206,27 @@ struct Assembly {
         return band.inertia();
     }
 };
-int main(int argc,char** argv) {
+static int checked_main(int argc,char** argv) {
     const bool energy=argc==6 && std::string(argv[4])=="energy";
-    if(argc!=4 && argc!=5 && !energy) return 2;
-    const int nx=std::stoi(argv[1]),ny=std::stoi(argv[2]),sub=std::stoi(argv[3]);
-    for(int size:{nx,ny,sub}) if(size<1 || (size&(size-1)) || size>4096) return 2;
-    if(nx<2 || ny<2) return 2;
+    if(argc!=4 && argc!=5 && !energy) throw std::runtime_error("Invalid arguments");
+    const int nx=decimal_natural(argv[1]),ny=decimal_natural(argv[2]),sub=decimal_natural(argv[3]);
+    for(int size:{nx,ny,sub}) if(size<1 || (size&(size-1)) || size>4096) throw std::runtime_error("Invalid arguments");
+    if(nx<2 || ny<2) throw std::runtime_error("Invalid arguments");
+    const int shift=energy ? decimal_int(environment_word("CARTAN_MASS_SHIFT"),-7,8) : (argc==5 ? decimal_int(argv[4],-7,8) : 1);
+    const int denominator=energy ? decimal_natural(argv[5]) : 0;
+    if(energy && (denominator<2 || denominator>4096)) throw std::runtime_error("Invalid arguments");
     rounding();
-    try {
-        int shift=energy ? std::stoi(std::getenv("CARTAN_MASS_SHIFT")) : (argc==5 ? std::stoi(argv[4]) : 1);
-        if(shift < -7 || shift>8) return 2;
-        Assembly assembly(nx,ny,sub,shift);
-        if(energy) {
-            const int denominator=std::stoi(argv[5]);
-            if(denominator<2 || denominator>4096) return 2;
-            assembly.potential_multiplier=Binary(denominator+1)/(denominator-1);
-        }
-        auto negatives=assembly.run();
-        std::cout<<"upper negative count "<<negatives<<'\n';
-        return negatives!=2;
-    } catch(const Unresolved&) {std::cerr<<"unresolved coefficient or elimination\n";return 2;}
-      catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 2;}
+    Assembly assembly(nx,ny,sub,shift);
+    if(energy) assembly.potential_multiplier=Binary(denominator+1)/(denominator-1);
+    const auto negatives=assembly.run();
+    std::cout<<"upper negative count "<<negatives<<'\n';
+    if(negatives!=2) throw NotEstablished("Upper negative count is not 2");
+    return 0;
+}
+int main(int argc,char** argv){
+    try{return checked_main(argc,argv);}
+    catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
+    catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
+    catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
+    catch(...){std::cerr<<"Unexpected exception\n";return 1;}
 }

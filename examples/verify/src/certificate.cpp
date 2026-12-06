@@ -2,11 +2,12 @@
 #include "native_mass.hpp"
 #include "cert_cartesian.hpp"
 #include "residual.hpp"
+#include "decimal.hpp"
 #include <iostream>
 
 Box unit_box(){return Box::hull(0,1);}
 Box midpoint(Box value){mpz_class point=(value.lo+value.hi)/2;return {point,point};}
-void demand(bool test){if(!test) throw std::runtime_error("Calibration failed");}
+void demand(bool test){if(!test) throw NotEstablished("Calibration failed");}
 void calibrate(){
     Box::bits=384;
     const auto grid=knots(96);
@@ -59,7 +60,7 @@ struct Run {
                 std::cerr<<"Point exceeds target at span ("<<row<<','<<col<<"), local numerators "
                          <<midpoint(radial_box).lo<<' '<<midpoint(angular_box).lo<<", trace and induced gradient lower numerators "
                          <<trace_lower<<' '<<center.induced_gradient.lo<<", denominator "<<Box(1).hi<<'\n';
-                throw std::runtime_error("Certified point obstruction");
+                throw NotEstablished("Certified point obstruction");
             }
             centered.enclose();auto full=evaluate(input,row,col,radial_box,angular_box,s,v);
             if(full.metric.lo>0 && full.margin.lo>0 && full.stretch.lo>0 && full.radial.lo>0 && full.jacobian.lo>0){
@@ -97,14 +98,19 @@ struct Run {
         std::cout<<label<<' '<<row<<' '<<col<<' '<<leaves<<' '<<attempts<<' '<<Box::bits<<' '<<trace<<' '<<gradient<<' '<<physical<<' '<<margin<<' '<<stretch<<' '<<radial<<' '<<jac<<' '<<metric<<' '<<axial<<' '<<area.lo<<' '<<area.hi<<' '<<energy.lo<<' '<<energy.hi<<std::endl;
     }
 };
+static int finished(){std::cout.flush();if(!std::cout){std::cerr<<"Write error on standard output\n";return 1;}return 0;}
 int main(int argc,char** argv){try{
-    if(argc==2 && std::string(argv[1])=="calibrate"){calibrate();return 0;}
+    mass_tolerance();
+    if(argc==2 && std::string(argv[1])=="calibrate"){calibrate();return finished();}
     if(argc==7 && std::string(argv[1])=="face"){
         std::string face=argv[2];
         if(face!="seam" && face!="focal" && face!="axial")throw std::runtime_error("Unknown face");
-        int first=std::stoi(argv[3]),last=std::stoi(argv[4]),depth=std::stoi(argv[6]);
+        int first=decimal_natural(argv[3]),last=decimal_natural(argv[4]),depth=decimal_natural(argv[6]);
+        const mpq_class exact_target=decimal_rational(argv[5]);
+        if(first>last || last>=Inputs::max_spans || depth>40 || exact_target<=0)throw std::runtime_error("Invalid face range");
+        Box target=Box::rational(exact_target);
+        if(target.lo<=0)throw NotEstablished("Target below the working precision");
         Inputs input;
-        Box target=Box::rational(mpq_class(argv[5]));
         if(first<0 || first>last || last>=(face=="axial"?input.nc:input.nr) || depth<0 || depth>40 || target.lo<=0)throw std::runtime_error("Invalid face range");
         for(int index=first;index<=last;++index){
             int row=face=="axial"?input.nr-1:index;
@@ -113,27 +119,34 @@ int main(int argc,char** argv){try{
             run.cell(face=="axial"?Box(1):unit_box(),face=="axial"?unit_box():Box(face=="seam"?0:1),0);
             run.print(face);
         }
-        return 0;
+        return finished();
     }
     if(argc==6 && std::string(argv[1])=="point"){Box::bits=384;
-        Inputs input;int row=std::stoi(argv[2]),col=std::stoi(argv[3]);
-        if(row<0||row>=input.nr||col<0||col>=input.nc)throw std::runtime_error("Invalid span");
-        Box rr=Box::rational(mpq_class(argv[4])),cc=Box::rational(mpq_class(argv[5])),s,v;
-        if(rr.lo<0||rr.hi>Box(1).hi||cc.lo<0||cc.hi>Box(1).hi)throw std::runtime_error("Invalid point");
+        int row=decimal_natural(argv[2]),col=decimal_natural(argv[3]);
+        Box rr=Box::rational(decimal_rational(argv[4])),cc=Box::rational(decimal_rational(argv[5])),s,v;
+        if(rr.lo<0||rr.hi>Box(1).hi||cc.lo<0||cc.hi>Box(1).hi||row>=Inputs::max_spans||col>=Inputs::max_spans)throw std::runtime_error("Invalid point");
+        Inputs input;
+        if(row>=input.nr||col>=input.nc)throw std::runtime_error("Invalid span");
         auto result=evaluate(input,row,col,rr,cc,s,v);
         for(auto value:{s,v,root(s*v)*result.factor,result.gradient,result.margin,result.stretch,result.radial,result.jacobian,result.metric,result.axial,result.induced_gradient})std::cout<<value.lo<<' '<<value.hi<<'\n';
-        return 0;
+        return finished();
     }
     if(argc!=8 && argc!=9)throw std::runtime_error("usage: verify first-row last-row first-col last-col target max-depth bits [induced-gradient-target]");
-    int first=std::stoi(argv[1]),last=std::stoi(argv[2]),start=std::stoi(argv[3]),end=std::stoi(argv[4]),depth=std::stoi(argv[6]),bits=std::stoi(argv[7]);
+    int first=decimal_natural(argv[1]),last=decimal_natural(argv[2]),start=decimal_natural(argv[3]),end=decimal_natural(argv[4]),depth=decimal_natural(argv[6]),bits=decimal_natural(argv[7]);
     if(bits<128||bits>1024)throw std::runtime_error("Invalid precision");
-    Box::bits=bits;Inputs input;
-    if(first<0||first>last||last>=input.nr||start<0||start>end||end>=input.nc||depth<0||depth>80)throw std::runtime_error("Invalid box range");
-    Box target=Box::rational(mpq_class(argv[5]));if(target.lo<=0) throw std::runtime_error("Invalid target");
+    if(first>last||start>end||last>=Inputs::max_spans||end>=Inputs::max_spans||depth>80)throw std::runtime_error("Invalid box range");
+    Box::bits=bits;
+    const mpq_class exact_target=decimal_rational(argv[5]),exact_gradient=argc==9?decimal_rational(argv[8]):mpq_class(1);
+    if(exact_target<=0||exact_gradient<=0) throw std::runtime_error("Targets must be positive");
+    Box target=Box::rational(exact_target);
     Box gradient_target;
-    if(argc==9){gradient_target=Box::rational(mpq_class(argv[8]));if(gradient_target.lo<=0)throw std::runtime_error("Invalid gradient target");}
+    if(argc==9)gradient_target=Box::rational(exact_gradient);
+    if(target.lo<=0||(argc==9&&gradient_target.lo<=0)) throw NotEstablished("Target below the working precision");
+    Inputs input;
+    if(last>=input.nr||end>=input.nc)throw std::runtime_error("Invalid box range");
     for(int row=first;row<=last;++row)for(int col=start;col<=end;++col){
         Run run{input,row,col,depth,target,gradient_target};run.cell(unit_box(),unit_box(),0);
         run.print("PASS");
     }
-}catch(Unresolved&){return 2;}catch(std::exception& err){std::cerr<<err.what()<<'\n';return 1;}}
+    return finished();
+}catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}catch(const NotEstablished& err){std::cerr<<err.what()<<'\n';return 2;}catch(const std::exception& err){std::cerr<<err.what()<<'\n';return 1;}catch(...){std::cerr<<"Unexpected exception\n";return 1;}}

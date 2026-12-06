@@ -48,6 +48,35 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def integer(token, low=-(10**18 - 1), high=10**18 - 1):
+    """The reader of src/decimal.hpp: an ASCII word [-]digits, leading zeros ignored, at most 18 significant digits."""
+    match = re.fullmatch(rb'(-?)0*([0-9]+)' if isinstance(token, bytes) else r'(-?)0*([0-9]+)', token)
+    require(match is not None and len(match[2]) <= 18, f'Expected a decimal integer, got {token!r}')
+    value = -int(match[2]) if match[1] else int(match[2])
+    require(low <= value <= high, f'Integer out of range: {token!r}')
+    return value
+
+
+def graph_table(path):
+    """The rows of a graph table under the grammar of src/graph_table.hpp: 256*64 lines separated by LF (a
+    final LF is optional), each with eighteen integers separated by ASCII whitespace, the row and column
+    first, then eight pairs low <= high within [-2^50, 2^50]."""
+    rows = Path(path).read_bytes().split(b'\n')
+    if rows[-1] == b'':
+        rows.pop()
+    require(len(rows) == 256 * 64, 'Graph table size')
+    table = []
+    for index, line in enumerate(rows):
+        fields = line.split()
+        require(len(fields) == 18, f'Invalid graph table row {index}')
+        values = [integer(field) for field in fields]
+        require((values[0], values[1]) == divmod(index, 64)
+                and all(-(1 << 50) <= low <= high <= 1 << 50 for low, high in zip(values[2::2], values[3::2])),
+                f'Invalid graph table row {index}')
+        table.append(values)
+    return table
+
+
 def checked_digests(folder, listing, allowed):
     declared = set()
     for line in (folder / listing).read_text().splitlines():
@@ -132,7 +161,7 @@ class Replay:
         (self.run_dir / 'data').mkdir(parents=True)
         for name in certificate()['data']:
             shutil.copyfile(data_folder() / name, self.run_dir / 'data' / name)
-        self.env = environment(TMPDIR=str(self.work), SPLINE_PATH=certificate()['model'], USE_COLLAR='1',
+        self.env = environment(TMPDIR=str(self.work), SPLINE_PATH=certificate()['model'],
                                MASS_TOL='1/5000000000000')
 
     def compile(self, name):
@@ -201,7 +230,7 @@ class Replay:
             potential = self.run('cover', 0, 64)
             self.reference('potential', potential)
             cap = certificate()['cap']
-            require(max(int(line.split()[3]) for line in potential) <= cap, 'Base potential gate')
+            require(max(integer(line.split()[3]) for line in potential) <= cap, 'Base potential gate')
             print(f'Base potential upper {cap}')
         elif smoke:
             self.reference('potential', self.run('cover', 0, 1), 0, 1)
@@ -220,6 +249,7 @@ class Replay:
                 fields = line.split()
                 prefix = ['DISK', model, str(row), str(col)] if row else ['PASS', '0', str(col)]
                 require(len(fields) == (20 if row else 19) and fields[:len(prefix)] == prefix
+                        and all(re.fullmatch(r'-?[0-9]+', field) for field in fields[len(prefix):])
                         and fields[5] == '384' and (row, col) not in seen,
                         f'Invalid trace record at {(row, col)}')
                 seen.add((row, col))
@@ -258,7 +288,9 @@ class Replay:
         for (row, left, right), lines in zip(cells, self.shards(commands)):
             require(len(lines) == right - left, f'Incomplete containment shard at {(row, left)}')
             for col, line in enumerate(lines, left):
-                actual_row, actual_col, terminal = map(int, line.split())
+                fields = line.split()
+                require(len(fields) == 3, f'Invalid containment record at {(row, col)}')
+                actual_row, actual_col, terminal = map(integer, fields)
                 require((actual_row, actual_col) == (row, col) and terminal > 0,
                         f'Invalid containment record at {(row, col)}')
                 leaves += terminal
@@ -266,7 +298,7 @@ class Replay:
         print(f'Graph containment {count} of {256 * 64} cells, {leaves} leaves')
         if cell is None and not smoke:
             require(count == 256 * 64, 'Incomplete graph table cover')
-            maximum = max(int(line.split()[5]) for line in (self.run_dir / TABLE).read_text().splitlines())
+            maximum = max(values[5] for values in graph_table(self.run_dir / TABLE))
             expected, bound = certificate()['increment']
             require(maximum == expected and maximum < bound * (1 << 20), 'Potential transfer gate')
             print(f'Potential increase upper {maximum} / {1 << 20}')

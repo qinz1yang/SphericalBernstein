@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "chart.hpp"
 
 namespace fast_geometry {
@@ -24,6 +25,15 @@ void visit(Source& source, double left,double right,double bottom,double top,boo
     else{visit(source,left,right,bottom,center,axial,depth+1,cut_ax,cut_bind);visit(source,left,right,center,top,axial,depth+1,cut_ax,cut_bind);}
 }
 }
+static mpq_class decimal_rational(const std::string& text){
+    const auto slash=text.find('/');
+    const std::string top=text.substr(0,slash),bottom=slash==std::string::npos?"1":text.substr(slash+1);
+    auto digits=[](const std::string& part){return !part.empty() && part.find_first_not_of("0123456789")==std::string::npos;};
+    if(!digits(top) || !digits(bottom) || bottom.find_first_not_of('0')==std::string::npos) throw std::runtime_error("Expected a positive decimal rational, got '"+text+"'");
+    mpq_class value(top+"/"+bottom,10);
+    value.canonicalize();
+    return value;
+}
 int main(int argc,char** argv){
     try {
         if(argc!=4)throw std::runtime_error("axial|binding axial_cut_squared binding_cut_squared");
@@ -33,8 +43,9 @@ int main(int argc,char** argv){
         const bool axial=std::string(argv[1])=="axial";
         if(!axial && std::string(argv[1])!="binding")return 2;
         std::cout<<std::hexfloat;
-        fast_geometry::visit(source,0,1,0,1,axial,0,Binary(::Box::rational(mpq_class(argv[2]))),Binary(::Box::rational(mpq_class(argv[3]))));
+        fast_geometry::visit(source,0,1,0,1,axial,0,Binary(::Box::rational(decimal_rational(argv[2]))),Binary(::Box::rational(decimal_rational(argv[3]))));
         if(std::fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW))throw std::runtime_error("nonfinite arithmetic");
         std::cout<<"complete\n";
+        if(!(std::cout<<std::flush))throw std::runtime_error("Write error on standard output");
     }catch(const std::exception& err){std::cerr<<err.what()<<'\n';return 1;}
 }

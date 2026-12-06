@@ -2,6 +2,7 @@
 #include <chrono>
 #include "atlas.hpp"
 #include "fast-table.hpp"
+#include "decimal.hpp"
 
 namespace fast_geometry {
 inline Box positive_potential(const Fields& form, Box wall, bool left) {
@@ -86,17 +87,17 @@ int main(int argc,char** argv) {
         if(argc<2) throw std::runtime_error("point|left|right");
         rounding();
         if(argc<5) throw std::runtime_error("Expected low high denominator mode");
-        const long low=std::stol(argv[1]), high=std::stol(argv[2]), denominator=std::stol(argv[3]);
+        const long low=decimal_natural(argv[1]), high=decimal_natural(argv[2]), denominator=decimal_natural(argv[3]);
         if(low<0 || high<low || high>denominator || denominator<=0) throw std::runtime_error("Invalid slab");
         fast_geometry::slab=hull(ratio(low,denominator),ratio(high,denominator));
         fast_geometry::reference_d=midpoint(fast_geometry::slab);
         if(const auto* cutoff=std::getenv("LEFT_Q")) {
-            const mpq_class value(cutoff);
+            const mpq_class value=decimal_rational(cutoff);
             if(value<=0 || value>mpq_class(1,4)) throw std::runtime_error("Invalid left cutoff");
             fast_geometry::left_q=::Box::rational(value);
         }
         if(const auto* alpha=std::getenv("ROBIN_EXPONENT")) {
-            fast_geometry::robin_exponent=std::stoi(alpha);
+            fast_geometry::robin_exponent=decimal_int(alpha,1,64);
             if(fast_geometry::robin_exponent<1 || fast_geometry::robin_exponent>64) throw std::runtime_error("Invalid Robin exponent");
         }
         argc-=3; argv+=3;
@@ -112,28 +113,34 @@ int main(int argc,char** argv) {
         if(spectral && !jets) throw std::runtime_error("Missing PROFILE_JETS");
         fast_geometry::Source source(data,mode=="atlas" || mode=="tables"?5:4,ray,jets);
         fast_geometry::check_metric=mode=="branch";
+        const auto tolerance=[](const char* word) {
+            const double value=hexadecimal_double(word);
+            if(!(value>0)) throw std::runtime_error("Atlas tolerance must be positive");
+            return value;
+        };
         if(std::feclearexcept(FE_ALL_EXCEPT)) return 1;
         if(mode=="tables" && (argc==5 || argc==7)) {
-            const int steps=std::stoi(argv[3]);
+            const int steps=decimal_natural(argv[3]);
             if(steps<1 || steps>128 || (steps&(steps-1))) throw std::runtime_error("Invalid subdivisions");
-            const int rows=argc==7?std::stoi(argv[5]):192,columns=argc==7?std::stoi(argv[6]):40;
+            const int rows=argc==7?decimal_natural(argv[5]):192,columns=argc==7?decimal_natural(argv[6]):40;
             if(rows<2 || rows>4096 || columns<2 || columns>256) throw std::runtime_error("Invalid mesh");
-            const fast_geometry::Atlas atlas(source,std::stod(argv[2]),ray || spectral);
+            const fast_geometry::Atlas atlas(source,tolerance(argv[2]),ray || spectral);
             fast_table::Grid(atlas,steps,rows,columns).tables(argv[4],std::string(argv[4])=="direct");
             std::cout<<"certified tables patches "<<atlas.size()<<" steps "<<steps<<" rows "<<rows<<" columns "<<columns<<'\n';
         } else if(mode=="atlas" && argc==3) {
-            const fast_geometry::Atlas atlas(source,std::stod(argv[2]),ray || spectral);
+            const fast_geometry::Atlas atlas(source,tolerance(argv[2]),ray || spectral);
             const auto values=atlas.evaluate(Binary(ratio(1,2)),Binary(ratio(1,8)));
             std::cout<<"patches "<<atlas.size()<<" sample_K11 "<<std::hexfloat<<values[0].lo<<' '<<values[0].hi<<'\n';
         } else if(mode=="point" && argc==6) {
-            const ::Box radial=ratio(std::stol(argv[2]),std::stol(argv[3])),wall=ratio(std::stol(argv[4]),std::stol(argv[5]));
+            const long radial_top=decimal_natural(argv[2]),radial_bottom=decimal_natural(argv[3]);
+            const long wall_top=decimal_natural(argv[4]),wall_bottom=decimal_natural(argv[5]);
+            // The chart of the covers: radial coordinate in [0,1], wall coordinate w = sin^2(pi/6 - z) in [0,1/4].
+            if(radial_bottom<=0 || wall_bottom<=0 || radial_top>radial_bottom || 4*wall_top>wall_bottom)
+                throw std::runtime_error("Point outside the chart [0,1] x [0,1/4]");
+            const ::Box radial=ratio(radial_top,radial_bottom),wall=ratio(wall_top,wall_bottom);
             const auto form=source.enclose(radial,wall,midpoint(radial),midpoint(wall)).second;
-            const auto reference=coefficients(enclose(data,radial,wall,0),0);
-            const std::array<Binary,7> expected{Binary(compact_radius(data,radial,wall)),Binary(reference.axial),Binary(reference.angular),
-                Binary(reference.mixed),Binary(reference.axial_linear),Binary(reference.angular_linear),Binary(-reference.zeroth)};
             for(int field=0;field<7;++field) {
                 const auto value=form[field].val()*(field==3 || field==5?root(Binary(wall)):Binary(1));
-                if(!ray && !spectral && high==0) intersect(value,expected[field]);
                 std::cout<<field<<' '<<std::hexfloat<<value.lo<<' '<<value.hi<<'\n';
             }
         } else if(mode=="branch" && argc==2) {

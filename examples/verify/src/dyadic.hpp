@@ -6,6 +6,8 @@
 #include <stdexcept>
 
 struct Unresolved {};
+// A computed enclosure that does not establish the checked inequality or calibration (exit status 2).
+struct NotEstablished : std::runtime_error { using std::runtime_error::runtime_error; };
 
 struct Interval {
     static inline unsigned bits = 160;
@@ -28,7 +30,7 @@ struct Interval {
     static Interval hull(const Interval& left, const Interval& right) { return {std::min(left.lo, right.lo), std::max(left.hi, right.hi)}; }
     static Interval intersect(const Interval& left, const Interval& right) {
         Interval result{std::max(left.lo, right.lo), std::min(left.hi, right.hi)};
-        if (result.lo > result.hi) throw std::logic_error("Disjoint enclosures");
+        if (result.lo > result.hi) throw NotEstablished("Disjoint enclosures");
         return result;
     }
     friend Interval operator-(const Interval& value) { return {-value.hi, -value.lo}; }

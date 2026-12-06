@@ -1,6 +1,7 @@
 #include <iostream>
 #include <chrono>
 #include "local.hpp"
+#include "decimal.hpp"
 namespace fast_geometry {
 struct Cover {
     Source& source;
@@ -65,14 +66,14 @@ int main(int argc,char** argv) {
     try {
         if(argc!=6) return 2;
         rounding();
-        const int low=std::stoi(argv[1]), high=std::stoi(argv[2]), denom=std::stoi(argv[3]);
+        const int low=decimal_natural(argv[1]), high=decimal_natural(argv[2]), denom=decimal_natural(argv[3]);
         if(low<0 || high<low || high>denom || denom<=0) return 2;
         fast_geometry::slab=hull(ratio(low,denom),ratio(high,denom));
         fast_geometry::reference_d=midpoint(fast_geometry::slab);
         Data data("inputs/folded-base.model");
         fast_geometry::Source source(data,3);
         fast_geometry::Cover cover{source};
-        cover.ratio_gate=std::stoi(argv[4]);
+        cover.ratio_gate=decimal_natural(argv[4]);
         std::ofstream records(argv[5]);
         records.exceptions(std::ios::failbit|std::ios::badbit);
         cover.records=&records;

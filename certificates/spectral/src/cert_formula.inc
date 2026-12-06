@@ -74,9 +74,6 @@ inline Bounds curvature(Series s,Series v,const Chart& graph,const Box* domain=n
         speed_gradient=root((4*sb*(1-sb)*square(ds(speed).val())+36*vb*(1-vb)*quotient)/metric);
     }
     Box factor_range=factor.val();
-#ifdef MOMENT_DISK
-    if(domain)factor_range=requested_range(factor,factor_range,domain[2]);
-#endif
     const Box length_square=len_sq.val();
     const Box measure=cos_wall.val()*root(norm_sq.val())/(square(square(length_square))*root(length_square));
     return {factor_range,ds(factor).val(),dv(factor).val(),grad,axial_ratio*cos_wall.val()/square(bound),speed.val(),ds(radial).val(),jac,metric,axial_ratio,induced_gradient,speed_gradient,measure};

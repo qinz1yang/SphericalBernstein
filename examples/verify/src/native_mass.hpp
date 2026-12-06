@@ -1,5 +1,6 @@
 #pragma once
 #include "axial.hpp"
+#include "decimal.hpp"
 inline Box radial_primitive(Box square_radius,bool numerator) {
     Box power=square(square_radius)*root(square_radius);
     if(numerator) power=power*square_radius;
@@ -23,13 +24,18 @@ inline Box native_mass(Box left,Box right,Box bottom,Box top,bool numerator) {
     return radial*angular/Box(12);
 }
 
-inline bool mass_resolved(Box enclosure,Box left,Box right,Box bottom,Box top) {
+inline const mpq_class& mass_tolerance() {
     static const mpq_class tolerance=[]() {
         const char* setting=std::getenv("MASS_TOL");
-        mpq_class value=setting ? mpq_class(setting) : mpq_class(0);
+        mpq_class value=setting ? decimal_rational(setting) : mpq_class(0);
         if(value<0) throw std::invalid_argument("MASS_TOL must be nonnegative");
         return value;
     }();
+    return tolerance;
+}
+
+inline bool mass_resolved(Box enclosure,Box left,Box right,Box bottom,Box top) {
+    const mpq_class& tolerance=mass_tolerance();
     if(tolerance==0) return true;
     const Box budget=Box::rational(tolerance*tolerance)*(right-left)*(top-bottom)+Box(enclosure.hi,enclosure.hi)/Box(8);
     return enclosure.hi-enclosure.lo<=budget.lo;

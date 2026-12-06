@@ -44,7 +44,6 @@ struct Spline {
     Binary tau, gate;
     std::vector<Binary> radial, angular;
     Nets full, flat, difference;
-    bool collar;
     Interval begin, end;
 
     void derivatives(Nets& nets) {
@@ -68,18 +67,21 @@ struct Spline {
         int rows,cols,declared;
         if (!(input>>tag>>rows>>cols>>declared) || (tag!="NORMAL_SPLINE2" && tag!="NORMAL_SPLINE_Q") ||
             rows!=256 || cols!=192 || declared!=degree) throw std::runtime_error("Spline header");
-        tau=Binary(wide_control(input)); gate=Binary(wide_control(input));
+        const Interval tau_input=wide_control(input),gate_input=wide_control(input);
+        // A stored dyadic is positive exactly when its upward endpoint is.
+        if(tau_input.hi<=0||gate_input.hi<=0) throw std::runtime_error("Spline scales must be positive");
+        if(tau_input.lo<=0||gate_input.lo<=0) throw NotEstablished("Spline scale below the working precision");
+        tau=Binary(tau_input); gate=Binary(gate_input);
         radial=knot_vector(rows); angular=knot_vector(cols);
         end=(1-cosine_knot(1,rows))/128; begin=end/4;
-        collar=std::getenv("USE_COLLAR")!=nullptr;
         full[0][0]=ControlNet(rows+degree,cols+degree);
-        if (collar) flat[0][0]=difference[0][0]=ControlNet(degree+1,cols+degree);
+        flat[0][0]=difference[0][0]=ControlNet(degree+1,cols+degree);
         for (int row=0;row<rows+degree;++row) {
             Interval first=wide_control(input);
             for (int col=0;col<cols+degree;++col) {
                 Interval value=(row<3 || !col) ? first : wide_control(input);
                 full[0][0].at(row,col)=Binary(value);
-                if (collar && row<=degree) {
+                if (row<=degree) {
                     flat[0][0].at(row,col)=Binary(first);
                     difference[0][0].at(row,col)=Binary(value-first);
                 }
@@ -87,7 +89,7 @@ struct Spline {
         }
         if (input>>tag) throw std::runtime_error("Trailing spline data");
         derivatives(full);
-        if (collar) {derivatives(flat); derivatives(difference);}
+        derivatives(flat); derivatives(difference);
     }
 
     static std::pair<int,int> spans(const std::vector<Binary>& knots,Binary point) {
@@ -167,7 +169,7 @@ struct Spline {
             };
             for (int row=row_start;row<=row_end;++row) {
                 auto range=intersect(coord.value,{radial[row+degree].lo,radial[row+degree+1].hi});
-                if (!collar || row || range.lo>=Binary(end).hi) {
+                if (row || range.lo>=Binary(end).hi) {
                     merge(piece(full,row,col,Basis(radial,row,range),cb,order)); continue;
                 }
                 if (range.hi>=Binary(end).lo)

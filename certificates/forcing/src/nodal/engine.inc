@@ -1,5 +1,8 @@
 #include "cert_disk.hpp"
+#include "words.hpp"
+#include <fstream>
 #include <iostream>
+#include <sstream>
 
 namespace disk {
 using Series = Poly;
@@ -10,13 +13,12 @@ struct Source {
     std::vector<std::vector<Box>> radial = base.harmonic;
     Box tau;
     int restricted_span=-1;
-    Box parameter_box;
     std::vector<Box> mesh = knots(512);
     std::array<std::array<Box,525>,96> bands;
     explicit Source(const char* file) {
         std::string tag;
-        int degree, count, spans;
-        std::ifstream seed("inputs/seed.model"), fit(file);
+        int degree, count;
+        std::ifstream seed("inputs/seed.model");
         if (!(seed >> tag >> degree >> count) || tag!="NORMAL1" || degree!=34 || count!=12) throw std::runtime_error("Seed header");
         radial.push_back(base.height);
         for(int band=0;band<count;++band){
@@ -24,27 +26,38 @@ struct Source {
             for(int col=0;col<=degree;++col) row.push_back(read_dyadic(seed));
             radial.push_back(row);
         }
-        if (!(fit >> tag >> spans >> degree >> count) || (tag!="CARTAN_BAND_FULL_Q1" && tag!="CARTAN_FULL_RATIONAL" && tag!="CARTAN_FULL_SPAN_BOX") || degree!=13 || count!=96 || spans!=512) throw std::runtime_error("Profile header");
-        tau=read_wide(fit);
-        if(tag=="CARTAN_FULL_SPAN_BOX"){
-            mpq_class radius;
-            if(!(fit>>restricted_span>>radius) || restricted_span<0 || restricted_span>=512 || radius<=0 || radius>1) throw std::runtime_error("Parameter domain");
-            auto bound=Box::rational(radius);
-            parameter_box=Box(-bound.hi,bound.hi);
+        if(seed>>tag) throw std::runtime_error("Extra seed data");
+        // The profile written by the driver: a header, the stretch as a wide dyadic, the span and the
+        // constant 1, then one line "lower upper" for each control of the fourteen rows of the span.
+        std::ifstream fit(file);
+        std::string text;
+        const auto line=[&](std::size_t size) {
+            if(!std::getline(fit,text)) throw std::runtime_error("Truncated profile");
+            auto result=words(text);
+            if(result.size()!=size) throw std::runtime_error("Malformed profile line");
+            return result;
+        };
+        const auto header=line(4);
+        if(header[0]!="CARTAN_FULL_SPAN_BOX" || whole(header[1],0,4096)!=512 || whole(header[2],0,4096)!=13 || whole(header[3],0,4096)!=96)
+            throw std::runtime_error("Profile header");
+        const auto stretch=line(2);
+        const bool negative=stretch[0].rfind("-",0)==0;
+        const std::string magnitude=negative?stretch[0].substr(1):stretch[0];
+        if(!digits(magnitude)) throw std::runtime_error("Invalid wide dyadic");
+        std::istringstream wide((negative?"-":"")+mpz_class(magnitude,10).get_str()+" "+std::to_string(signed_whole(stretch[1],-16606,16383)));
+        tau=read_wide(wide);
+        const auto domain=line(2);
+        restricted_span=whole(domain[0],0,511);
+        // The second word is a format constant of this profile: the driver always writes 1.
+        if(fraction(domain[1])!=1) throw std::runtime_error("Profile parameter radius must be 1");
+        for(int band=0;band<96;++band) for(int row=std::max(std::min(3*band,14),restricted_span);row<=std::min(restricted_span+13,524);++row) {
+            const auto pair=line(2);
+            const mpq_class lower=signed_fraction(pair[0]),upper=signed_fraction(pair[1]);
+            if(upper<lower) throw std::runtime_error("Invalid coefficient range");
+            bands[band][row]=Box::hull(Box::rational(lower),Box::rational(upper));
         }
-        for(int band=0;band<count;++band) for(int row=std::min(3*band,14);row<525;++row) {
-            if(restricted_span>=0){
-                if(row<restricted_span || row>restricted_span+13) continue;
-                mpq_class lower,upper;
-                if(!(fit>>lower>>upper) || upper<lower) throw std::runtime_error("Invalid coefficient range");
-                bands[band][row]=Box::hull(Box::rational(lower),Box::rational(upper));
-            } else if(tag=="CARTAN_FULL_RATIONAL"){
-                mpq_class value;
-                if(!(fit>>value) || value.get_den()<=0) throw std::runtime_error("Bad rational coefficient");
-                bands[band][row]=Box::rational(value);
-            } else bands[band][row]=read_wide(fit);
-        }
-        if(fit>>tag || seed>>tag) throw std::runtime_error("Extra data");
+        if(std::getline(fit,text)) throw std::runtime_error("Extra profile data");
+        if(fit.bad()) throw std::runtime_error("Read error in profile");
     }
 };
 #include "helpers.inc"

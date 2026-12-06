@@ -2,7 +2,7 @@ import Cartan.Lib.LevelCylinderGeometry
 
 /-!
 Scaling laws of the cylinder drift and weight, and their Gaussian limit
-(Proposition 2 of the paper, coefficient part).
+(Proposition 2 of `exposition/Cartan.pdf`, coefficient part).
 -/
 
 noncomputable section

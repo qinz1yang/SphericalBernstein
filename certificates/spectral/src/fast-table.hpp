@@ -72,8 +72,11 @@ public:
 
     void tables(const std::string& prefix,bool direct) const {
 
-        const bool faces = std::string(std::getenv("INDUCED_SHIFT")) == "minus";
+        const char* shift = std::getenv("INDUCED_SHIFT");
+        if (!shift || (std::string(shift) != "minus" && std::string(shift) != "plus")) throw std::runtime_error("Expected INDUCED_SHIFT minus or plus");
+        const bool faces = std::string(shift) == "minus";
         if (!direct) throw std::runtime_error("Expected direct matrix mode");
+        if (!case_record::output()) throw std::runtime_error("Expected RECORD_PATH for the matrix record");
         const auto& ref = fast_geometry::reference_d;
         if (ref.lo != ref.hi || ref.lo < 0) throw std::runtime_error("Invalid reference");
         std::cout << "reference " << ref.lo << "/2^" << ::Box::bits << '\n';
@@ -153,7 +156,7 @@ public:
             const int negative=faces ? lower_band.inertia() : trial_band.inertia();
             if (faces) std::cout<<"lower size "<<lower_size<<" negative "<<negative<<" positive "<<lower_size-negative<<'\n';
             else std::cout<<"negative trial size "<<trial_size<<" negative "<<negative<<" positive "<<trial_size-negative<<'\n';
-            case_record::output().close();
+            case_record::output()->close();
         } else { lower.close(); trial.close(); }
     }
 };
