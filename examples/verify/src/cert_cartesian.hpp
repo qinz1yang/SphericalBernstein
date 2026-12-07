@@ -74,7 +74,7 @@ inline int locate(const std::vector<Box>& knots, Box coordinate) {
 inline void compare(Box first, Box second) {
     Box difference = first - second;
     if (difference.lo > 0 || difference.hi < 0 || difference.abs_upper() >= Box(1).hi / (1L << 26))
-        throw NotEstablished("Cartesian trace, derivative or stretch disagrees with the factored checker");
+        throw NotEstablished("Agreement of the Cartesian trace, derivatives, stretch or gradient norm with the factored checker not established");
 }
 
 inline void check(const Inputs& input, Box half_beta, Box half_wall_gap) {

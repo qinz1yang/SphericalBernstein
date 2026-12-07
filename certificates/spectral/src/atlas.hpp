@@ -101,8 +101,7 @@ class Atlas {
             if(separated(map.evaluate(dr,dw),target)) return;
             const double middle=radial.lo+(radial.hi-radial.lo)*0.5;
             const auto displacement=map.evaluate(Box(middle)-patch.center_r,dw)-target;
-            auto descent=-map.derivative(dr,dw);
-            if(!corrected) descent.lo=std::max(descent.lo,0x1p-10);
+            const auto descent=-map.derivative(dr,dw);
             if(descent.lo<=0) throw std::runtime_error("Unresolved leaf radial slope");
             if(descent.lo>descent.hi) throw std::runtime_error("Monotonicity certificate discrepancy");
             const auto contracted=Box(middle)+displacement/descent;

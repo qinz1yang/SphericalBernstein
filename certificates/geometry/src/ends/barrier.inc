@@ -67,7 +67,7 @@ struct Domain {
     }
 };
 struct Bounds {Box mass,margin,robin;bool active;};
-Bounds evaluate(Source& source, ::Box radial, ::Box angular, bool axial, Box parameter, Box cut_ax, Box cut_bind){
+Bounds evaluate(Source& source, ::Box radial, ::Box angular, bool axial, bool core, Box parameter, Box cut_ax, Box cut_bind){
     auto graph=source.chart(radial,angular).graph;
     Series x=Box(radial),v=Box(angular);
     x.term[1][0]=v.term[0][1]=1;
@@ -90,7 +90,7 @@ Bounds evaluate(Source& source, ::Box radial, ::Box angular, bool axial, Box par
     const Dual compact=convert(x*size,wall),ax=convert(a,wall);
     const Dual band=ax*(ax+Dual(Series(parameter))*compact);
     const Box range=(ax-Dual(Series(axial?cut_ax:cut_bind))*compact).value.val();
-    if(std::getenv("BARRIER_CORE")){
+    if(core){
         const auto center=domain.slice(point,false);
         const double multiplier=(ax-64*compact).value.val().hi>=0 ? 8 : 128;
         return {center.area.value.val(),Box(multiplier)*center.area.value.val(),0,true};

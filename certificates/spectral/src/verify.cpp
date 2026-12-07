@@ -297,16 +297,18 @@ int main(int argc, char** argv) {
             const int count = energy_verify::run(std::cin);
             if (auto* record = case_record::output()) record->close();
             std::cout << "certified matrix index bound " << count << '\n';
-        } else if (argc == 3 && std::string(argv[1]) == "--check-cell") {
+        } else if (argc == 4 && std::string(argv[1]) == "--check-cell") {
             const int steps = decimal_natural(argv[2]);
             if (steps < 1 || steps > 128 || (steps & (steps - 1))) throw std::runtime_error("Invalid subdivision count");
-            energy_verify::lower(std::cin, steps, std::getenv("ENERGY_FOCAL_CELL") != nullptr);
+            const std::string cell = argv[3];
+            if (cell != "regular" && cell != "focal") throw std::runtime_error("Cell type must be regular or focal");
+            energy_verify::lower(std::cin, steps, cell == "focal");
             if (std::fetestexcept(FE_INVALID | FE_DIVBYZERO | FE_OVERFLOW)) throw std::runtime_error("Nonfinite cell arithmetic");
             std::string trailing;
             if (std::cin >> trailing) throw std::runtime_error("Trailing cell entries");
             if (auto* record = case_record::output()) record->close();
-            std::cout << "certified local mean pivot\n";
-        } else throw std::runtime_error("Usage: energy-verify [--check-cell SUBDIVISIONS] (pivots are recorded to RECORD_PATH when it is set)");
+            std::cout << "certified local mean pivot, " << cell << " cell\n";
+        } else throw std::runtime_error("Usage: energy-verify [--check-cell SUBDIVISIONS regular|focal] (pivots are recorded to RECORD_PATH when it is set)");
         return 0;
     } catch (const Unresolved&) {
         std::cerr << "Unresolved interval arithmetic\n";

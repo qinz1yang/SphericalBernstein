@@ -20,6 +20,7 @@ struct Source {
         int degree, count;
         std::ifstream seed("inputs/seed.model");
         if (!(seed >> tag >> degree >> count) || tag!="NORMAL1" || degree!=34 || count!=12) throw std::runtime_error("Seed header");
+        if (base.angular_degree < 11) throw std::runtime_error("Base model has fewer than twelve angular modes");
         radial.push_back(base.height);
         for(int band=0;band<count;++band){
             std::vector<Box> row;

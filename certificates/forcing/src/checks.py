@@ -42,9 +42,9 @@ def reduce_family(family, batches):
             leaves += size
     require(leaves == (885645 if family == 'quarter' else 27494), 'nodal leaf count')
     values = check_values(family,totals,peaks)
-    require(max(totals) == STATED[family], f'{family}: integral numerator stated in the exposition')
+    require(max(totals) == STATED[family], f'{family}: integral numerator stated in the nodal table of exposition/Cartan.pdf')
     for value, upper, exponent in zip(values,ROOTS[family], (-117,-86,-65,-35) if family=='quarter' else (-120,-88,-68,-38)):
         floor = isqrt((value.numerator << 480)//value.denominator)
         require(floor + (floor**2 * value.denominator < value.numerator << 480) == upper, 'upward root at scale 2^-240')
-        require(Fraction(upper,1 << 240)**2 < Fraction(2)**exponent, 'strict power stated in the exposition')
+        require(Fraction(upper,1 << 240)**2 < Fraction(2)**exponent, 'strict power stated in the nodal table of exposition/Cartan.pdf')
     return [f'{family}Nodes.{name}' for name in FIELDS]

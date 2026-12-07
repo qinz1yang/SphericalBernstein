@@ -1,3 +1,7 @@
+#include <csignal>
+#ifndef GRAPH_BOUNDS
+#error "lower evaluates the center through data/graph.table and must be built with -DGRAPH_BOUNDS"
+#endif
 #include "axial.hpp"
 #include "decimal.hpp"
 #include "band.hpp"
@@ -207,16 +211,19 @@ struct Assembly {
     }
 };
 static int checked_main(int argc,char** argv) {
-    const bool energy=argc==6 && std::string(argv[4])=="energy";
+    const bool energy=argc==7 && std::string(argv[4])=="energy";
     if(argc!=4 && argc!=5 && !energy) throw std::runtime_error("Invalid arguments");
     const int nx=decimal_natural(argv[1]),ny=decimal_natural(argv[2]),sub=decimal_natural(argv[3]);
     for(int size:{nx,ny,sub}) if(size<1 || (size&(size-1)) || size>4096) throw std::runtime_error("Invalid arguments");
     if(nx<2 || ny<2) throw std::runtime_error("Invalid arguments");
-    const int shift=energy ? decimal_int(environment_word("CARTAN_MASS_SHIFT"),-7,8) : (argc==5 ? decimal_int(argv[4],-7,8) : 1);
+    const int shift=energy ? decimal_int(argv[6],-7,8) : (argc==5 ? decimal_int(argv[4],-7,8) : 1);
     const int denominator=energy ? decimal_natural(argv[5]) : 0;
     if(energy && (denominator<2 || denominator>4096)) throw std::runtime_error("Invalid arguments");
     rounding();
     Assembly assembly(nx,ny,sub,shift);
+#ifdef GRAPH_BOUNDS
+    std::cerr<<"coefficient bounds from data/graph.table: these results hold for the center only together with the containment check of that table\n";
+#endif
     if(energy) assembly.potential_multiplier=Binary(denominator+1)/(denominator-1);
     const auto negatives=assembly.run();
     std::cout<<"upper negative count "<<negatives<<'\n';
@@ -224,7 +231,13 @@ static int checked_main(int argc,char** argv) {
     return 0;
 }
 int main(int argc,char** argv){
-    try{return checked_main(argc,argv);}
+    std::signal(SIGPIPE,SIG_IGN);
+    try{
+        const int status=checked_main(argc,argv);
+        std::cout.flush();
+        if(!std::cout)throw std::runtime_error("Write error on standard output");
+        return status;
+    }
     catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
     catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
     catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

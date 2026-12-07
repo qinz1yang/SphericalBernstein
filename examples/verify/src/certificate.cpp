@@ -1,3 +1,4 @@
+#include <csignal>
 #include "cert_geometry.hpp"
 #include "native_mass.hpp"
 #include "cert_cartesian.hpp"
@@ -23,7 +24,7 @@ void calibrate(){
             demand(error.lo<=0 && error.hi>=0 && error.abs_upper()<Box(1).hi/(1L<<30));
         }
     }
-    std::cout<<"clamped basis reproduces its degree monomial through every derivative on three spans\n";
+    std::cout<<"derivatives 0 to "<<tensor_degree<<" of the clamped basis passed the midpoint consistency test with its degree monomial (error interval containing zero, absolute error below 2^-30) at the midpoints of three spans\n";
     for(int index=0;index<4;++index){
         order=input_order;Series s=Box(index)/Box(3),v=Box(3-index)/Box(3);
         s.term[1][0]=v.term[0][1]=1;
@@ -34,17 +35,17 @@ void calibrate(){
         auto ref=derivative(s.val(),v.val(),h,g,1,AXIAL);
         for(auto delta:{test.factor-ref.value,test.ds-ref.ds,test.dv-ref.dv}) demand(delta.lo<=0 && delta.hi>=0 && delta.abs_upper()<Box(1).hi/(1L<<30));
     }
-    std::cout<<"base factor and two derivatives agree with independent dyadic formula at four exact sites\n";
+    std::cout<<"base factor and two derivatives passed the consistency test with an independent dyadic formula (difference interval containing zero, absolute error below 2^-30) at four exact sites\n";
     order=input_order;Series s=1,v=1;s.term[1][0]=v.term[0][1]=1;Series correction=Series(1)/8;
     auto warped=curvature(s,v,graph_chart(s,v,0,0,correction));
     Series cosine=trig_even(sq(correction),0),sine=correction*trig_even(sq(correction),1);
     auto error=warped.factor-(((AXIAL+4)*sine-3*(AXIAL+6)*correction/cosine)/cosine).val();
     demand(error.lo<=0 && error.hi>=0 && error.abs_upper()<Box(1).hi/(1L<<30));
-    std::cout<<"nonzero cubic normal height passes the axial-focal Hessian test\n";
+    std::cout<<"nonzero cubic normal height passes the axial-focal Hessian test (error interval containing zero, absolute error below 2^-30)\n";
     const Inputs input;
     cartesian_check::check(input,Box(1)/Box(12),Box(1)/Box(6));
     cartesian_check::check(input,Box(1)/Box(3),Box(1)/Box(8));
-    std::cout<<"full nested model agrees with independent Cartesian trace, both angular derivatives and normal stretch at two interior sites\n";
+    std::cout<<"full nested model passed the consistency test with an independent Cartesian trace, both angular derivatives, normal stretch and induced gradient norm (difference intervals containing zero, absolute errors below 2^-26) at two interior sites\n";
 }
 struct Run {
     const Inputs& input;int row,col,depth; Box target,gradient_target; long leaves=0,attempts=0;
@@ -99,7 +100,7 @@ struct Run {
     }
 };
 static int finished(){std::cout.flush();if(!std::cout){std::cerr<<"Write error on standard output\n";return 1;}return 0;}
-int main(int argc,char** argv){try{
+int main(int argc,char** argv){std::signal(SIGPIPE,SIG_IGN);try{
     mass_tolerance();
     if(argc==2 && std::string(argv[1])=="calibrate"){calibrate();return finished();}
     if(argc==7 && std::string(argv[1])=="face"){
@@ -107,7 +108,7 @@ int main(int argc,char** argv){try{
         if(face!="seam" && face!="focal" && face!="axial")throw std::runtime_error("Unknown face");
         int first=decimal_natural(argv[3]),last=decimal_natural(argv[4]),depth=decimal_natural(argv[6]);
         const mpq_class exact_target=decimal_rational(argv[5]);
-        if(first>last || last>=Inputs::max_spans || depth>40 || exact_target<=0)throw std::runtime_error("Invalid face range");
+        if(first>last || last>=(face=="axial"?Inputs::angular_spans:Inputs::radial_spans) || depth>40 || exact_target<=0)throw std::runtime_error("Invalid face range");
         Box target=Box::rational(exact_target);
         if(target.lo<=0)throw NotEstablished("Target below the working precision");
         Inputs input;
@@ -124,7 +125,7 @@ int main(int argc,char** argv){try{
     if(argc==6 && std::string(argv[1])=="point"){Box::bits=384;
         int row=decimal_natural(argv[2]),col=decimal_natural(argv[3]);
         Box rr=Box::rational(decimal_rational(argv[4])),cc=Box::rational(decimal_rational(argv[5])),s,v;
-        if(rr.lo<0||rr.hi>Box(1).hi||cc.lo<0||cc.hi>Box(1).hi||row>=Inputs::max_spans||col>=Inputs::max_spans)throw std::runtime_error("Invalid point");
+        if(rr.lo<0||rr.hi>Box(1).hi||cc.lo<0||cc.hi>Box(1).hi||row>=Inputs::radial_spans||col>=Inputs::angular_spans)throw std::runtime_error("Invalid point");
         Inputs input;
         if(row>=input.nr||col>=input.nc)throw std::runtime_error("Invalid span");
         auto result=evaluate(input,row,col,rr,cc,s,v);
@@ -134,7 +135,7 @@ int main(int argc,char** argv){try{
     if(argc!=8 && argc!=9)throw std::runtime_error("usage: verify first-row last-row first-col last-col target max-depth bits [induced-gradient-target]");
     int first=decimal_natural(argv[1]),last=decimal_natural(argv[2]),start=decimal_natural(argv[3]),end=decimal_natural(argv[4]),depth=decimal_natural(argv[6]),bits=decimal_natural(argv[7]);
     if(bits<128||bits>1024)throw std::runtime_error("Invalid precision");
-    if(first>last||start>end||last>=Inputs::max_spans||end>=Inputs::max_spans||depth>80)throw std::runtime_error("Invalid box range");
+    if(first>last||start>end||last>=Inputs::radial_spans||end>=Inputs::angular_spans||depth>80)throw std::runtime_error("Invalid box range");
     Box::bits=bits;
     const mpq_class exact_target=decimal_rational(argv[5]),exact_gradient=argc==9?decimal_rational(argv[8]):mpq_class(1);
     if(exact_target<=0||exact_gradient<=0) throw std::runtime_error("Targets must be positive");

@@ -122,6 +122,28 @@ public:
             std::ifstream file("records/transform.bin",std::ios::binary);
             std::vector<char> bytes(49096*31*36);
             if(!file.read(bytes.data(),bytes.size()) || file.peek()!=EOF) throw std::runtime_error("Control table size");
+            // The trigonometric majorants of the envelopes need |Im f| <= 501/1024 on the parameter ellipse
+            // (Step 7 of the exposition). As angle_bound in model.py: per parameter mode the largest |center|+radius
+            // of each band, summed over bands, weighted by (4^m-4^-m)/2 and summed over modes, in units of 2^-192.
+            std::array<mpz_class,31> sums{};
+            int row=0;
+            for(int band=0;band<96;++band) {
+                std::array<mpz_class,31> peaks{};
+                for(int count=525-std::min(3*band,14);count>0;--count,++row) for(int mode=0;mode<31;++mode) {
+                    const auto* entry=reinterpret_cast<const unsigned char*>(bytes.data())+36*(31*row+mode);
+                    mpz_class center,error;
+                    mpz_import(center.get_mpz_t(),32,-1,1,0,0,entry);
+                    if(entry[31]&128) center-=mpz_class(1)<<256;
+                    mpz_import(error.get_mpz_t(),4,-1,1,0,0,entry+32);
+                    const mpz_class size=abs(center)+error;
+                    if(size>peaks[mode]) peaks[mode]=size;
+                }
+                for(int mode=0;mode<31;++mode) sums[mode]+=peaks[mode];
+            }
+            if(row!=49096) throw std::runtime_error("Control count");
+            mpz_class total=0;
+            for(int mode=0;mode<31;++mode) total+=sums[mode]*((mpz_class(1)<<(2*(mode+30)))-(mpz_class(1)<<(2*(30-mode))));
+            if(1024*total>501*(mpz_class(1)<<253)) throw std::runtime_error("Complex angle bound of the transform exceeds 501/1024");
             return bytes;
         }();
         int offset=0;

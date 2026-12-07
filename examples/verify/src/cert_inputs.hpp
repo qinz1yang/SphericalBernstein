@@ -78,7 +78,8 @@ struct Inputs {
     std::vector<Box> spline,rows,cols;
     int nr,nc;
     Box tau,gate;
-    static constexpr int max_spans=1024;
+    // The released models have 256 radial and 192 angular spans; the collar below is defined for these.
+    static constexpr int radial_spans=256,angular_spans=192;
     Inputs(){
         const char* path=std::getenv("SPLINE_PATH");
         if(!path) throw std::runtime_error("Set SPLINE_PATH");
@@ -87,7 +88,7 @@ struct Inputs {
         if(!(seed>>tag>>degree>>modes)||tag!="NORMAL1"||degree!=34||modes!=12) throw std::runtime_error("Seed header");
         radial.push_back(base.height);
         for(int mode=0;mode<modes;++mode){std::vector<Box> row;for(int col=0;col<=degree;++col) row.push_back(read_dyadic(seed));radial.push_back(row);}
-        if(!(fine>>tag>>nr>>nc>>degree)||(tag!="NORMAL_SPLINE2"&&tag!="NORMAL_SPLINE_Q")||degree!=tensor_degree||nr<3||nc<3||nr>max_spans||nc>max_spans) throw std::runtime_error("Spline header");
+        if(!(fine>>tag>>nr>>nc>>degree)||(tag!="NORMAL_SPLINE2"&&tag!="NORMAL_SPLINE_Q")||degree!=tensor_degree||nr!=radial_spans||nc!=angular_spans) throw std::runtime_error("Spline header");
         tau=read_wide(fine);gate=read_wide(fine);
         // A stored dyadic is positive exactly when its upward endpoint is.
         if(tau.hi<=0||gate.hi<=0) throw std::runtime_error("Spline scales must be positive");
@@ -97,7 +98,7 @@ struct Inputs {
         if(seed>>tag || fine>>tag) throw std::runtime_error("Trailing data");
     }
     Series patch(int row,int col,const Series& radial_coord,const Series& angular_coord) const{
-        const Box end=(Box(1)-cosine_knot(1,256))/Box(128),begin=end/Box(4);
+        const Box end=(Box(1)-cosine_knot(1,radial_spans))/Box(128),begin=end/Box(4);
         if(end.hi>=rows[tensor_degree+1].lo) throw Unresolved{};
         if(radial_coord.val().hi<=begin.lo) return patch_part(row,col,radial_coord,angular_coord,1);
         if(radial_coord.val().lo>=end.hi) return patch_part(row,col,radial_coord,angular_coord,0);

@@ -85,8 +85,10 @@ class FullSpline {
 public:
     void load_family(const char* filename){
         std::ifstream matrix(filename);
-        mpq_class lower,upper;
-        if(!(matrix>>lower>>upper))throw std::runtime_error("family parameter");
+        std::string lower_word,upper_word;
+        if(!(matrix>>lower_word>>upper_word))throw std::runtime_error("family parameter");
+        const mpq_class lower=::decimal_rational(lower_word),upper=::decimal_rational(upper_word);
+        if(lower>upper)throw std::runtime_error("family parameter");
         moving_parameter=Box(Binary(::Box::rational(lower)).lo,Binary(::Box::rational(upper)).hi);
         const auto origin=controls;
         std::array<std::vector<Box>,31> bernstein;
@@ -98,9 +100,9 @@ public:
             if(!(matrix>>path))throw std::runtime_error("family path");
             std::array<Box,31> weights;
             for(auto& weight:weights){
-                mpq_class exact;
-                if(!(matrix>>exact))throw std::runtime_error("family weight");
-                weight=Box(::Box::rational(exact));
+                std::string word;
+                if(!(matrix>>word))throw std::runtime_error("family weight");
+                weight=Box(::Box::rational(::decimal_rational(word)));
             }
             std::ifstream profile(path);
             int spans,degree_in,band_count;
@@ -126,6 +128,9 @@ public:
                 net.swap(next);
             }
         }
+        std::string extra;
+        if(matrix>>extra)throw std::runtime_error("trailing family data");
+        if(!matrix.eof())throw std::runtime_error("family read error");
         size_t offset=0;
         for(auto& tier:controls)for(auto& item:tier){
             auto range=bernstein.front()[offset];
@@ -154,7 +159,8 @@ public:
             }
             net.swap(next);
         }
-        if(auto path=std::getenv("BARRIER_MATRIX"))load_family(path);
+        if(barrier_matrix.empty())throw std::runtime_error("Missing barrier matrix");
+        load_family(barrier_matrix.c_str());
     }
     Series value(::Box sb,::Box vb){
         const auto& row=radial(sb);

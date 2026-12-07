@@ -49,6 +49,7 @@ struct Data {
         for (int index = 0; index < 3 + (rows + tensor_degree - 3) * (columns + tensor_degree); ++index)
             controls.push_back(read_wide(file));
         if (file >> tag) throw std::runtime_error("Trailing spline controls");
+        if (base.angular_degree < 11) throw std::runtime_error("Base model has fewer than twelve angular modes");
         polynomials.push_back(base.height);
         for (int index = 0; index <= base.angular_degree; ++index) {
             angle_polynomials.emplace_back(index + 1);

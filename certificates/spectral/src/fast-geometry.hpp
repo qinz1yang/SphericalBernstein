@@ -1,6 +1,7 @@
 #pragma once
 #include <map>
 #include <memory>
+#include "decimal.hpp"
 #include "binary.hpp"
 #include "interval-elementary.hpp"
 

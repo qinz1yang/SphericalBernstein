@@ -1,3 +1,4 @@
+#include <csignal>
 #include "correction.hpp"
 #include "decimal.hpp"
 #include <iostream>
@@ -85,7 +86,13 @@ static int checked_main(int argc,char** argv) {
     return 0;
 }
 int main(int argc,char** argv){
-    try{return checked_main(argc,argv);}
+    std::signal(SIGPIPE,SIG_IGN);
+    try{
+        const int status=checked_main(argc,argv);
+        std::cout.flush();
+        if(!std::cout)throw std::runtime_error("Write error on standard output");
+        return status;
+    }
     catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
     catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
     catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

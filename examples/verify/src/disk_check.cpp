@@ -1,3 +1,4 @@
+#include <csignal>
 #include "cert_disk.hpp"
 #include "native_mass.hpp"
 #include "decimal.hpp"
@@ -132,41 +133,25 @@ struct Cell {
     }
 };
 }
-int main(int argc,char** argv){try{
+int main(int argc,char** argv){std::signal(SIGPIPE,SIG_IGN);try{
     if(argc!=8 && argc!=9)throw std::runtime_error("Expected inclusive first/last row and column, rational trace target, depth, bits, optional gradient target");
     mass_tolerance();
     int first=decimal_natural(argv[1]),last=decimal_natural(argv[2]),start=decimal_natural(argv[3]),end=decimal_natural(argv[4]),depth=decimal_natural(argv[6]),bits=decimal_natural(argv[7]);
     if(bits<128||bits>4096||depth<0||depth>80)throw std::runtime_error("Invalid arithmetic parameters");
     const mpq_class exact_target=decimal_rational(argv[5]),exact_gradient=argc==9?decimal_rational(argv[8]):mpq_class(1);
-    if(first<1||last<first||end<start||last>=Inputs::max_spans||end>=Inputs::max_spans||exact_target<=0||exact_gradient<=0)throw std::runtime_error("Invalid range");
+    if(first<1||last<first||end<start||last>=Inputs::radial_spans||end>=Inputs::angular_spans||exact_target<=0||exact_gradient<=0)throw std::runtime_error("Invalid range");
     Box::bits=bits; Box target=Box::rational(exact_target), gradient_target;
     if(argc==9)gradient_target=Box::rational(exact_gradient);
     if(target.lo<=0||(argc==9&&gradient_target.lo<=0)) throw NotEstablished("Target below the working precision");
     Inputs input;
     if(last>=input.nr||end>=input.nc)throw std::runtime_error("Invalid range");
-    std::vector<bool> selected(input.nr*input.nc,true);
-    if(const char* path=std::getenv("SELECT_SPANS")){
-        std::ifstream sites(path);
-        if(!sites)throw std::runtime_error("Missing span selection");
-        selected.assign(input.nr*input.nc,false);
-        std::string left,right;
-        while(sites>>left){
-            if(!(sites>>right))throw std::runtime_error("Malformed span selection");
-            int row=decimal_natural(left),col=decimal_natural(right);
-            if(row<first||row>last||col<start||col>end||selected[row*input.nc+col])throw std::runtime_error("Invalid selected span");
-            selected[row*input.nc+col]=true;
-        }
-        if(sites.bad()||!sites.eof())throw std::runtime_error("Malformed span selection");
-    }
-    int missed=0;
     for(int row=first;row<=last;++row)for(int col=start;col<=end;++col){
-        if(!selected[row*input.nc+col])continue;
         disk::Cell cell{input,row,col};
         if(argc==9)cell.gradient_target=gradient_target;
-        try{cell.cover(Box::hull(0,1),Box::hull(0,1),target,0,depth);}catch(Unresolved&){std::cerr<<"Unresolved span "<<row<<' '<<col<<'\n';++missed;if(std::getenv("COLLECT_MISSES"))continue;return 2;}
+        try{cell.cover(Box::hull(0,1),Box::hull(0,1),target,0,depth);}catch(Unresolved&){std::cerr<<"Unresolved span "<<row<<' '<<col<<'\n';return 2;}
         std::cout<<"DISK "<<std::getenv("SPLINE_PATH")<<' '<<row<<' '<<col<<' '<<cell.leaves<<' '<<bits<<' '<<cell.upper<<' '<<cell.gradient<<' '<<cell.margin<<' '<<cell.stretch<<' '<<cell.radial<<' '<<cell.jacobian<<' '<<cell.metric<<' '<<cell.axial<<' '<<cell.speed_error<<' '<<cell.speed_gradient<<' '<<cell.area.lo<<' '<<cell.area.hi<<' '<<cell.energy.lo<<' '<<cell.energy.hi<<std::endl;
     }
     std::cout.flush();
     if(!std::cout)throw std::runtime_error("Write error on standard output");
-    return missed?2:0;
+    return 0;
 }catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}catch(...){std::cerr<<"Unexpected exception\n";return 1;}}

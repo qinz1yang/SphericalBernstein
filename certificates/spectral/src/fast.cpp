@@ -47,6 +47,41 @@ struct Tail {
     }
 };
 
+// A mode whose cover leaves out a strip of the source rectangle [0,1] x [0,1/4] first shows, on the same input,
+// that every target in that strip lies strictly above (or below) the targets it tests, so that none of them has a
+// preimage there.
+struct Omitted {
+    Source& source;
+    Box bound;
+    bool above;
+    int visits=0;
+    void visit(::Box radial,::Box wall,int depth) {
+        if(++visits>500000 || depth>48) throw std::runtime_error("Omitted source strip not separated from the tested targets");
+        try {
+            const auto target=source.enclose(radial,wall,energy_interval::midpoint(radial),energy_interval::midpoint(wall)).second[0].val();
+            if(above?target.lo>bound.hi:target.hi<bound.lo) return;
+        } catch(const Unresolved&) {}
+        const bool split_r=depth%2==0 || (radial.lo==0 && radial.hi>energy_interval::ratio(1,1L<<24).hi);
+        const auto coordinate=split_r?radial:wall,mid=energy_interval::midpoint(coordinate);
+        const ::Box low(coordinate.lo,mid.hi),high(mid.lo,coordinate.hi);
+        visit(split_r?low:radial,split_r?wall:low,depth+1);
+        visit(split_r?high:radial,split_r?wall:high,depth+1);
+    }
+    // The radial strip [first/denominator, last/denominator] with all walls [0,1/4].
+    void cover(long first,long last,long denominator) {
+        for(long row=first;row<last;++row) for(int col=0;col<8;++col)
+            visit(energy_interval::hull(energy_interval::ratio(row,denominator),energy_interval::ratio(row+1,denominator)),
+                  energy_interval::hull(energy_interval::ratio(col,32),energy_interval::ratio(col+1,32)),0);
+        std::cerr<<"omitted strip separated in "<<visits<<" boxes\n";
+    }
+};
+
+// The corrected atlas covers r>=1/1024; its targets lie in the compact window q<=16, below 256/257.
+inline void crop(Source& source) {
+    Omitted strip{source,Box(energy_interval::ratio(256,257)),true};
+    strip.cover(0,1,1024);
+}
+
 struct Global {
     Source& source;
     int visits=0,leaves=0;
@@ -91,16 +126,23 @@ int main(int argc,char** argv) {
         if(low<0 || high<low || high>denominator || denominator<=0) throw std::runtime_error("Invalid slab");
         fast_geometry::slab=hull(ratio(low,denominator),ratio(high,denominator));
         fast_geometry::reference_d=midpoint(fast_geometry::slab);
-        if(const auto* cutoff=std::getenv("LEFT_Q")) {
-            const mpq_class value=decimal_rational(cutoff);
-            if(value<=0 || value>mpq_class(1,4)) throw std::runtime_error("Invalid left cutoff");
-            fast_geometry::left_q=::Box::rational(value);
-        }
-        if(const auto* alpha=std::getenv("ROBIN_EXPONENT")) {
-            fast_geometry::robin_exponent=decimal_int(alpha,1,64);
-            if(fast_geometry::robin_exponent<1 || fast_geometry::robin_exponent>64) throw std::runtime_error("Invalid Robin exponent");
+        {
+            // The left cut and the tail exponent are fixed by the upper endpoint d_+ of the slab,
+            // as leftCut and tailExponent in lean/Cartan/Defs.lean.
+            mpq_class upper{mpz_class(high),mpz_class(denominator)};
+            upper.canonicalize();
+            fast_geometry::left_q=upper<=mpq_class(1,16)?ratio(11,50):ratio(1,8);
+            fast_geometry::robin_exponent=upper<=mpq_class(1,512)?4:(upper<=mpq_class(1,16)?8:12);
         }
         argc-=3; argv+=3;
+        {
+            std::string name=argv[1];
+            if(name.rfind("ray-",0)==0) name=name.substr(4);
+            if(name.rfind("spectral-",0)==0) name=name.substr(9);
+            const char* sign=std::getenv("INDUCED_SHIFT");
+            if((name=="branch" || name=="left" || name=="right") && (!sign || std::string(sign)!="minus"))
+                throw std::runtime_error("The branch and tail checks require INDUCED_SHIFT=minus");
+        }
         const auto start=std::chrono::steady_clock::now();
         const Data data("inputs/fine-4.model","inputs/d-0.model");
         std::string mode=argv[1];
@@ -124,11 +166,15 @@ int main(int argc,char** argv) {
             if(steps<1 || steps>128 || (steps&(steps-1))) throw std::runtime_error("Invalid subdivisions");
             const int rows=argc==7?decimal_natural(argv[5]):192,columns=argc==7?decimal_natural(argv[6]):40;
             if(rows<2 || rows>4096 || columns<2 || columns>256) throw std::runtime_error("Invalid mesh");
-            const fast_geometry::Atlas atlas(source,tolerance(argv[2]),ray || spectral);
+            const double accuracy=tolerance(argv[2]);
+            if(ray || spectral) fast_geometry::crop(source);
+            const fast_geometry::Atlas atlas(source,accuracy,ray || spectral);
             fast_table::Grid(atlas,steps,rows,columns).tables(argv[4],std::string(argv[4])=="direct");
             std::cout<<"certified tables patches "<<atlas.size()<<" steps "<<steps<<" rows "<<rows<<" columns "<<columns<<'\n';
         } else if(mode=="atlas" && argc==3) {
-            const fast_geometry::Atlas atlas(source,tolerance(argv[2]),ray || spectral);
+            const double accuracy=tolerance(argv[2]);
+            if(ray || spectral) fast_geometry::crop(source);
+            const fast_geometry::Atlas atlas(source,accuracy,ray || spectral);
             const auto values=atlas.evaluate(Binary(ratio(1,2)),Binary(ratio(1,8)));
             std::cout<<"patches "<<atlas.size()<<" sample_K11 "<<std::hexfloat<<values[0].lo<<' '<<values[0].hi<<'\n';
         } else if(mode=="point" && argc==6) {
@@ -152,6 +198,9 @@ int main(int argc,char** argv) {
         } else if((mode=="left" || mode=="right") && argc==2) {
             const bool left=mode=="left";
             fast_geometry::Tail cover(source,left,ray || spectral);
+            // The cover below starts at r=1/2 (left) or ends at r=1/32 (right).
+            fast_geometry::Omitted strip{source,cover.cutoff,left};
+            if(left) strip.cover(0,16,32); else strip.cover(1,32,32);
             for(int row=0;row<16;++row) for(int col=0;col<8;++col) {
                 const auto radial=hull(ratio((left?16:0)+row,left?32:512),ratio((left?16:0)+row+1,left?32:512));
                 const auto wall=hull(ratio(col,32),ratio(col+1,32));

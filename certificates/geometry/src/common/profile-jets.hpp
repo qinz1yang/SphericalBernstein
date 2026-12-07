@@ -12,16 +12,21 @@ class ProfileJets {
 public:
     explicit ProfileJets(const char* path) {
         std::ifstream file(path);
-        std::string magic;
-        mpq_class low, high;
-        if(!(file>>magic>>low>>high>>rows>>columns) || magic!="SPECTRAL30_JETS1" || low>high ||
+        std::string magic,low_word,high_word,rows_word,columns_word;
+        if(!(file>>magic>>low_word>>high_word>>rows_word>>columns_word) || magic!="SPECTRAL30_JETS1")
+            throw std::runtime_error("Invalid spectral jet header");
+        mpq_class low=::decimal_rational(low_word), high=::decimal_rational(high_word);
+        rows=::decimal_int(rows_word,1,4000000); columns=::decimal_int(columns_word,1,4000000);
+        if(low>high ||
            ::Box::rational(low).lo>slab.lo || ::Box::rational(high).hi<slab.hi || rows<1 || columns<1 ||
            static_cast<long>(rows)*columns>4000000) throw std::runtime_error("Invalid spectral jet header");
         if(low*mpq_class(mpz_class(1)<<::Box::bits)>slab.lo || high*mpq_class(mpz_class(1)<<::Box::bits)<slab.hi)
             throw std::runtime_error("Requested slab escapes spectral input");
         cells.resize(static_cast<size_t>(rows)*columns);
         for(auto& jet:cells) for(int radial=0;radial<=5;++radial) for(int angular=0;angular<=5-radial;++angular) {
-            if(!(file>>low>>high) || low>high) throw std::runtime_error("Invalid spectral jet enclosure");
+            if(!(file>>low_word>>high_word)) throw std::runtime_error("Invalid spectral jet enclosure");
+            low=::decimal_rational(low_word); high=::decimal_rational(high_word);
+            if(low>high) throw std::runtime_error("Invalid spectral jet enclosure");
             jet.term[radial][angular]=Box(energy_interval::hull(::Box::rational(low),::Box::rational(high)));
         }
         if(file>>magic) throw std::runtime_error("Trailing spectral jets");

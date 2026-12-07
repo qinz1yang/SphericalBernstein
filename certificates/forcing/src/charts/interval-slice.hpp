@@ -11,6 +11,7 @@ struct Data {
     Model base;
     std::vector<std::vector<Box>> polynomials, angle_polynomials;
     explicit Data(const std::string& path): base(path), polynomials(base.harmonic) {
+        if (base.angular_degree < 11) throw std::runtime_error("Base model has fewer than twelve angular modes");
         polynomials.push_back(base.height);
         for (int index = 0; index <= base.angular_degree; ++index) {
             angle_polynomials.emplace_back(index + 1);

@@ -1,6 +1,7 @@
 #pragma once
 #include <map>
 #include <memory>
+#include "decimal.hpp"
 #include "binary.hpp"
 #include "interval-elementary.hpp"
 
@@ -79,6 +80,7 @@ struct Tensor { Net net; Box bounds, center; };
 using SpanPolys=std::array<std::array<Tensor,input_order+1>,input_order+1>;
 using Key=std::pair<mpz_class,mpz_class>;
 inline Box moving_parameter;
+inline std::string barrier_matrix;
 #include "net.inc"
 
 class Source {

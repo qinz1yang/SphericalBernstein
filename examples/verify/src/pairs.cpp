@@ -1,3 +1,4 @@
+#include <csignal>
 #include "axial.hpp"
 #include "decimal.hpp"
 #include "centered.hpp"
@@ -230,7 +231,7 @@ static int checked_main(int argc,char** argv) {
         compare(binding.normal,{0,0,0,1});
         Interval height;
         for(const Interval& coefficient:model.height) height=height+coefficient;
-        if(!(2*height.lo>(mpz_class(3)<<Interval::bits))) throw NotEstablished("Endpoint height is not above 3/2");
+        if(!(2*height.lo>(mpz_class(3)<<Interval::bits))) throw NotEstablished("Endpoint height above 3/2 not established");
         const Binary scale=1/root(1+square(Binary(height)));
         const Binary cosine=root(Binary(3))/2;
         for(int sign:{-1,1}){
@@ -252,7 +253,13 @@ static int checked_main(int argc,char** argv) {
     return 0;
 }
 int main(int argc,char** argv){
-    try{return checked_main(argc,argv);}
+    std::signal(SIGPIPE,SIG_IGN);
+    try{
+        const int status=checked_main(argc,argv);
+        std::cout.flush();
+        if(!std::cout)throw std::runtime_error("Write error on standard output");
+        return status;
+    }
     catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
     catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
     catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}

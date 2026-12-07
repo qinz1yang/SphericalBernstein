@@ -85,7 +85,7 @@ struct Inputs {
         if(!(seed>>tag>>degree>>modes)||tag!="NORMAL1"||degree!=34||modes!=12) throw std::runtime_error("Seed header");
         radial.push_back(base.height);
         for(int mode=0;mode<modes;++mode){std::vector<Box> row;for(int col=0;col<=degree;++col) row.push_back(read_dyadic(seed));radial.push_back(row);}
-        if(!(fine>>tag>>nr>>nc>>degree)||(tag!="NORMAL_SPLINE2"&&tag!="NORMAL_SPLINE_Q")||degree!=tensor_degree||nr<3||nc<3||nr>1024||nc>1024) throw std::runtime_error("Spline header");
+        if(!(fine>>tag>>nr>>nc>>degree)||(tag!="NORMAL_SPLINE2"&&tag!="NORMAL_SPLINE_Q")||degree!=tensor_degree||nr!=256||nc!=192) throw std::runtime_error("Spline header");
         tau=read_wide(fine);gate=read_wide(fine);rows=knots(nr);cols=knots(nc);
         for(int index=0;index<3+(nr+tensor_degree-3)*(nc+tensor_degree);++index) spline.push_back(read_wide(fine));
         if(seed>>tag || fine>>tag) throw std::runtime_error("Trailing data");

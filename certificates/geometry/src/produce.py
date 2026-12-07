@@ -42,24 +42,24 @@ def produce(case, directory):
         raise ValueError(f'unknown case {case}')
     directory.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
-    for name in ('BARRIER_CORE', 'BARRIER_MATRIX', 'FULL_METRIC', 'FULL_SHIFT', 'SPLINE_PATH', 'PYTHONOPTIMIZE'):
+    for name in ('FULL_METRIC', 'FULL_SHIFT', 'SPLINE_PATH', 'PYTHONOPTIMIZE'):
         env.pop(name, None)
     env.update(KEEP_LINEAR='1', LC_ALL='C', OMP_NUM_THREADS='1')
 
     def run(name, *args):
         with (directory/name).open('wb') as output:
-            subprocess.run(list(map(str, args)), env=env, stdout=output, check=True)
+            process = subprocess.run(list(map(str, args)), env=env, stdout=output, stderr=subprocess.PIPE)
+        if process.returncode:
+            note = ' '.join(process.stderr.decode('ascii', 'replace').split()[-40:])
+            raise ValueError(f'{name}: exit status {process.returncode}: {note}')
 
     if case == 'fit':
         run('fit.cert', sys.executable, '-B', Path(__file__).with_name('fit.py'), 'tables')
     elif case.startswith('barrier-'):
         matrix = directory/'weights.matrix'
         write_weights(case, matrix)
-        env['BARRIER_MATRIX'] = str(matrix.resolve())
         for mode in ('axial', 'binding', 'core'):
-            if mode == 'core':
-                env['BARRIER_CORE'] = '1'
-            run(mode+'.cover', 'bin/ends', 'binding' if mode == 'binding' else 'axial', '9/64', '121')
+            run(mode+'.cover', 'bin/ends', mode, '9/64', '121', matrix.resolve())
     else:
         bounds = geometry_bounds(case)
         if case.startswith('tube-'):

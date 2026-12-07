@@ -1,3 +1,7 @@
+#include <csignal>
+#ifndef GRAPH_BOUNDS
+#error "trial evaluates the center through data/graph.table and must be built with -DGRAPH_BOUNDS"
+#endif
 #include "axial.hpp"
 #include "decimal.hpp"
 #include <iomanip>
@@ -22,9 +26,9 @@ struct AngleData {
 };
 
 static int checked_main(int argc,char** argv) {
-    const bool energy=argc==5 && std::string(argv[3])=="energy";
+    const bool energy=argc==6 && std::string(argv[3])=="energy";
     if(argc!=3 && argc!=4 && !energy) throw std::runtime_error("Invalid arguments");
-    const int modes=energy || argc==3 ? 2 : 3, shift=energy ? decimal_int(environment_word("CARTAN_MASS_SHIFT"),-4096,4096) : (argc==3 ? -1 : decimal_int(argv[3],-4096,4096));
+    const int modes=energy || argc==3 ? 2 : 3, shift=energy ? decimal_int(argv[5],-4096,4096) : (argc==3 ? -1 : decimal_int(argv[3],-4096,4096));
     const int radial_depth=decimal_natural(argv[1]), angular_depth=decimal_natural(argv[2]);
     if (radial_depth<4 || radial_depth>16 || angular_depth<1 || angular_depth>14) throw std::runtime_error("Invalid arguments");
     rounding();
@@ -36,6 +40,7 @@ static int checked_main(int argc,char** argv) {
     }
 #ifdef GRAPH_BOUNDS
     Table changes("data/graph.table");
+    std::cerr<<"coefficient bounds from data/graph.table: these results hold for the center only together with the containment check of that table\n";
 #endif
     Model model(BASE_MODEL);
     Profiles profiles(model);
@@ -119,7 +124,13 @@ static int checked_main(int argc,char** argv) {
     return 0;
 }
 int main(int argc,char** argv){
-    try{return checked_main(argc,argv);}
+    std::signal(SIGPIPE,SIG_IGN);
+    try{
+        const int status=checked_main(argc,argv);
+        std::cout.flush();
+        if(!std::cout)throw std::runtime_error("Write error on standard output");
+        return status;
+    }
     catch(const Unresolved&){std::cerr<<"Unresolved enclosure\n";return 2;}
     catch(const NotEstablished& error){std::cerr<<error.what()<<'\n';return 2;}
     catch(const std::exception& error){std::cerr<<error.what()<<'\n';return 1;}
