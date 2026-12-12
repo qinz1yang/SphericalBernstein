@@ -1,0 +1,145 @@
+\documentclass[11pt]{amsart}
+\input{glyphtounicode}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{contintegraltext}{222E}
+\pdfglyphtounicode{contintegraldisplay}{222E}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{radicalbt}{221A}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbt}{005B}
+\pdfglyphtounicode{bracketrightbt}{005D}
+\pdfglyphtounicode{unionsqtext}{2294}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{theorem*}{Theorem}
+
+\emergencystretch=3em
+\allowdisplaybreaks
+
+\title[The limit of the minimal hyperspheres as $k\to\infty$]{The limit of the minimal hyperspheres as $k\to\infty$}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+This note describes the limit, as $k\to\infty$, of the minimal hyperspheres constructed for even $k\ge8$ in the exposition \cite{C}. Numbered results are those of \cite{C}. The statements proved here are not needed for the theorem of \cite{C}, and they are not part of the Lean formalization.
+
+Throughout, $\mathbb S^m$ denotes the round unit sphere and $S^m$ a manifold diffeomorphic to it. Let $E_k=\operatorname{Sym}_0(3,\mathbb R)\oplus\mathbb R^k\oplus\mathbb R$, with points $(U,Z,T)$, and let $\mathbb S^{k+5}$ be its unit sphere. The group $G_k=SO(3)\times O(k)$ acts by conjugation on $U$ and by orthogonal transformations on $Z$, and the involution $\sigma(U,Z,T)=(-U,Z,-T)$ commutes with this action. Functions that are $G_k$-invariant and odd under $\sigma$ are called \emph{signed}. The unit sphere of $\operatorname{Sym}_0(3,\mathbb R)$ is $\mathbb S^4$, and that of $\operatorname{Sym}_0(3,\mathbb R)\oplus\mathbb R$ is $\mathbb S^5$.
+
+Let $k\ge8$ be even and $d=3/(k-1)$. The center $M_k$ is built from a hypersphere $\Sigma_k$ of the unit sphere $\mathbb S^6$ of $\operatorname{Sym}_0(3,\mathbb R)\oplus\mathbb R\oplus\mathbb R$, with points $(U,z,T)$. The hypersphere $\Sigma_k$ is a normal graph over an explicit base hypersphere, with a spline angle function $f$ whose controls are polynomials in $d$ (Step~1 of the proof of Proposition~17). With $\mathbb S^6_+=\{(U,z,T)\in\mathbb S^6:z\ge0\}$, the axial dilation of Proposition~1 gives
+\[
+M_k=\left\{\frac{(U,\,d^{-1/2}z\omega,\,T)}{\sqrt{1+(d^{-1}-1)z^2}}:(U,z,T)\in\Sigma_k\cap\mathbb S^6_+,\ \omega\in\mathbb S^{k-1}\right\}\subset\mathbb S^{k+5}.
+\]
+The function $f$ is of class $C^{12}$ across its interior knots. The smoothing $\widetilde M_k$ is the same dilation of a hypersphere $\widetilde\Sigma_k$ obtained by modifying $\Sigma_k$ in small collars around these knots, with the end spans unchanged (Step~4 of the proof of Lemma~12). At each $k$ choose the collars so that the strict inequalities used in the main theorem of \cite{C} still hold and $f$ changes by less than $1/k$ in $C^6$. Let $\Gamma_k\subset\mathbb S^{k+5}$ be the minimal hypersphere that the main theorem then gives as a graph over $\widetilde M_k$.
+
+For even $k\ge8$ define
+\[
+\Phi_k:\{(U,Z,T)\in\mathbb S^{k+5}:Z\neq0\}\to\operatorname{Sym}_0(3,\mathbb R)\oplus\mathbb R=\mathbb R^6,\qquad
+\Phi_k(U,Z,T)=\frac{\sqrt{k-1}}{|Z|}\,(U,T),
+\]
+and write $v$ for the coordinate of $\mathbb R^6$. The map $\Phi_k$ is a submersion whose fibers are the $O(k)$-orbits, so $\Gamma_k':=\Phi_k(\Gamma_k\cap\{Z\neq0\})$ is an embedded hypersurface of $\mathbb R^6$ and $\Gamma_k\cap\{Z\neq0\}=\Phi_k^{-1}(\Gamma_k')$. For a hypersurface $\Gamma'\subset\mathbb R^6$, integration over the $O(k)$-orbits shows that the area of $\Phi_k^{-1}(\Gamma')$ is $|\mathbb S^{k-1}|(k-1)^{-5/2}$ times
+\begin{equation}\label{eq:Ak}
+\mathrm{Area}_k(\Gamma')=\int_{\Gamma'}\Big(1+\frac{|v|^2}{k-1}\Big)^{-\frac{k+5}{2}}\Big(1+\frac{\langle v,\nu\rangle^2}{k-1}\Big)^{\frac12},
+\end{equation}
+where $\nu$ is a unit normal of $\Gamma'$. Hence $\Gamma_k'$ is stationary for $\mathrm{Area}_k$. As $k\to\infty$ the integrand of \eqref{eq:Ak} converges smoothly on compact sets to the Gaussian weight $e^{-|v|^2/2}$.
+
+The map $\Phi_k$ sends $M_k\cap\{Z\neq0\}$ onto the image of $\Sigma_k\cap\{z>0\}$ under the central projection $(U,z,T)\mapsto\sqrt3\,(U,T)/z$, and $\widetilde M_k\cap\{Z\neq0\}$ onto the image of $\widetilde\Sigma_k\cap\{z>0\}$. Since the controls of $f$ are polynomials in $d$, the hyperspheres $\Sigma_k$ converge in $C^{12}$, as $d\to0$, to the member $\Sigma_\infty$ of the family with $d=0$. Let $M_\infty\subset\mathbb R^6$ be the image of $\Sigma_\infty\cap\{z>0\}$ under the same projection, and let $L=\Sigma_\infty\cap\{z=0\}$, an embedded hypersurface of the unit sphere $\{z=0\}=\mathbb S^5$ of $\mathbb R^6$ diffeomorphic to $S^4$.
+
+At radius $R=|v|>0$, write the image of $\widetilde\Sigma_k\cap\{z>0\}$ as $\{RX_k(R,D):D\in\mathbb S^4\}$, where $D=U/|U|$ is the direction of the source matrix, and let $n_k(R,D)$ be the unit normal of this slice in $\mathbb S^5$. By Corollary~14, as applied in Step~3 of the proof of the main theorem,
+\[
+\Gamma_k'\setminus\{0\}=\big\{R\,\big(X_k\cos u_k+n_k\sin u_k\big)(R,D)\big\},\qquad |u_k|\le2^{-23},\quad |du_k|\le1/120000,
+\]
+where the angular height $u_k$ is odd and conjugation-invariant, and $|du_k|$ is measured in the metric induced on the center by the cylinder metric of Proposition~2. These are the bounds on height and slope.
+
+\begin{theorem*}
+The following hold.
+\begin{itemize}
+\item[(i)] As $k\to\infty$ through even integers, $\Gamma_k'$ converges smoothly and with multiplicity one on compact subsets of $\mathbb R^6$ to a complete properly embedded hypersurface $\Gamma$ diffeomorphic to $\mathbb R^5$. Away from the origin, $\Gamma$ is the angular graph over $M_\infty$ of an odd, conjugation-invariant angular height $u_\infty$ within the bounds on height and slope.
+\item[(ii)] The hypersurface $\Gamma$ is stationary for the Gaussian area $\int_\Gamma e^{-|v|^2/2}$. That is, the hypersurfaces $\sqrt{-2t}\,\Gamma$, $t<0$, form a mean curvature flow, and $\Gamma$ is a self-shrinker.
+\item[(iii)] The hypersurface $\Gamma$ is invariant under conjugation by $SO(3)$, and $v\mapsto-v$ maps $\Gamma$ to itself and exchanges the two components of $\mathbb R^6\setminus\Gamma$. It contains the origin, and its tangent space there is $\{T=0\}$.
+\item[(iv)] Let the unit normal of $\Gamma$ point into a fixed component of $\mathbb R^6\setminus\Gamma$. Call a smooth compactly supported normal speed $u$ on $\Gamma$ signed if it is invariant under conjugation and satisfies $u(-v)=-u(v)$. On signed normal speeds, the second variation of Gaussian area has index two. In particular, $\Gamma$ is not a hyperplane.
+\item[(v)] As $t\to0$, the dilates $\sqrt{-2t}\,\Gamma$ converge smoothly and with multiplicity one on compact subsets of $\mathbb R^6\setminus\{0\}$ to a cone whose link is a smooth embedded graph over $L$ in $\mathbb S^5$.
+\end{itemize}
+\end{theorem*}
+
+By contrast, every properly embedded self-shrinker in $\mathbb R^3$ which is diffeomorphic to $\mathbb R^2$ is a plane \cite[Theorem~2]{Br}.
+
+\begin{proof}
+\textit{Step~1.} On each compact annulus $0<R_1\le R\le R_2$, the slices $X_k$, the normals $n_k$ and the induced cylinder metrics converge in $C^2$ to those of $M_\infty$, by the radial inversion in Step~3 of the proof of Proposition~18. Lemma~19 gives an embedded angular tube of radius $2^{-15}$ around $M_\infty$. Together with the bounds on height and slope, this covers $\Gamma_k'$ on the annulus by single graphs over fixed planes, on patches of a size independent of $k$.
+
+\textit{Step~2.} Near the origin, fix a neighborhood of $U=0$ in the source equator that lies before the first interior knot of $f$ and is disjoint from the smoothing collars, so that $\widetilde\Sigma_k=\Sigma_k$ there. Steps~1--2 of the proof of Lemma~12 and the polynomial dependence on $d$ give $R=\sqrt3\,|U|\,(1+O(|U|^2))$, and then $X_k=(D,0)+O(R^2)$ and $n_k=(0,1)+O(R^2)$, with their first derivatives in $D$ and $\log R$, uniformly in $k$. The contraction argument in Step~2 of the proof of Proposition~11, applied with $RD$ as variable, makes $\Gamma_k'$ a graph $T=g_k(U)$ of bounded slope over a fixed ball.
+
+\textit{Step~3.} Thus for each compact $K\subset\mathbb R^6$, the sets $\Gamma_k'\cap K$ are covered by single bounded-slope graphs over fixed planar disks of radii independent of $k$. In each of these charts the Euler--Lagrange equation of \eqref{eq:Ak} is uniformly elliptic, and its coefficients converge with all derivatives, so Lemma~10 in dimension five bounds all derivatives on smaller disks. A subsequence therefore converges smoothly with multiplicity one, and its limit $\Gamma$ satisfies (ii), (iii) and the angular graph description in (i). Since $|R(X\cos u+n\sin u)|=R$, the image of $[0,B]\times\mathbb S^4$, with $\{0\}\times\mathbb S^4$ sent to the origin, is $\Gamma\cap\{|v|\le B\}$, so $\Gamma$ is proper. The function $|v|$ has no critical points on $\Gamma\setminus\{0\}$, and $|v|^2$ has a nondegenerate minimum at $0$. Hence $\Gamma$ is diffeomorphic to $\mathbb R^5$. The origin lies on $\Gamma$ because $\Gamma_k$ contains the orbit $\{U=0,\,T=0\}$: this orbit is fixed by $\sigma$, which exchanges the two sides of $\Gamma_k$. Near $0$ the limit is a graph $T=g(U)$ with $g$ odd and conjugation-invariant, so $dg(0)=0$. A properly embedded $\mathbb R^5$ separates $\mathbb R^6$ into two components, and $v\mapsto-v$ exchanges them since it reverses the normal at its fixed point $0$.
+
+\textit{Step~4.} Normalize Gaussian area and the energy inner product on signed functions as in Proposition~18; this differs from the Gaussian area above by a fixed positive factor. Proposition~18 includes $d=0$: the second variation of Gaussian area in the angular chart over $M_\infty$, at height zero, has exactly two negative directions and spectral gap $1/256$, that is, the self-adjoint operator associated with it in the energy inner product has no spectrum in $(-1/256,1/256)$. Lemma~19 also holds at $d=0$ and supplies the geometric bounds used in Step~1 of the proof of Corollary~14. The integrand estimate of that step shows that, for angular heights within the bounds on height and slope, this second variation changes by at most
+\[
+\eta=790\cdot2^{-23}+350/120000<1/320
+\]
+in the energy norm. Hence the second variation of Gaussian area of $\Gamma$ in the angular chart has index two on signed angular heights.
+
+\textit{Step~5.} At the stationary hypersurface $\Gamma$, an angular height $\zeta$ supported away from $0$ has normal speed $R\zeta/|\bar\nabla(a-u_\infty)|$, where $a$ is the signed angular distance from $M_\infty$ and $\bar\nabla$ is the gradient of the cylinder metric. The two second variations agree on such variations up to a positive constant factor. Signed angular heights supported in compact annuli are dense in the energy norm. On each annulus this speed formula transports such heights to normal speeds and back, and both are approximated in $H^1$ by smooth signed ones. Cutting off a compactly supported normal speed in the ball of radius $\varepsilon$ about $0$ changes its second variation by $O(\varepsilon^3)$. This proves (iv).
+
+On the hyperplane $\{T=0\}$, by contrast, the second variation of Gaussian area is $\int(|\nabla u|^2-u^2)e^{-|v|^2/2}$, and a Hermite polynomial of degree $\ell$ in $U$ gives $\ell-1$ times $\int u^2e^{-|v|^2/2}$. A signed function on $\{T=0\}$ is odd and conjugation-invariant in $U$. Its Hermite components therefore have odd degree, and those of degree one are conjugation-invariant linear forms on $\operatorname{Sym}_0(3,\mathbb R)$, which vanish. So the second variation of Gaussian area is nonnegative on signed functions on $\{T=0\}$.
+
+\textit{Step~6.} The estimate of Step~4 gives uniqueness. Suppose two odd, conjugation-invariant angular heights over $M_\infty$ within the bounds on height and slope define hypersurfaces stationary for Gaussian area. Both lie in the energy space of signed functions, which has finite mass. The second variation averaged along the segment joining them annihilates their difference, and it is invertible since $256\eta<1$. So the two heights agree. Every subsequential limit of $\Gamma_k'$ is such a graph, so the whole sequence converges.
+
+\textit{Step~7.} For (v), Step~3 of the proof of Lemma~12 gives $X_\infty(R,D)=X_L(D)+O(R^{-2})$ as $R\to\infty$, with all derivatives in $D$ and $\log R$, where $X_L$ parametrizes $L$; the same holds for the normals. Projection to the fixed angular tube of $L$ is therefore $C^1$-close to the identity on the labels $D$, hence a diffeomorphism of $\mathbb S^4$. Thus, for $t<0$ close to $0$, the dilates $\sqrt{-2t}\,\Gamma$ are, on a fixed enlarged annulus, single angular graphs over the cone over $L$ with small height and slope. They are graphs over fixed planes on the same disks for all $t$ in an interval $[t_0,0)$. The interior estimates of Ecker and Huisken for graphical mean curvature flow \cite{EH} bound all spatial derivatives on smaller disks for $t\in[t_0/2,0)$. The graph equation then bounds all their time derivatives, so the graphs converge in every $C^j$ as $t\to0$. The limit is invariant under dilations, since $\lambda\sqrt{-2t}\,\Gamma=\sqrt{-2\lambda^2t}\,\Gamma$ for $\lambda>0$, so it is a cone, and its link is a single graph over $L$.
+\end{proof}
+
+\begin{thebibliography}{EH}
+
+\bibitem[Br]{Br} S. Brendle, Embedded self-similar shrinkers of genus 0, \emph{Ann. of Math.} (2) \textbf{183} (2016), 715--728.
+
+\bibitem[C]{C} Minimal hyperspheres with Cartan symmetry: an exposition, \texttt{exposition/\allowbreak{}Cartan.pdf} in this repository.
+
+\bibitem[EH]{EH} K. Ecker and G. Huisken, Interior estimates for hypersurfaces moving by mean curvature, \emph{Invent. Math.} \textbf{105} (1991), 547--569.
+
+\end{thebibliography}
+
+\end{document}

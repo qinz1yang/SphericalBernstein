@@ -24,11 +24,12 @@ The proof has three parts. For $k=4,6$ the centers are two separate spheres. For
 | | |
 |---|---|
 | [`exposition/Cartan.pdf`](exposition/Cartan.pdf) | an exposition: a natural-language sketch of the proof for every even $k\ge4$ |
+| [`exposition/Limit.pdf`](exposition/Limit.pdf) | the limit as $k\to\infty$: after rescaling, the minimal hyperspheres for even $k\ge8$ converge to a self-shrinker in $\mathbb R^6$ diffeomorphic to $\mathbb R^5$; not needed for the theorem and not formalized |
 | [`certificates/`](certificates) | the family's tables and the programs that check its finite inequalities, $k\ge8$ |
 | [`examples/`](examples) | the cases $k=4,6$: expositions for $S^9$ and $S^{11}$, their data and the program that checks them |
 | [`lean/`](lean) | a Lean 4 proof of the theorem, conditional on fourteen statements about the explicit data; the programs check the numerical bounds behind these statements, Lean does not ([`lean/README.md`](lean/README.md) lists them) |
 
-The three PDF files are expositions, natural-language sketches of the proof. Lean derives the theorem from fourteen statements about the explicit data, and the programs check the numerical bounds behind these statements; [`lean/README.md`](lean/README.md) says what each part covers.
+The three expositions `exposition/Cartan.pdf`, `examples/S9.pdf` and `examples/S11.pdf` are natural-language sketches of the proof. Lean derives the theorem from fourteen statements about the explicit data, and the programs check the numerical bounds behind these statements; [`lean/README.md`](lean/README.md) says what each part covers.
 
 The programs in `certificates/` recompute every record from the input data and compare it with an expected SHA-256; the checker in `examples/verify/` compares its records with reference files line by line and checks the forcing and containment bounds. [`certificates/README.md`](certificates/README.md) and [`examples/verify/README.md`](examples/verify/README.md) give the commands and resources.
 
